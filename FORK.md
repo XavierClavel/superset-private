@@ -61,6 +61,13 @@ is allowed.
   environments set `FORCE_HYPERLINK=1` (`main/lib/terminal/env.ts`, host-service
   `terminal/env.ts`). xterm underlined only the hovered row of such a link; the xterm patch
   joins rows that carry the same link id (item 7 in `patches/README.md`).
+- **Claude Code text selection**: Claude Code draws its own selection from mouse reports and,
+  when input arrives after 5 s without any, sets its mouse modes again. xterm then stopped
+  reporting the drag in progress, so a selection did not start or stopped after a few cells. The
+  xterm patch keeps a press's drag and release reports until the button is released (item 8 in
+  `patches/README.md`). A terminal that once missed a release stopped reporting drags and releases
+  for good, because xterm re-added the same listeners and the browser dropped the duplicate; the
+  patch clears them before each press (item 9).
 - **Mobile pane always offered**: upstream hides the simulator pane behind the `mobile-pane`
   PostHog flag (#8789); `renderer/hooks/useMobilePaneEnabled` keeps it on.
 - **Release builds share the official app's data**: a Paradev workspace's `.env` names its own
