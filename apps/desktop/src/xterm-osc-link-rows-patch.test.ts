@@ -41,8 +41,8 @@ describe("@xterm/xterm OSC 8 links across hard-broken rows patch", () => {
 	for (const name of ["xterm.js", "xterm.mjs"] as const) {
 		test(`${name} carries the patch`, () => {
 			const src = readFileSync(join(libDir, name), "utf8");
-			expect(src).toContain("_firstNonBlank(h,c)");
-			expect(src).toContain("_lastNonBlank(h,c)+1");
+			expect(src).toMatch(/_firstNonBlank\(\w+,\w+\)/);
+			expect(src).toMatch(/_lastNonBlank\(\w+,\w+\)\+1/);
 		});
 	}
 

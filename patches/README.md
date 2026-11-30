@@ -161,6 +161,29 @@ were built from):
    `provideLinks` ("underline other links with the same id"). Guard test:
    `apps/desktop/src/xterm-osc-link-rows-patch.test.ts`.
 
+8. `MouseService` (also `src/browser/services/MouseService.ts`): a mouse
+   protocol change cleared the document-level mouseup and drag listeners that a
+   press installs, and only the next press installed them again. Claude Code
+   draws its own selection from mouse reports, and when input arrives after 5 s
+   without any it sets its modes again as `?1000h ?1002h ?1003h ?1006h`. The
+   first click after a pause is such input, and `?1000h` reports no drags, so
+   the drag in progress stopped reporting: the selection did not start, or
+   stopped after a few cells. The patch keeps both listeners until the press's
+   button is released; `_triggerMouseEvent` already drops the reports the
+   active protocol does not allow. Still present on upstream master. Guard
+   test: `apps/desktop/src/xterm-mouse-drag-patch.test.ts`.
+
+9. `MouseService` again: each press adds the same two handler functions to the
+   document, and `MutableDisposable` disposes the previous listener after the
+   new one is added. When the previous press still held them because its
+   release never reached xterm, the browser ignored the duplicate add and the
+   dispose then removed the only registration. xterm kept a listener the
+   document did not hold, so no release cleared it, and every later press in
+   that terminal reported the press alone: no drag, no release, no selection.
+   The patch makes `_handleMouseDown` clear the previous press's listeners
+   before adding new ones. Still present on upstream master. Same guard test as
+   item 8.
+
 **IME removal condition:** Follow-up: [Superset #7490](https://github.com/superset-sh/superset/issues/7490). Track [upstream fix #6162](https://github.com/xtermjs/xterm.js/pull/6162)
 and [upstream issue #6161](https://github.com/xtermjs/xterm.js/issues/6161).
 An upstream merge alone is not enough: wait for a published xterm version
@@ -193,8 +216,10 @@ right-edge constraints, font resizing, clearing preedit, and committing once.
 Before regenerating, check whether upstream has absorbed any hunk:
 `WriteBuffer.flushSync` for `_asyncPending` or an equivalent guard,
 `RenderDebouncer.dispose` for a disposed flag or callback clearing,
-`CompositionHelper` for Unicode-aware cell layout, and `Emitter.dispose` for
-replacing rather than truncating its listeners. Drop whichever hunks upstream
+`CompositionHelper` for Unicode-aware cell layout, `Emitter.dispose` for
+replacing rather than truncating its listeners, and
+`MouseService._handleProtocolChange` for keeping a press's listeners and
+`_handleMouseDown` for clearing them before adding new ones. Drop whichever hunks upstream
 carries, and delete the patch, the `patchedDependencies` entry, and the tests
 only once all are gone.
 
@@ -213,7 +238,9 @@ npm run package          # lib/xterm.js (webpack), lib/xterm.mjs and addon .mjs 
 # Compare lib/*.js and lib/*.mjs with the published package: they must be
 # identical before any change is applied.
 
-# 2. Apply the src/ hunks from the current patch files, rebuild, run upstream tests:
+# 2. Apply the src/ hunks from the current patch files, rebuild, run upstream tests.
+#    Upstream's src/browser/input/CompositionHelper.test.ts does not compile with
+#    hunk 4: pass `new UnicodeService()` as the constructor's last argument.
 npm run package && (cd addons/addon-webgl && npx webpack)
 npx mocha out/common/Event.test.js out/common/input/WriteBuffer.test.js out/browser/input/CompositionHelper.test.js
 
@@ -233,7 +260,7 @@ cp "$XTERM"/addons/addon-serialize/lib/addon-serialize.{js,mjs} node_modules/@xt
 cp "$XTERM"/addons/addon-serialize/src/SerializeAddon.ts node_modules/@xterm/addon-serialize/src/
 bun patch --commit 'node_modules/@xterm/addon-serialize'
 # bun patch --commit can record a .bun-tag-* file; drop that hunk from the patch.
-bun test apps/desktop/src/xterm-flushsync-patch.test.ts apps/desktop/src/xterm-render-debouncer-patch.test.ts apps/desktop/src/xterm-ime-patch.test.ts apps/desktop/src/webgl-atlas-patch.test.ts apps/desktop/src/xterm-ligatures-patch.test.ts apps/desktop/src/xterm-serialize-mouse-encoding-patch.test.ts
+bun test apps/desktop/src/xterm-flushsync-patch.test.ts apps/desktop/src/xterm-render-debouncer-patch.test.ts apps/desktop/src/xterm-ime-patch.test.ts apps/desktop/src/webgl-atlas-patch.test.ts apps/desktop/src/xterm-ligatures-patch.test.ts apps/desktop/src/xterm-serialize-mouse-encoding-patch.test.ts apps/desktop/src/xterm-osc-link-rows-patch.test.ts apps/desktop/src/xterm-mouse-drag-patch.test.ts
 ```
 
 Use a real `node_modules` from `npm ci`. A symlinked one changes webpack's
