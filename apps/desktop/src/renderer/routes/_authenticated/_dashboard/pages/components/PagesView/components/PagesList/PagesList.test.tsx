@@ -7,8 +7,10 @@ import {
 	mock,
 	test,
 } from "bun:test";
+import type { ClaudeArtifact } from "@superset/agent-setup/claude-artifacts";
 import type { AppRouter } from "@superset/trpc";
 import type { TRPCLink } from "@trpc/client";
+import type { AppRouter as ElectronAppRouter } from "lib/trpc/routers";
 
 (
 	globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -21,6 +23,7 @@ const { act, cleanup, fireEvent, render, waitFor } = await import(
 	"@testing-library/react"
 );
 const { cloudTrpc } = await import("renderer/lib/cloud-trpc");
+const { electronTrpc } = await import("renderer/lib/electron-trpc");
 const { PagesList } = await import("./PagesList");
 
 type Input = Record<string, unknown>;
@@ -99,6 +102,21 @@ const link: TRPCLink<AppRouter> = () => (call) =>
 			);
 	});
 
+let claudeArtifacts: ClaudeArtifact[] = [];
+let openedUrls: unknown[] = [];
+
+const electronLink: TRPCLink<ElectronAppRouter> = () => (call) =>
+	observable((observer) => {
+		if (call.op.path === "external.openUrl") openedUrls.push(call.op.input);
+		observer.next({
+			result: {
+				data:
+					call.op.path === "claudeArtifacts.list" ? claudeArtifacts : undefined,
+			},
+		});
+		observer.complete();
+	});
+
 /** Lets a test fire the sentinel without a real viewport. */
 let observed: Array<() => void> = [];
 class TestIntersectionObserver {
@@ -132,30 +150,35 @@ function renderList({
 		defaultOptions: { queries: { retry: false } },
 	});
 	const view = render(
-		<cloudTrpc.Provider
-			client={cloudTrpc.createClient({ links: [link] })}
+		<electronTrpc.Provider
+			client={electronTrpc.createClient({ links: [electronLink] })}
 			queryClient={queryClient}
 		>
-			<PagesList
-				search={search}
-				scope={scope}
-				authorId={authorId}
-				workspaceId={workspaceId}
-				onSearchChange={onSearchChange}
-				onScopeChange={onScopeChange}
-				onAuthorChange={mock()}
-				onWorkspaceChange={mock()}
-				onOpenPage={mock()}
-				currentUserId={currentUserId}
-				favoritePageIds={PINS}
-				favoritePageIdSet={new Set(PINS)}
-				onTogglePin={onTogglePin}
-				workspaceNames={new Map([["ws-1", "Workspace One"]])}
-				creatingWithAgent={false}
-				onCreateWithAgent={mock()}
-				searchDebounceMs={5}
-			/>
-		</cloudTrpc.Provider>,
+			<cloudTrpc.Provider
+				client={cloudTrpc.createClient({ links: [link] })}
+				queryClient={queryClient}
+			>
+				<PagesList
+					search={search}
+					scope={scope}
+					authorId={authorId}
+					workspaceId={workspaceId}
+					onSearchChange={onSearchChange}
+					onScopeChange={onScopeChange}
+					onAuthorChange={mock()}
+					onWorkspaceChange={mock()}
+					onOpenPage={mock()}
+					currentUserId={currentUserId}
+					favoritePageIds={PINS}
+					favoritePageIdSet={new Set(PINS)}
+					onTogglePin={onTogglePin}
+					workspaceNames={new Map([["ws-1", "Workspace One"]])}
+					creatingWithAgent={false}
+					onCreateWithAgent={mock()}
+					searchDebounceMs={5}
+				/>
+			</cloudTrpc.Provider>
+		</electronTrpc.Provider>,
 	);
 	const settled = () =>
 		waitFor(() => {
@@ -185,6 +208,8 @@ beforeEach(() => {
 	listInputs = [];
 	countsInputs = [];
 	deleteInputs = [];
+	claudeArtifacts = [];
+	openedUrls = [];
 	counts = {
 		all: 1,
 		team: 1,
@@ -430,5 +455,56 @@ describe("PagesList delete", () => {
 	test("leaves the pins alone when the deleted page was not pinned", async () => {
 		const onTogglePin = await deleteOwnPage("a");
 		expect(onTogglePin).not.toHaveBeenCalled();
+	});
+});
+
+describe("PagesList Claude artifacts", () => {
+	const artifact: ClaudeArtifact = {
+		id: "artifact-1",
+		url: "https://claude.ai/artifact/Ex4mpleArtifactId",
+		title: "Quarterly report",
+		workspaceId: "ws-1",
+		createdAt: Date.parse("2026-02-01T00:00:00Z"),
+		updatedAt: Date.parse("2026-02-01T00:00:00Z"),
+	};
+	const listedTitles = (view: ReturnType<typeof render>) =>
+		view
+			.getAllByText(new RegExp(`^(Page .|${artifact.title})$`))
+			.map((element) => element.textContent);
+
+	test("lists an artifact among the pages of All, newest first, and counts it", async () => {
+		claudeArtifacts = [artifact];
+		const { view, settled } = renderList();
+		await settled();
+
+		await waitFor(() =>
+			expect(listedTitles(view)).toEqual([artifact.title, "Page a"]),
+		);
+		expect(view.getByRole("tab", { name: /All/ }).textContent).toContain(
+			String(counts.all + 1),
+		);
+	});
+
+	test("lists it under Just me but not under Team", async () => {
+		claudeArtifacts = [artifact];
+		const mine = renderList({ scope: "mine" });
+		await mine.settled();
+		await waitFor(() =>
+			expect(mine.view.getByText(artifact.title)).toBeTruthy(),
+		);
+		cleanup();
+
+		const team = renderList({ scope: "team" });
+		await team.settled();
+		expect(team.view.queryByText(artifact.title)).toBeNull();
+	});
+
+	test("opens the artifact on claude.ai", async () => {
+		claudeArtifacts = [artifact];
+		const { view, settled } = renderList();
+		await settled();
+
+		fireEvent.click(await waitFor(() => view.getByText(artifact.title)));
+		await waitFor(() => expect(openedUrls).toEqual([artifact.url]));
 	});
 });

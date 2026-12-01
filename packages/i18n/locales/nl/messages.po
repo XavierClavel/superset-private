@@ -1994,6 +1994,7 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "Acties"
 
+#. placeholder {0}: artifact.title
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
 msgstr "Acties voor {0}"
@@ -4490,6 +4491,9 @@ msgstr "CI mislukt"
 
 msgid "Clarify this"
 msgstr "Verduidelijk dit"
+
+msgid "Claude artifact"
+msgstr "Claude-artefact"
 
 msgid "Claude artifacts"
 msgstr "Claude-artefacten"

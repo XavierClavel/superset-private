@@ -70,6 +70,14 @@ is allowed.
   patch clears them before each press (item 9).
 - **Mobile pane always offered**: upstream hides the simulator pane behind the `mobile-pane`
   PostHog flag (#8789); `renderer/hooks/useMobilePaneEnabled` keeps it on.
+- **Claude artifacts in the Pages tab**: after each `Artifact` publish in a Paradev terminal, the
+  artifact hook (`agent-setup/templates/artifact-guard.template.sh`, now also on PostToolUse) saves
+  the hook payload in `$SUPERSET_HOME_DIR/claude-artifacts/<artifact id>.json`, with the date of its
+  first publish. The Pages tab mixes them into All and Just me by creation date, and counts them
+  there (`readClaudeArtifacts`, the desktop's `claudeArtifacts.list`, `mergeClaudeArtifacts`). An
+  artifact card carries the Claude logo where a page card shows its visibility, and opens the
+  artifact on claude.ai. They are links on this machine only: pages live on the official servers,
+  where the fork cannot add a link kind.
 - **Release builds share the official app's data**: a Paradev workspace's `.env` names its own
   dev instance (`SUPERSET_WORKSPACE_NAME`, localhost servers, ports). A release build ignores those
   (`apps/desktop/vite/release-env.ts`), so whatever workspace it is built in, the app uses the

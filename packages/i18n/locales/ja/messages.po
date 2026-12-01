@@ -1994,6 +1994,7 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "アクション"
 
+#. placeholder {0}: artifact.title
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
 msgstr "{0}の操作"
@@ -4490,6 +4491,9 @@ msgstr "CIが失敗しました"
 
 msgid "Clarify this"
 msgstr "これを明確にして"
+
+msgid "Claude artifact"
+msgstr "Claude アーティファクト"
 
 msgid "Claude artifacts"
 msgstr "Claude アーティファクト"
