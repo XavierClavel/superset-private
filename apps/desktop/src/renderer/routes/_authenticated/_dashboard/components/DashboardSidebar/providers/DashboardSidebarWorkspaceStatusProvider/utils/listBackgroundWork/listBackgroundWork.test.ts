@@ -29,8 +29,8 @@ describe("listBackgroundWork", () => {
 				new Map([["t1", "review"]]),
 			),
 		).toEqual([
-			{ description, startedAtMs: reviewer.startedAt },
-			{ description: "", startedAtMs: unnamed.startedAt },
+			{ kind: "subagent", description, startedAtMs: reviewer.startedAt },
+			{ kind: "subagent", description: "", startedAtMs: unnamed.startedAt },
 		]);
 	});
 
@@ -43,7 +43,7 @@ describe("listBackgroundWork", () => {
 		).toEqual([]);
 	});
 
-	it("lists running chat tasks and shells but not finished subagents", () => {
+	it("lists running chat tasks, shells and monitors but not finished subagents", () => {
 		const explore = task({ id: "a", startedAtMs: 1_000 });
 		const running = task({
 			id: "b",
@@ -57,22 +57,45 @@ describe("listBackgroundWork", () => {
 			name: "bun dev",
 			startedAtMs: 3_000,
 		});
+		const monitor = task({
+			id: "e",
+			kind: "process",
+			name: "errors in dev.log",
+			monitor: true,
+			startedAtMs: 4_000,
+		});
 		expect(
 			listBackgroundWork(
 				[
 					{
 						terminalId: "t1",
-						backgroundTasks: [explore, running, stopped, shell],
+						backgroundTasks: [explore, running, stopped, shell, monitor],
 					},
 				],
 				new Map([["t1", "idle"]]),
 			),
-		).toEqual(
-			[explore, running, shell].map(({ name, startedAtMs }) => ({
-				description: name,
-				startedAtMs,
-			})),
-		);
+		).toEqual([
+			{
+				kind: "subagent",
+				description: explore.name,
+				startedAtMs: explore.startedAtMs,
+			},
+			{
+				kind: "subagent",
+				description: running.name,
+				startedAtMs: running.startedAtMs,
+			},
+			{
+				kind: "shell",
+				description: shell.name,
+				startedAtMs: shell.startedAtMs,
+			},
+			{
+				kind: "monitor",
+				description: monitor.name,
+				startedAtMs: monitor.startedAtMs,
+			},
+		]);
 	});
 
 	it("adds up every agent of the workspace", () => {

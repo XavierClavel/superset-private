@@ -12235,6 +12235,10 @@ msgstr "Використані моделі"
 msgid "Moderate reasoning effort"
 msgstr "Помірний рівень міркувань"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "Монітор"
+
 msgid "Monitor agents from your phone."
 msgstr "Стежте за агентами з телефона."
 

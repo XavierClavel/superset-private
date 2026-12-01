@@ -70,7 +70,11 @@ describe("ClaudeBackgroundTasks", () => {
 				canStop: false,
 				startedAtMs: Date.parse(shellStartedAt),
 			},
-			expect.objectContaining({ id: "m1", name: "errors in dev.log" }),
+			expect.objectContaining({
+				id: "m1",
+				name: "errors in dev.log",
+				monitor: true,
+			}),
 		]);
 
 		appendFileSync(file, notification("b1"));

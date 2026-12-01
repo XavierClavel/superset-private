@@ -55,6 +55,8 @@ export const backgroundTaskSchema = z.looseObject({
 	canSteer: z.boolean().optional(),
 	canBackground: z.boolean().optional(),
 	subagentStatus: subagentStatusSchema.optional().catch(undefined),
+	/** A process that watches a stream for events (Claude Code's Monitor tool). */
+	monitor: z.boolean().optional(),
 	startedAtMs: z.number(),
 });
 export type BackgroundTask = z.infer<typeof backgroundTaskSchema>;

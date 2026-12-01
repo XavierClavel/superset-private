@@ -12241,6 +12241,10 @@ msgstr "Použité modely"
 msgid "Moderate reasoning effort"
 msgstr "Střední míra uvažování"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "Monitor"
+
 msgid "Monitor agents from your phone."
 msgstr "Sledujte agenty z telefonu."
 

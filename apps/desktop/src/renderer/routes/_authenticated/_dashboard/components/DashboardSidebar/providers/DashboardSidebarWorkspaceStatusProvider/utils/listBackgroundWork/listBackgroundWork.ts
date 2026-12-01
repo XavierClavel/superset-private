@@ -17,10 +17,18 @@ export function hasBackgroundWork(binding: BackgroundWorkBinding): boolean {
 	);
 }
 
+type BackgroundWorkKind = "subagent" | "shell" | "monitor";
+
 export type BackgroundWorkItem = {
+	kind: BackgroundWorkKind;
 	/** "" when none is known. */
 	description: string;
 	startedAtMs: number;
+};
+
+const kindOf = (task: BackgroundTask): BackgroundWorkKind => {
+	if (task.kind === "subagent") return "subagent";
+	return task.monitor ? "monitor" : "shell";
 };
 
 /**
@@ -36,13 +44,18 @@ export function listBackgroundWork(
 		if (statuses.get(binding.terminalId) === "working") continue;
 		for (const subagent of binding.subagents ?? []) {
 			work.push({
+				kind: "subagent",
 				description: subagent.description ?? subagent.agentType ?? "",
 				startedAtMs: subagent.startedAt,
 			});
 		}
 		for (const task of binding.backgroundTasks ?? []) {
 			if (isRunning(task))
-				work.push({ description: task.name, startedAtMs: task.startedAtMs });
+				work.push({
+					kind: kindOf(task),
+					description: task.name,
+					startedAtMs: task.startedAtMs,
+				});
 		}
 	}
 	return work;

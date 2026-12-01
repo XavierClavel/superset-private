@@ -12241,6 +12241,10 @@ msgstr "Model yang dipakai"
 msgid "Moderate reasoning effort"
 msgstr "Upaya penalaran sedang"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "Monitor"
+
 msgid "Monitor agents from your phone."
 msgstr "Pantau agen dari ponsel Anda."
 

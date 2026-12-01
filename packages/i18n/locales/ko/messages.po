@@ -12241,6 +12241,10 @@ msgstr "사용한 모델"
 msgid "Moderate reasoning effort"
 msgstr "적당한 추론"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "모니터"
+
 msgid "Monitor agents from your phone."
 msgstr "휴대폰에서 에이전트를 모니터링합니다."
 

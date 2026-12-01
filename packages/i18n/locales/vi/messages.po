@@ -12241,6 +12241,10 @@ msgstr "Mô hình đã dùng"
 msgid "Moderate reasoning effort"
 msgstr "Mức suy luận vừa phải"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "Giám sát"
+
 msgid "Monitor agents from your phone."
 msgstr "Theo dõi agent ngay trên điện thoại."
 

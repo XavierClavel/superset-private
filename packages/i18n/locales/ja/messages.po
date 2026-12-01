@@ -12241,6 +12241,10 @@ msgstr "使用モデル"
 msgid "Moderate reasoning effort"
 msgstr "中程度の推論"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "モニター"
+
 msgid "Monitor agents from your phone."
 msgstr "スマートフォンからエージェントを確認できます。"
 
