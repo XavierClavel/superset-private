@@ -109,6 +109,12 @@ if [ "$EVENT_TYPE" = "notification" ]; then
   esac
 fi
 
+# Claude fires SessionStart again after it compacts, also while idle. That is
+# not activity: forwarded, it marks a turn the user already saw as unread.
+if [ "$EVENT_TYPE" = "SessionStart" ] && [ "$(json_field source)" = "compact" ]; then
+  exit 0
+fi
+
 # UserPromptSubmit normalizes here; other aliases are mapped server-side
 # by mapEventType so the wire stays a single source of truth.
 [ "$EVENT_TYPE" = "UserPromptSubmit" ] && EVENT_TYPE="Start"

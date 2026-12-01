@@ -112,7 +112,7 @@ function writeHookManifest(home: string, orgId: string, endpoint: string) {
 
 describe("getNotifyScriptContent", () => {
 	it("bumps the notify hook marker when hook semantics change", () => {
-		expect(NOTIFY_SCRIPT_MARKER).toBe("# Superset agent notification hook v22");
+		expect(NOTIFY_SCRIPT_MARKER).toBe("# Superset agent notification hook v23");
 	});
 
 	it("forwards the main session's transcript path with its identity", async () => {
@@ -530,6 +530,21 @@ describe("getNotifyScriptContent", () => {
 
 		expect(result.exitCode).toBe(0);
 		expect(result.stderr.toString()).toBe("");
+	});
+
+	it("drops the session start a compaction fires, not the one a launch fires", () => {
+		const sessionStart = (source: string) =>
+			runNotifyHook(
+				{ hook_event_name: "SessionStart", source, session_id: "main-session" },
+				{ SUPERSET_AGENT_ID: "claude" },
+			);
+
+		const compacted = sessionStart("compact");
+		expect(compacted.exitCode).toBe(0);
+		expect(compacted.stderr.toString()).toBe("");
+		expect(sessionStart("startup").stderr.toString()).toContain(
+			"[notify-hook] event=SessionStart",
+		);
 	});
 });
 
