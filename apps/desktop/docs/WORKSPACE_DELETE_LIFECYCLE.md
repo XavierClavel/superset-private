@@ -51,6 +51,7 @@ to warnings (#6174).
 | **Concurrent destroy** | Process-local `destroysInFlight` guard → CONFLICT with `deleteInProgress` cause → renderer shows a toast and does NOT force-retry. Because the row is already gone (archive-first), UI-initiated double-deletes are mostly impossible anyway. |
 | **Local workspace** (`type = "local"`, or any row whose path is the project repo) | Record-only: archive → dispose PTYs → caches. No preflight, teardown, worktree removal or branch delete — the files are the repository, shared with the project's other local workspaces. `worktreeRemoved`/`branchDeleted` are always false. |
 | **Deleting the viewed workspace** | Renderer navigates away up-front (before the RPC), so the route never 404s; teardown failure still re-opens the global dialog on whatever route the user landed on. |
+| **Squash-merged, deleted or force-pushed branch** | No remote ref reaches the branch's commits, so `rev-list HEAD --not --remotes` counts them. For a GitHub project, `inspect` then asks GitHub for the HEAD commit; if GitHub has it, every commit is pushed and the dialog does not warn. When GitHub can't answer (no token, offline, 5 s timeout), the warning stays. |
 | **Repo with no remote** | `rev-list HEAD --not --remotes` counts *every* commit as unpushed → the dialog always warns → confirm becomes `force`. Since the flag split, teardown still runs; the only cost is a skipped preflight. |
 
 ## Renderer contract

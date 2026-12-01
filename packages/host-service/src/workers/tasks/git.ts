@@ -323,13 +323,14 @@ export const gitWorktreeStateTask = defineWorkerTask<
 		// forever. This treats exactly one commit as the empty baseline.
 		ignoreInitialCommit?: boolean;
 	},
-	{ hasChanges: boolean; hasUnpushedCommits: boolean }
+	{ hasChanges: boolean; hasUnpushedCommits: boolean; headSha: string | null }
 >({
 	type: "git/worktreeState",
 	handler: async ({ worktreePath, gitEnv, ignoreInitialCommit }) => {
 		const git = createUserSimpleGit(worktreePath, { env: gitEnv });
 		const status = await git.status();
 		let hasUnpushedCommits = false;
+		let headSha: string | null = null;
 		try {
 			const result = await git.raw([
 				"rev-list",
@@ -341,10 +342,11 @@ export const gitWorktreeStateTask = defineWorkerTask<
 			const count = Number.parseInt(result.trim(), 10);
 			hasUnpushedCommits =
 				Number.isFinite(count) && count > (ignoreInitialCommit ? 1 : 0);
+			headSha = (await git.revparse(["HEAD"])).trim();
 		} catch {
 			// Leave false — `rev-list` failure isn't a signal we can act on.
 		}
-		return { hasChanges: !status.isClean(), hasUnpushedCommits };
+		return { hasChanges: !status.isClean(), hasUnpushedCommits, headSha };
 	},
 });
 

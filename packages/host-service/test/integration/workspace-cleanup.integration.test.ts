@@ -22,8 +22,8 @@ import {
 import { __resetSessionsForTesting } from "../../src/terminal/terminal";
 import { __setAccountShellForTesting } from "../../src/terminal/user-shell";
 import { cloudFlows } from "../helpers/cloud-fakes";
-import { createTestHost } from "../helpers/createTestHost";
-import { createGitFixture } from "../helpers/git-fixture";
+import { createTestHost, type TestHost } from "../helpers/createTestHost";
+import { createGitFixture, type GitFixture } from "../helpers/git-fixture";
 import {
 	createBasicScenario,
 	createFeatureWorktreeScenario,
@@ -569,6 +569,68 @@ describe("workspaceCleanup.destroy integration", () => {
 		} finally {
 			await fresh.dispose();
 		}
+	});
+});
+
+describe("workspaceCleanup.inspect on a GitHub project", () => {
+	const commitsOnGitHub = new Set<string>();
+	const fakeOctokit = {
+		rest: {
+			git: {
+				getCommit: async (params: {
+					owner: string;
+					repo: string;
+					commit_sha: string;
+				}) => {
+					const { owner, repo, commit_sha } = params;
+					if (!commitsOnGitHub.has(`${owner}/${repo}@${commit_sha}`)) {
+						throw Object.assign(new Error("Not Found"), { status: 404 });
+					}
+					return { data: { sha: commit_sha } };
+				},
+			},
+		},
+	};
+	let host: TestHost;
+	let repo: GitFixture;
+	let workspaceId: string;
+	let headSha: string;
+
+	beforeEach(async () => {
+		commitsOnGitHub.clear();
+		host = await createTestHost({ githubFactory: async () => fakeOctokit });
+		repo = await createGitFixture();
+		await repo.git.addRemote("origin", "https://github.com/acme/app.git");
+		const { id: projectId } = seedProject(host, { repoPath: repo.repoPath });
+		await repo.commit("feature work");
+		const worktreePath = join(repo.repoPath, ".worktrees", "feature");
+		await repo.git.raw(["worktree", "add", "-b", "feature", worktreePath]);
+		headSha = (await repo.git.revparse(["HEAD"])).trim();
+		({ id: workspaceId } = seedWorkspace(host, {
+			projectId,
+			worktreePath,
+			branch: "feature",
+		}));
+	});
+
+	afterEach(async () => {
+		await host.dispose();
+		repo.dispose();
+	});
+
+	test("commits that GitHub has but no remote ref reaches are not unpushed", async () => {
+		commitsOnGitHub.add(`acme/app@${headSha}`);
+		const result = await host.trpc.workspaceCleanup.inspect.query({
+			workspaceId,
+		});
+		expect(result.hasUnpushedCommits).toBe(false);
+	});
+
+	test("commits that GitHub does not have are unpushed", async () => {
+		const result = await host.trpc.workspaceCleanup.inspect.query({
+			workspaceId,
+		});
+		expect(result.hasUnpushedCommits).toBe(true);
 	});
 });
 
