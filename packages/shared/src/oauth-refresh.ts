@@ -295,7 +295,7 @@ async function acquireLock<C extends OAuthConfig>(
 			const heartbeat = setInterval(() => {
 				if (!ownsLock()) return;
 				try {
-					const now = new Date();
+					const now = new Date(deps.now());
 					fs.utimesSync(lockPath, now, now);
 				} catch {}
 			}, deps.lockHeartbeatMs);
@@ -324,7 +324,7 @@ async function acquireLock<C extends OAuthConfig>(
 		}
 		try {
 			const observed = fs.readFileSync(lockPath, "utf-8");
-			const age = Date.now() - fs.statSync(lockPath).mtimeMs;
+			const age = deps.now() - fs.statSync(lockPath).mtimeMs;
 			if (age > deps.lockStaleMs) {
 				const corpse = `${lockPath}.${randomUUID()}.stale`;
 				fs.renameSync(lockPath, corpse);

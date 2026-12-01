@@ -433,10 +433,26 @@ describe("refreshStoredAuth", () => {
 
 	it("a holder slower than the stale threshold keeps its lock by heartbeat", async () => {
 		const h = makeHarness(staleAuth());
-		h.deps.lockStaleMs = 40;
+		let clock = Date.now();
+		h.deps.now = () => clock;
+		h.deps.lockTimeoutMs = 60_000;
+		const lockTouchedAt = async (time: number) => {
+			const giveUpAt = Date.now() + 100;
+			while (
+				fs.statSync(h.deps.lockPath).mtimeMs < time &&
+				Date.now() < giveUpAt
+			) {
+				await new Promise((resolve) => setTimeout(resolve, 2));
+			}
+		};
 		const realRefresh = h.deps.refresh;
 		h.deps.refresh = async (token) => {
-			await new Promise((resolve) => setTimeout(resolve, 150));
+			// Half a stale threshold per step: a waiter that polls before the
+			// heartbeat catches up still sees a fresh lock.
+			for (let step = 0; step < 4; step++) {
+				clock += h.deps.lockStaleMs / 2;
+				await lockTouchedAt(clock);
+			}
 			return realRefresh(token);
 		};
 		try {
