@@ -31,6 +31,7 @@ import { getHostWorktreeBaseDir } from "../settings/worktree-location";
 import { isInsideSessionsRoot } from "../workspace-creation/shared/session-paths";
 import { isInsideProjectWorktreesRoot } from "../workspace-creation/shared/worktree-paths";
 import { cleanupGitOps, isIndeterminateGitTaskFailure } from "./git-ops";
+import { isCommitOnGitHub } from "./is-commit-on-github";
 import { isLocalCheckoutWorkspace } from "./is-local-checkout-workspace";
 import { removeDirectoryTree } from "./remove-directory-tree";
 
@@ -161,7 +162,14 @@ export const workspaceCleanupRouter = router({
 					canDelete: true,
 					reason: null,
 					hasChanges: state.hasChanges,
-					hasUnpushedCommits: state.hasUnpushedCommits,
+					hasUnpushedCommits:
+						state.hasUnpushedCommits &&
+						!(await isCommitOnGitHub(
+							ctx,
+							local.projectId,
+							state.headSha,
+							signal,
+						)),
 					sharesProjectCheckout: false,
 				};
 			} catch {

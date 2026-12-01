@@ -40,7 +40,11 @@ type ProjectRow = {
 	name?: string;
 };
 
-type WorktreeState = { hasChanges: boolean; hasUnpushedCommits: boolean };
+type WorktreeState = {
+	hasChanges: boolean;
+	hasUnpushedCommits: boolean;
+	headSha?: string | null;
+};
 
 interface ContextSpec {
 	workspace?: WorkspaceRow;
@@ -80,9 +84,14 @@ Object.assign(cleanupGitOps, {
 		return {};
 	},
 	readWorktreeState: async () => {
-		const state = gitOpsSpec.worktreeState;
-		if (typeof state === "function") return state();
-		return state ?? { hasChanges: false, hasUnpushedCommits: false };
+		const spec = gitOpsSpec.worktreeState;
+		const state = typeof spec === "function" ? await spec() : spec;
+		return {
+			hasChanges: false,
+			hasUnpushedCommits: false,
+			headSha: null,
+			...state,
+		};
 	},
 	removeWorktree: async () =>
 		gitOpsSpec.removeWorktree

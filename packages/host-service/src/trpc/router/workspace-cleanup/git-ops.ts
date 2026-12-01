@@ -50,7 +50,11 @@ export const cleanupGitOps = {
 			ignoreInitialCommit?: boolean;
 		},
 		signal?: AbortSignal,
-	): Promise<{ hasChanges: boolean; hasUnpushedCommits: boolean }> {
+	): Promise<{
+		hasChanges: boolean;
+		hasUnpushedCommits: boolean;
+		headSha: string | null;
+	}> {
 		return getHostWorkerPool().run(gitWorktreeStateTask, input, {
 			timeoutMs: 15_000,
 			signal,
