@@ -65,6 +65,7 @@ import {
 	SqliteTerminalAgentBindingPersistence,
 	TerminalAgentStore,
 } from "./terminal-agents";
+import { restoreBackgroundTasks } from "./terminal-agents/refresh-background-tasks";
 import { sendToAgent } from "./terminal-agents/send-to-agent";
 import { appRouter } from "./trpc/router";
 import {
@@ -267,6 +268,10 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		);
 	}
 	const terminalAgentStore = new TerminalAgentStore(terminalAgentPersistence);
+	void restoreBackgroundTasks(
+		{ terminalAgentStore, eventBus },
+		terminalAgentPersistence,
+	);
 
 	const pageWatch = new PageWatchManager({
 		api: {

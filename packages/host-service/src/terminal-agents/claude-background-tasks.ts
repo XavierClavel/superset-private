@@ -34,15 +34,14 @@ function parseLine(line: string): Json | null {
 }
 
 /**
- * Background shells and monitors of a Claude Code session, read from its
- * transcript. A task starts with the tool result that names it and ends with
- * the `<task-notification>` Claude queues for it, or with the result of the
- * `TaskStop` call that stopped it, for which Claude queues no notification.
- * The notification of a task that ends at once can come before the tool
- * result that starts it, and one notification can name several tasks.
- * Hooks give no signal for either. Background subagents are left out: their
- * own hooks report them.
- * Only their descriptions are kept, which hooks do not carry.
+ * Background shells, monitors and subagents of a Claude Code session, read
+ * from its transcript. A task starts with the tool result that names it and
+ * ends with the `<task-notification>` Claude queues for it, or with the result
+ * of the `TaskStop` call that stopped it, for which Claude queues no
+ * notification. The notification of a task that ends at once can come before
+ * the tool result that starts it, and one notification can name several tasks.
+ * Hooks give no signal for shells and monitors. Subagents have their own hooks,
+ * which carry no description, and send none while the host is down.
  *
  * Also tracks a running `/loop`: a wakeup scheduled for later, or a recurring
  * cron job not yet deleted.
@@ -57,6 +56,7 @@ export class ClaudeBackgroundTasks {
 	private readonly running = new Map<string, BackgroundTask>();
 	private readonly endedBeforeStart = new Set<string>();
 	private readonly subagentDescriptions = new Map<string, string>();
+	private readonly subagentStarts = new Map<string, number>();
 	private readonly loopCalls = new Map<string, { name: string; input: Json }>();
 	private wakeupAt = 0;
 	private readonly crons = new Set<string>();
@@ -106,6 +106,7 @@ export class ClaudeBackgroundTasks {
 		this.running.clear();
 		this.endedBeforeStart.clear();
 		this.subagentDescriptions.clear();
+		this.subagentStarts.clear();
 		this.loopCalls.clear();
 		this.wakeupAt = 0;
 		this.crons.clear();
@@ -118,6 +119,11 @@ export class ClaudeBackgroundTasks {
 
 	subagentDescription(subagentId: string): string | undefined {
 		return this.subagentDescriptions.get(subagentId);
+	}
+
+	/** Start time of each background subagent still running, by id. */
+	runningSubagents(): ReadonlyMap<string, number> {
+		return this.subagentStarts;
 	}
 
 	private consume(bytes: Buffer): void {
@@ -178,7 +184,7 @@ export class ClaudeBackgroundTasks {
 	}
 
 	private end(taskId: string): void {
-		if (this.running.delete(taskId)) {
+		if (this.running.delete(taskId) || this.subagentStarts.delete(taskId)) {
 			this.revision++;
 			return;
 		}
@@ -239,8 +245,12 @@ export class ClaudeBackgroundTasks {
 		const description = asString(result?.description);
 		if (!id || !description) return;
 		this.subagentDescriptions.set(id, description);
-		this.revision++;
 		dropOldest(this.subagentDescriptions);
+		if (!this.endedBeforeStart.delete(id)) {
+			this.subagentStarts.set(id, Date.parse(asString(entry.timestamp) ?? ""));
+			dropOldest(this.subagentStarts);
+		}
+		this.revision++;
 	}
 
 	private noteStart(entry: Json | null): void {
