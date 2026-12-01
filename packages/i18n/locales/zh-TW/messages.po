@@ -12241,6 +12241,10 @@ msgstr "使用的模型"
 msgid "Moderate reasoning effort"
 msgstr "適中的推理投入"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "監視器"
+
 msgid "Monitor agents from your phone."
 msgstr "在手機上監控代理程式。"
 

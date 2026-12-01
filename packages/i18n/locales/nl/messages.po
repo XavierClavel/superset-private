@@ -12241,6 +12241,10 @@ msgstr "Gebruikte modellen"
 msgid "Moderate reasoning effort"
 msgstr "Gemiddelde redeneerinspanning"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "Monitor"
+
 msgid "Monitor agents from your phone."
 msgstr "Volg agents vanaf je telefoon."
 

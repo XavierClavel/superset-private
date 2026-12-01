@@ -52,7 +52,10 @@ export class ClaudeBackgroundTasks {
 	private path: string | null = null;
 	private offset = 0;
 	private remainder: Buffer = Buffer.alloc(0);
-	private readonly launches = new Map<string, string>();
+	private readonly launches = new Map<
+		string,
+		{ name: string; monitor: boolean }
+	>();
 	private readonly running = new Map<string, BackgroundTask>();
 	private readonly endedBeforeStart = new Set<string>();
 	private readonly subagentDescriptions = new Map<string, string>();
@@ -208,10 +211,10 @@ export class ClaudeBackgroundTasks {
 			}
 			const isMonitor = name === "Monitor";
 			if (!isMonitor && input.run_in_background !== true) continue;
-			this.launches.set(
-				id,
-				asString(input.description) ?? asString(input.command) ?? "",
-			);
+			this.launches.set(id, {
+				name: asString(input.description) ?? asString(input.command) ?? "",
+				monitor: isMonitor,
+			});
 			dropOldest(this.launches);
 		}
 	}
@@ -258,19 +261,20 @@ export class ClaudeBackgroundTasks {
 		const result = asObject(entry.toolUseResult);
 		if (!result) return;
 		const toolUseId = this.toolUseIdOf(entry);
-		const launchName =
+		const launch =
 			toolUseId === undefined ? undefined : this.launches.get(toolUseId);
 		const taskId =
 			asString(result.backgroundTaskId) ??
-			(launchName === undefined ? undefined : asString(result.taskId));
+			(launch === undefined ? undefined : asString(result.taskId));
 		if (!taskId) return;
 		if (toolUseId) this.launches.delete(toolUseId);
 		if (this.endedBeforeStart.delete(taskId)) return;
 		this.running.set(taskId, {
 			id: taskId,
 			kind: "process",
-			name: launchName ?? "",
+			name: launch?.name ?? "",
 			canStop: false,
+			...(launch?.monitor ? { monitor: true } : {}),
 			startedAtMs: Date.parse(asString(entry.timestamp) ?? ""),
 		});
 		this.revision++;

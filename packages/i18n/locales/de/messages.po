@@ -12241,6 +12241,10 @@ msgstr "Genutzte Modelle"
 msgid "Moderate reasoning effort"
 msgstr "Moderates Reasoning"
 
+msgctxt "background task type"
+msgid "Monitor"
+msgstr "Monitor"
+
 msgid "Monitor agents from your phone."
 msgstr "Behalte deine Agenten vom Handy aus im Blick."
 
