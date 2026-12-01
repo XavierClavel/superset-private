@@ -5,12 +5,7 @@ INPUT=$(cat)
 
 [ -n "$SUPERSET_TERMINAL_ID" ] || [ -n "$SUPERSET_TAB_ID" ] || exit 0
 
-case "$SUPERSET_PAGES_NUDGE" in
-  0|off|OFF|false|FALSE|no|NO) exit 0 ;;
-esac
-
 APP_HOME="${SUPERSET_HOME_DIR:-$(dirname "$0")/..}"
-[ "$(head -n 1 "$APP_HOME/publish-target" 2>/dev/null | tr -d '[:space:]')" = "artifact" ] && exit 0
 
 json_field() {
   printf '%s' "$INPUT" | grep -oE "\"$1\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | head -n 1 | grep -oE '"[^"]*"$' | tr -d '"'
@@ -22,6 +17,31 @@ case "$(json_field action)" in
   ""|publish) ;;
   *) exit 0 ;;
 esac
+
+if [ "$(json_field hook_event_name)" = "PostToolUse" ]; then
+  printf '%s' "$INPUT" | grep -qE '"asset"[[:space:]]*:[[:space:]]*true' && exit 0
+  ARTIFACT_ID=$(json_field artifact_id | tr -cd '[:alnum:]-')
+  [ -n "$ARTIFACT_ID" ] || exit 0
+  WORKSPACE_ID=$(printf '%s' "$SUPERSET_WORKSPACE_ID" | tr -cd '[:alnum:]-')
+  RECORD_DIR="$APP_HOME/claude-artifacts"
+  RECORD_FILE="$RECORD_DIR/$ARTIFACT_ID.json"
+  mkdir -p "$RECORD_DIR" 2>/dev/null || exit 0
+  NOW=$(date +%s)
+  CREATED_AT=$(head -c 200 "$RECORD_FILE" 2>/dev/null | grep -oE '"createdAt":[0-9]+' | head -n 1 | cut -d: -f2)
+  [ -n "$CREATED_AT" ] || CREATED_AT=$NOW
+  TMP_FILE="$RECORD_DIR/.$ARTIFACT_ID.$$"
+  printf '{"workspaceId":"%s","createdAt":%s,"updatedAt":%s,"hook":%s}\n' "$WORKSPACE_ID" "$CREATED_AT" "$NOW" "$INPUT" > "$TMP_FILE" \
+    && mv -f "$TMP_FILE" "$RECORD_FILE"
+  rm -f "$TMP_FILE"
+  exit 0
+fi
+
+case "$SUPERSET_PAGES_NUDGE" in
+  0|off|OFF|false|FALSE|no|NO) exit 0 ;;
+esac
+
+[ "$(head -n 1 "$APP_HOME/publish-target" 2>/dev/null | tr -d '[:space:]')" = "artifact" ] && exit 0
+
 [ -n "$(json_field url)" ] && exit 0
 
 SESSION_KEY=$(json_field session_id)

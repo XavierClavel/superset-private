@@ -1893,7 +1893,7 @@ describe("agent-wrappers claude settings.json", () => {
 		);
 	});
 
-	it("registers the Artifact guard as a PreToolUse hook", () => {
+	it("registers the Artifact hook before and after the tool runs", () => {
 		const content = requireContent(
 			getClaudeGlobalSettingsJsonContent("/tmp/.superset/hooks/notify.sh"),
 		);
@@ -1907,11 +1907,13 @@ describe("agent-wrappers claude settings.json", () => {
 			>;
 		};
 
-		const guards = parsed.hooks.PreToolUse.filter(
-			(def) => def.matcher === "Artifact",
-		);
-		expect(guards).toHaveLength(1);
-		expect(guards[0]?.hooks[0]?.command).toBe(managedArtifactGuardCommand);
+		for (const event of ["PreToolUse", "PostToolUse"]) {
+			const guards = (parsed.hooks[event] ?? []).filter(
+				(def) => def.matcher === "Artifact",
+			);
+			expect(guards).toHaveLength(1);
+			expect(guards[0]?.hooks[0]?.command).toBe(managedArtifactGuardCommand);
+		}
 		expect(managedArtifactGuardCommand).toContain(
 			"$SUPERSET_HOME_DIR/hooks/artifact-guard.sh",
 		);
@@ -1939,9 +1941,11 @@ describe("agent-wrappers claude settings.json", () => {
 		const parsed = JSON.parse(second) as {
 			hooks: Record<string, Array<{ matcher?: string }>>;
 		};
-		expect(
-			parsed.hooks.PreToolUse.filter((def) => def.matcher === "Artifact"),
-		).toHaveLength(1);
+		for (const event of ["PreToolUse", "PostToolUse"]) {
+			expect(
+				(parsed.hooks[event] ?? []).filter((def) => def.matcher === "Artifact"),
+			).toHaveLength(1);
+		}
 	});
 
 	it("removes the Artifact guard on teardown and keeps user PreToolUse hooks", () => {
@@ -1981,9 +1985,11 @@ describe("agent-wrappers claude settings.json", () => {
 		};
 		const remaining = parsed.hooks?.PreToolUse ?? [];
 		expect(
-			remaining.some((def) =>
-				def.hooks.some((hook) => hook.command.includes("artifact-guard.sh")),
-			),
+			Object.values(parsed.hooks ?? {})
+				.flat()
+				.some((def) =>
+					def.hooks.some((hook) => hook.command.includes("artifact-guard.sh")),
+				),
 		).toBe(false);
 		expect(
 			remaining.some((def) =>

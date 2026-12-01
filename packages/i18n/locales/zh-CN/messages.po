@@ -1994,6 +1994,7 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "操作"
 
+#. placeholder {0}: artifact.title
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
 msgstr "{0}的操作"
@@ -4490,6 +4491,9 @@ msgstr "CI失败"
 
 msgid "Clarify this"
 msgstr "阐明这里"
+
+msgid "Claude artifact"
+msgstr "Claude 工件"
 
 msgid "Claude artifacts"
 msgstr "Claude 工件"

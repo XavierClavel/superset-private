@@ -72,7 +72,8 @@ export function getClaudeManagedHookCommand(): string {
 	return getManagedNotifyHookCommand("claude");
 }
 
-export const CLAUDE_ARTIFACT_GUARD_EVENT = "PreToolUse";
+/** PreToolUse nudges toward a page; PostToolUse lists the artifact in the Pages tab. */
+export const CLAUDE_ARTIFACT_GUARD_EVENTS = ["PreToolUse", "PostToolUse"];
 export const CLAUDE_ARTIFACT_GUARD_MATCHER = "Artifact";
 
 /**
@@ -107,15 +108,17 @@ function claudeHooksSpec(
 		CLAUDE_MANAGED_EVENTS,
 		getClaudeManagedHookCommand(),
 	);
-	desiredEntriesByEvent[CLAUDE_ARTIFACT_GUARD_EVENT] = [
-		...(desiredEntriesByEvent[CLAUDE_ARTIFACT_GUARD_EVENT] ?? []),
-		{
-			matcher: CLAUDE_ARTIFACT_GUARD_MATCHER,
-			hooks: [
-				{ type: "command", command: getManagedArtifactGuardHookCommand() },
-			],
-		},
-	];
+	for (const event of CLAUDE_ARTIFACT_GUARD_EVENTS) {
+		desiredEntriesByEvent[event] = [
+			...(desiredEntriesByEvent[event] ?? []),
+			{
+				matcher: CLAUDE_ARTIFACT_GUARD_MATCHER,
+				hooks: [
+					{ type: "command", command: getManagedArtifactGuardHookCommand() },
+				],
+			},
+		];
+	}
 	return {
 		fileLabel: "Claude settings.json",
 		agentLabel: "Claude",

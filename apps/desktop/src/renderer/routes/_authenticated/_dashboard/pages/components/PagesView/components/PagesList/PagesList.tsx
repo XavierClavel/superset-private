@@ -6,6 +6,7 @@ import { Tabs, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LuSearch } from "react-icons/lu";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import { FeatureHeader } from "renderer/routes/_authenticated/_dashboard/components/FeatureHeader";
 import { LoadMoreSentinel } from "renderer/routes/_authenticated/_dashboard/components/LoadMoreSentinel";
 import { useDebouncedSearchNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDebouncedSearchNavigation";
@@ -15,6 +16,11 @@ import { type PageScope, serverScope } from "../../../../utils/pageScope";
 import { PagesGrid } from "../../../PagesGrid";
 import { AuthorFilter, type PageAuthorOption } from "../AuthorFilter";
 import { type PageWorkspaceOption, WorkspaceFilter } from "../WorkspaceFilter";
+import {
+	addClaudeArtifactWorkspaceCounts,
+	filterClaudeArtifacts,
+	mergeClaudeArtifacts,
+} from "./utils/claudeArtifacts";
 
 const TABS: Array<{ value: PageScope }> = [
 	{ value: "all" },
@@ -108,15 +114,32 @@ export function PagesList({
 		...(workspaceId ? { workspaceId } : {}),
 		pinnedIds: favoritePageIds,
 	});
+	const { data: allArtifacts = [] } =
+		electronTrpc.claudeArtifacts.list.useQuery();
+	const artifactsInAnyWorkspace = useMemo(
+		() =>
+			filterClaudeArtifacts(allArtifacts, { search, authorId, currentUserId }),
+		[allArtifacts, search, authorId, currentUserId],
+	);
+	const artifacts = useMemo(
+		() =>
+			workspaceId === null
+				? artifactsInAnyWorkspace
+				: artifactsInAnyWorkspace.filter(
+						(artifact) => artifact.workspaceId === workspaceId,
+					),
+		[artifactsInAnyWorkspace, workspaceId],
+	);
+
 	const counts = useMemo(
 		() => ({
-			all: countsQuery.data?.all ?? 0,
+			all: (countsQuery.data?.all ?? 0) + artifacts.length,
 			pinned: countsQuery.data?.pinned ?? 0,
 			team: countsQuery.data?.team ?? 0,
 			shared: countsQuery.data?.shared ?? 0,
-			mine: countsQuery.data?.mine ?? 0,
+			mine: (countsQuery.data?.mine ?? 0) + artifacts.length,
 		}),
-		[countsQuery.data],
+		[countsQuery.data, artifacts.length],
 	);
 
 	const listInput = useMemo(() => pagesListInput(filter), [filter]);
@@ -190,7 +213,10 @@ export function PagesList({
 
 	const workspaceOptions = useMemo<PageWorkspaceOption[]>(
 		() =>
-			(countsQuery.data?.workspaces ?? [])
+			addClaudeArtifactWorkspaceCounts(
+				countsQuery.data?.workspaces ?? [],
+				artifactsInAnyWorkspace,
+			)
 				.filter((row) => workspaceNames.has(row.workspaceId))
 				.map((row) => ({
 					workspaceId: row.workspaceId,
@@ -198,7 +224,7 @@ export function PagesList({
 					count: row.count,
 				}))
 				.sort((a, b) => a.name.localeCompare(b.name)),
-		[countsQuery.data, workspaceNames],
+		[countsQuery.data, artifactsInAnyWorkspace, workspaceNames],
 	);
 
 	const tabs = useMemo(
@@ -212,6 +238,16 @@ export function PagesList({
 		[counts, scope],
 	);
 
+	const entries = useMemo(
+		() =>
+			mergeClaudeArtifacts(
+				items,
+				scope === "all" || scope === "mine" ? artifacts : [],
+				hasNextPage,
+			),
+		[items, scope, artifacts, hasNextPage],
+	);
+
 	const hasFilters =
 		Boolean(search.trim()) ||
 		scope !== "all" ||
@@ -220,7 +256,7 @@ export function PagesList({
 	// From the list, not the counts: those arrive on their own query, and a
 	// zero default while they are in flight would blank a loaded grid.
 	const orgEmpty =
-		!hasFilters && !pages.isPending && !pages.error && items.length === 0;
+		!hasFilters && !pages.isPending && !pages.error && entries.length === 0;
 
 	return (
 		<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
@@ -285,13 +321,13 @@ export function PagesList({
 				</div>
 
 				<PagesGrid
-					pages={items}
+					entries={entries}
 					onCreate={onCreateWithAgent}
 					isCreating={creatingWithAgent}
 					pinnedPageIds={favoritePageIdSet}
 					currentUserId={currentUserId}
 					isPending={pages.isPending}
-					error={items.length === 0 ? pages.error?.message : undefined}
+					error={entries.length === 0 ? pages.error?.message : undefined}
 					hasFilters={!orgEmpty && hasFilters}
 					onOpen={onOpenPage}
 					onTogglePin={onTogglePin}

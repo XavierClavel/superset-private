@@ -1994,6 +1994,7 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "Hành động"
 
+#. placeholder {0}: artifact.title
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
 msgstr "Hành động cho {0}"
@@ -4490,6 +4491,9 @@ msgstr "CI thất bại"
 
 msgid "Clarify this"
 msgstr "Làm rõ điều này"
+
+msgid "Claude artifact"
+msgstr "Artifact Claude"
 
 msgid "Claude artifacts"
 msgstr "Artifact Claude"

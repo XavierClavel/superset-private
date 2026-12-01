@@ -1,4 +1,5 @@
 import { Trans } from "@lingui/react/macro";
+import type { ClaudeArtifact } from "@superset/agent-setup/claude-artifacts";
 import { Button } from "@superset/ui/button";
 import {
 	Empty,
@@ -10,7 +11,12 @@ import {
 import { Skeleton } from "@superset/ui/skeleton";
 import { LuFileText, LuPlus, LuSearchX } from "react-icons/lu";
 import { THUMBNAIL_ASPECT_RATIO } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
+import { ClaudeArtifactCard } from "./components/ClaudeArtifactCard";
 import { PageCard, type PageCardItem } from "./components/PageCard";
+
+export type PagesGridEntry =
+	| { kind: "page"; page: PageCardItem }
+	| { kind: "artifact"; artifact: ClaudeArtifact };
 
 const SKELETON_KEYS = [
 	"skeleton-a",
@@ -24,7 +30,7 @@ const SKELETON_KEYS = [
 interface PagesGridProps {
 	onCreate: () => void;
 	isCreating: boolean;
-	pages: PageCardItem[];
+	entries: PagesGridEntry[];
 	pinnedPageIds: ReadonlySet<string>;
 	currentUserId: string | undefined;
 	isPending: boolean;
@@ -39,7 +45,7 @@ interface PagesGridProps {
 export function PagesGrid({
 	onCreate,
 	isCreating,
-	pages,
+	entries,
 	pinnedPageIds,
 	currentUserId,
 	isPending,
@@ -76,7 +82,7 @@ export function PagesGrid({
 		return <p className="mt-6 text-muted-foreground text-sm">{error}</p>;
 	}
 
-	if (pages.length === 0) {
+	if (entries.length === 0) {
 		return (
 			<Empty className="my-auto min-h-80 border-0 py-20 md:py-20">
 				<EmptyHeader>
@@ -121,18 +127,25 @@ export function PagesGrid({
 
 	return (
 		<div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			{pages.map((page) => (
-				<PageCard
-					key={page.id}
-					page={page}
-					isPinned={pinnedPageIds.has(page.id)}
-					currentUserId={currentUserId}
-					onOpen={onOpen}
-					onTogglePin={onTogglePin}
-					onDelete={onDelete}
-					onDuplicate={onDuplicate}
-				/>
-			))}
+			{entries.map((entry) =>
+				entry.kind === "artifact" ? (
+					<ClaudeArtifactCard
+						key={entry.artifact.id}
+						artifact={entry.artifact}
+					/>
+				) : (
+					<PageCard
+						key={entry.page.id}
+						page={entry.page}
+						isPinned={pinnedPageIds.has(entry.page.id)}
+						currentUserId={currentUserId}
+						onOpen={onOpen}
+						onTogglePin={onTogglePin}
+						onDelete={onDelete}
+						onDuplicate={onDuplicate}
+					/>
+				),
+			)}
 		</div>
 	);
 }

@@ -1,1 +1,1 @@
-export { PagesGrid } from "./PagesGrid";
+export { PagesGrid, type PagesGridEntry } from "./PagesGrid";
