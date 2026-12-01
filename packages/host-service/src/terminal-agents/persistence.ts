@@ -515,6 +515,37 @@ export class SqliteTerminalAgentBindingPersistence
 		return rows.map(rowToBinding);
 	}
 
+	/** The transcript each live binding's harness reported, where it did. */
+	listLiveTranscripts(): {
+		terminalId: string;
+		workspaceId: string;
+		transcriptPath: string;
+	}[] {
+		return this.db
+			.select({
+				terminalId: terminalAgentBindings.terminalId,
+				workspaceId: terminalAgentBindings.workspaceId,
+				transcriptPath: terminalAgentBindings.transcriptPath,
+			})
+			.from(terminalAgentBindings)
+			.innerJoin(
+				terminalSessions,
+				eq(terminalAgentBindings.terminalId, terminalSessions.id),
+			)
+			.where(
+				and(
+					eq(terminalSessions.status, "active"),
+					isNull(terminalSessions.disposeRequestedAt),
+					isNotNull(terminalSessions.originWorkspaceId),
+					isNull(terminalAgentBindings.endedAt),
+				),
+			)
+			.all()
+			.flatMap(({ transcriptPath, ...row }) =>
+				transcriptPath ? [{ ...row, transcriptPath }] : [],
+			);
+	}
+
 	findLiveActive(
 		workspaceId: string,
 		agentId: TerminalAgentId,

@@ -144,6 +144,44 @@ describe("TerminalAgentStore", () => {
 		}
 	});
 
+	it("adds a running background subagent that no hook has reported", async () => {
+		const dir = mkdtempSync(path.join(tmpdir(), "store-bg-"));
+		const transcript = path.join(dir, "session.jsonl");
+		const startedAt = "2026-11-27T09:15:00.000Z";
+		writeFileSync(
+			transcript,
+			`${JSON.stringify({
+				type: "user",
+				timestamp: startedAt,
+				toolUseResult: {
+					isAsync: true,
+					agentId: "a1",
+					description: "Review the diff",
+				},
+			})}\n`,
+		);
+		try {
+			store.recordEvent({
+				terminalId: "t1",
+				workspaceId: WORKSPACE,
+				eventType: "Stop",
+				agentId: "claude",
+				occurredAt: Date.now(),
+			});
+
+			expect(await store.refreshBackgroundTasks("t1", transcript)).toBe(true);
+			expect(store.listByWorkspace(WORKSPACE)[0]?.subagents).toEqual([
+				expect.objectContaining({
+					id: "a1",
+					description: "Review the diff",
+					startedAt: Date.parse(startedAt),
+				}),
+			]);
+		} finally {
+			rmSync(dir, { recursive: true });
+		}
+	});
+
 	it("reports every hook event as activity, a subagent's included, even when the status does not change", () => {
 		let activity = 0;
 		store.on("activity", () => {

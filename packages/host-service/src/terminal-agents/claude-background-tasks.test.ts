@@ -170,6 +170,34 @@ describe("ClaudeBackgroundTasks", () => {
 		expect(reader.subagentDescription("a1")).toBe("Review the diff");
 	});
 
+	test("tracks a background subagent until it reports", async () => {
+		const file = transcript();
+		const reader = new ClaudeBackgroundTasks();
+		const startedAt = "2026-11-27T09:15:00.000Z";
+		appendFileSync(
+			file,
+			result(
+				"tool-1",
+				{ isAsync: true, agentId: "a1", description: "Review the diff" },
+				startedAt,
+			) +
+				result("tool-2", {
+					isAsync: true,
+					agentId: "a2",
+					description: "Review the tests",
+				}),
+		);
+		await reader.read(file);
+		expect([...reader.runningSubagents()]).toEqual([
+			["a1", Date.parse(startedAt)],
+			["a2", expect.any(Number)],
+		]);
+
+		appendFileSync(file, notification("a2"));
+		await reader.read(file);
+		expect([...reader.runningSubagents().keys()]).toEqual(["a1"]);
+	});
+
 	test("loops while a wakeup is scheduled for later", async () => {
 		const file = transcript();
 		let now = 1_000;

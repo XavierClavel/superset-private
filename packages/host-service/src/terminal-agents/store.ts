@@ -252,7 +252,8 @@ export class TerminalAgentStore extends EventEmitter {
 
 	/**
 	 * Re-read the background shells and monitors of the terminal's Claude
-	 * session from its transcript.
+	 * session from its transcript, and add to the roster the background
+	 * subagents it shows running that no hook has reported.
 	 */
 	async refreshBackgroundTasks(
 		terminalId: string,
@@ -270,8 +271,22 @@ export class TerminalAgentStore extends EventEmitter {
 		if (entry.revision === entry.reader.revision) return false;
 		entry.revision = entry.reader.revision;
 		entry.tasks = tasks;
+		this.addUnreportedSubagents(terminalId, entry.reader.runningSubagents());
 		this.emit("change", binding.workspaceId);
 		return true;
+	}
+
+	private addUnreportedSubagents(
+		terminalId: string,
+		running: ReadonlyMap<string, number>,
+	): void {
+		if (running.size === 0) return;
+		const roster = this.subagentsByTerminal.get(terminalId) ?? new Map();
+		const now = Date.now();
+		for (const [id, startedAt] of running) {
+			if (!roster.has(id)) roster.set(id, { id, startedAt, lastEventAt: now });
+		}
+		this.subagentsByTerminal.set(terminalId, roster);
 	}
 
 	/** An agent did something; the sandbox keepalive listens for this. */

@@ -6,6 +6,7 @@ import { terminalSessions } from "../../../db/schema";
 import { mapEventType } from "../../../events";
 import { verifyAttributionToken } from "../../../terminal-agents/attribution-token";
 import { recordTerminalAgentTranscriptPath } from "../../../terminal-agents/persistence";
+import { refreshBackgroundTasks } from "../../../terminal-agents/refresh-background-tasks";
 import { isTrustedTranscriptPath } from "../../../terminal-agents/transcript-path";
 import { protectedProcedure, publicProcedure, router } from "../../index";
 import { captureSessionAccount } from "../usage/session-account/session-account";
@@ -218,17 +219,11 @@ export const notificationsRouter = router({
 				transcriptPath,
 			});
 			if (eventType === "Stop") {
-				const workspaceId = terminalSession.originWorkspaceId;
-				void ctx.terminalAgentStore
-					.refreshBackgroundTasks(input.terminalId, transcriptPath)
-					.then((changed) => {
-						if (!changed) return;
-						ctx.eventBus.broadcastAgentBindingsChanged({
-							workspaceId,
-							occurredAt: Date.now(),
-						});
-					})
-					.catch(() => {});
+				void refreshBackgroundTasks(ctx, {
+					terminalId: input.terminalId,
+					workspaceId: terminalSession.originWorkspaceId,
+					transcriptPath,
+				});
 			}
 		}
 
