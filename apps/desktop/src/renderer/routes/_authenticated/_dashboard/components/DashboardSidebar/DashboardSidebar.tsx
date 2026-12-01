@@ -298,10 +298,9 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	const isExpandingRowFilterActive =
 		trimmedFilterQuery !== "" || hostFilter !== "all";
 	const isExpandingFilterActive = isExpandingRowFilterActive || isRecentView;
-	// The sort modes only reorder rows inside a project, so the project list
-	// is still the manual order and stays draggable; only a filter, which
-	// hides projects outright, makes a project drop unsafe to commit.
-	const isProjectDragDisabled = isFilterActive;
+	// A project drop is unsafe only while a filter hides projects; a label
+	// filter keeps every project, so the list is still the manual order.
+	const isProjectDragDisabled = isExpandingFilterActive;
 	const displayedProjectTree = useMemo(
 		() =>
 			buildSidebarProjectTree({
