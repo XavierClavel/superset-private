@@ -427,18 +427,21 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		}
 	}, [cloudWorkspaces, isCloudListFresh, pruneWorkspaceSeen]);
 
+	const sidebarWorkspaces = useMemo(
+		() => [
+			...pinnedWorkspaces,
+			...sessionWorkspaces,
+			...orderedGroups.flatMap((project) =>
+				getProjectChildrenWorkspaces(project.children),
+			),
+		],
+		[pinnedWorkspaces, sessionWorkspaces, orderedGroups],
+	);
+
 	const statusWorkspaces = useMemo<SidebarStatusWorkspaceRef[]>(() => {
 		const byId = new Map<string, SidebarStatusWorkspaceRef>();
-		for (const workspace of pinnedWorkspaces) {
+		for (const workspace of sidebarWorkspaces) {
 			byId.set(workspace.id, { id: workspace.id, hostId: workspace.hostId });
-		}
-		for (const workspace of sessionWorkspaces) {
-			byId.set(workspace.id, { id: workspace.id, hostId: workspace.hostId });
-		}
-		for (const project of orderedGroups) {
-			for (const workspace of getProjectChildrenWorkspaces(project.children)) {
-				byId.set(workspace.id, { id: workspace.id, hostId: workspace.hostId });
-			}
 		}
 		for (const cloud of cloudWorkspaces ?? []) {
 			byId.set(cloud.id, {
@@ -449,15 +452,11 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 			});
 		}
 		return [...byId.values()];
-	}, [pinnedWorkspaces, sessionWorkspaces, orderedGroups, cloudWorkspaces]);
+	}, [sidebarWorkspaces, cloudWorkspaces]);
 
 	const staleSessionIds = useMemo(
-		() =>
-			getStaleSessionIds([
-				...sessionWorkspaces,
-				...pinnedWorkspaces.filter((workspace) => workspace.projectId === null),
-			]),
-		[sessionWorkspaces, pinnedWorkspaces],
+		() => getStaleSessionIds(sidebarWorkspaces),
+		[sidebarWorkspaces],
 	);
 
 	const activeProject = useMemo(() => {
