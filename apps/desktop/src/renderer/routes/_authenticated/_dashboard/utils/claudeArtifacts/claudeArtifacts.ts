@@ -1,6 +1,12 @@
 import type { ClaudeArtifact } from "@superset/agent-setup/claude-artifacts";
-import type { PagesGridEntry } from "../../../../../PagesGrid";
-import type { PageCardItem } from "../../../../../PagesGrid/components/PageCard";
+
+export type ClaudeArtifactEntry<Page> =
+	| { kind: "page"; page: Page }
+	| { kind: "artifact"; artifact: ClaudeArtifact };
+
+interface DatedPage {
+	createdAt: Date | string;
+}
 
 /** Artifacts are always the current user's own: another author matches none. */
 export function filterClaudeArtifacts(
@@ -34,7 +40,7 @@ export function addClaudeArtifactWorkspaceCounts(
 	return [...counts].map(([workspaceId, count]) => ({ workspaceId, count }));
 }
 
-function createdAt(entry: PagesGridEntry): number {
+function createdAt(entry: ClaudeArtifactEntry<DatedPage>): number {
 	return entry.kind === "page"
 		? new Date(entry.page.createdAt).getTime()
 		: entry.artifact.createdAt;
@@ -44,7 +50,7 @@ function createdAt(entry: PagesGridEntry): number {
  * Pages arrive newest first, one batch at a time, so an artifact older than
  * the last loaded page waits for the batch that reaches its date.
  */
-function oldestShownDate(pages: PageCardItem[], hasNextPage: boolean): number {
+function oldestShownDate(pages: DatedPage[], hasNextPage: boolean): number {
 	if (!hasNextPage) return Number.NEGATIVE_INFINITY;
 	const oldest = pages.at(-1);
 	return oldest
@@ -52,16 +58,21 @@ function oldestShownDate(pages: PageCardItem[], hasNextPage: boolean): number {
 		: Number.POSITIVE_INFINITY;
 }
 
-export function mergeClaudeArtifacts(
-	pages: PageCardItem[],
+export function mergeClaudeArtifacts<Page extends DatedPage>(
+	pages: Page[],
 	artifacts: ClaudeArtifact[],
 	hasNextPage: boolean,
-): PagesGridEntry[] {
+): ClaudeArtifactEntry<Page>[] {
 	const since = oldestShownDate(pages, hasNextPage);
 	return [
-		...pages.map((page): PagesGridEntry => ({ kind: "page", page })),
+		...pages.map((page): ClaudeArtifactEntry<Page> => ({ kind: "page", page })),
 		...artifacts
 			.filter((artifact) => artifact.createdAt >= since)
-			.map((artifact): PagesGridEntry => ({ kind: "artifact", artifact })),
+			.map(
+				(artifact): ClaudeArtifactEntry<Page> => ({
+					kind: "artifact",
+					artifact,
+				}),
+			),
 	].sort((a, b) => createdAt(b) - createdAt(a));
 }

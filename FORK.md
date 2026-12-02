@@ -74,7 +74,9 @@ is allowed.
   artifact hook (`agent-setup/templates/artifact-guard.template.sh`, now also on PostToolUse) saves
   the hook payload in `$SUPERSET_HOME_DIR/claude-artifacts/<artifact id>.json`, with the date of its
   first publish. The Pages tab mixes them into All and Just me by creation date, and counts them
-  there (`readClaudeArtifacts`, the desktop's `claudeArtifacts.list`, `mergeClaudeArtifacts`). An
+  there (`readClaudeArtifacts`, the desktop's `claudeArtifacts.list`, `mergeClaudeArtifacts`). The
+  Pages pane of a workspace lists an artifact under "This workspace" when it was published from that
+  workspace, else under "All pages" (`splitPaneEntries`). An
   artifact card carries the Claude logo where a page card shows its visibility, and opens the
   artifact on claude.ai. They are links on this machine only: pages live on the official servers,
   where the fork cannot add a link kind.

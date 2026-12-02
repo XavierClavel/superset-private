@@ -7,8 +7,10 @@ import { type MouseEvent, type ReactNode, useCallback, useState } from "react";
 import { env } from "renderer/env.renderer";
 import { useDebouncedValue } from "renderer/hooks/useDebouncedValue";
 import { usePagePolicy } from "renderer/lib/clickPolicy";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import { usePagesList } from "renderer/routes/_authenticated/_dashboard/hooks/usePagesList";
+import type { ClaudeArtifactEntry } from "renderer/routes/_authenticated/_dashboard/utils/claudeArtifacts";
 import { useStore } from "zustand";
 import { NewPageComposer } from "../../../../components/NewPageComposer";
 import {
@@ -26,10 +28,13 @@ import { openBesidePane } from "../../../../utils/openBesidePane";
 import { openPagePaneInStore } from "../../../../utils/openPagePaneInStore";
 import { pagesListPageUiId } from "../../utils/pagesListPageUiId";
 import { PagePane } from "../PagePane";
+import { ClaudeArtifactListCard } from "./components/ClaudeArtifactListCard";
+import { splitPaneEntries } from "./utils/splitPaneEntries";
 
 const WORKSPACE_PAGE_LIMIT = 200;
 
 type PagesQuery = ReturnType<typeof usePagesList>;
+type PagesListEntry = ClaudeArtifactEntry<PagesListItem>;
 
 interface PagesListPaneProps {
 	context: RendererContext<PaneViewerData>;
@@ -67,8 +72,20 @@ export function PagesListPane({
 	const otherPages = allPages.items.filter(
 		(page) => !workspacePageIds.has(page.id),
 	);
+	const { data: claudeArtifacts = [] } =
+		electronTrpc.claudeArtifacts.list.useQuery();
+	const { workspaceEntries, otherEntries } = splitPaneEntries({
+		workspaceId,
+		search: debouncedSearch ?? "",
+		artifacts: claudeArtifacts,
+		workspace: {
+			pages: workspacePages.items,
+			hasNextPage: workspacePages.hasNextPage,
+		},
+		others: { pages: otherPages, hasNextPage: allPages.hasNextPage },
+	});
 	const allPagesInWorkspace =
-		otherPages.length === 0 &&
+		otherEntries.length === 0 &&
 		allPages.items.length > 0 &&
 		!allPages.hasNextPage;
 
@@ -113,16 +130,23 @@ export function PagesListPane({
 		[pagePolicy, rightPane, store, paneId, actions],
 	);
 
-	const cards = (pages: PagesListItem[]) => (
+	const cards = (entries: PagesListEntry[]) => (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-2 px-1">
-			{pages.map((page) => (
-				<PagesListCard
-					key={page.id}
-					page={page}
-					isActive={page.id === activePageId}
-					onOpen={handleOpen}
-				/>
-			))}
+			{entries.map((entry) =>
+				entry.kind === "page" ? (
+					<PagesListCard
+						key={entry.page.id}
+						page={entry.page}
+						isActive={entry.page.id === activePageId}
+						onOpen={handleOpen}
+					/>
+				) : (
+					<ClaudeArtifactListCard
+						key={entry.artifact.id}
+						artifact={entry.artifact}
+					/>
+				),
+			)}
 		</div>
 	);
 
@@ -145,10 +169,10 @@ export function PagesListPane({
 			<Trans>Try again</Trans>
 		</button>
 	);
-	const sectionBody = (query: PagesQuery, pages: PagesListItem[]) => (
+	const sectionBody = (query: PagesQuery, entries: PagesListEntry[]) => (
 		<>
-			{pages.length > 0 ? (
-				cards(pages)
+			{entries.length > 0 ? (
+				cards(entries)
 			) : query.isError && query.items.length === 0 ? (
 				<div className="flex items-center justify-between">
 					{emptyRow(<Trans>Couldn't load pages</Trans>)}
@@ -216,14 +240,14 @@ export function PagesListPane({
 								<Plus className="size-3.5" />
 							</button>
 						</div>
-						{sectionBody(workspacePages, workspacePages.items)}
+						{sectionBody(workspacePages, workspaceEntries)}
 					</section>
 					{!allPagesInWorkspace && (
 						<section className="py-1">
 							<div className="flex h-7 items-center px-2 text-[11px] font-medium text-muted-foreground">
 								<Trans>All pages</Trans>
 							</div>
-							{sectionBody(allPages, otherPages)}
+							{sectionBody(allPages, otherEntries)}
 						</section>
 					)}
 				</div>
