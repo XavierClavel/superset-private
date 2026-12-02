@@ -78,6 +78,12 @@ is allowed.
   artifact card carries the Claude logo where a page card shows its visibility, and opens the
   artifact on claude.ai. They are links on this machine only: pages live on the official servers,
   where the fork cannot add a link kind.
+- **Where a page came from**: each page and artifact card in the Pages tab names the workspace it
+  was published from, and a click opens that workspace at the publishing terminal. The server
+  keeps only the workspace (`workspaceLinks`), so `superset pages publish` also writes
+  `$SUPERSET_HOME_DIR/page-sources/<page id>.json` with the workspace and terminal
+  (`writePageSource`, the desktop's `pageSources.list`), and the artifact hook records the terminal.
+  A page published elsewhere, or before this change, links to its workspace only.
 - **Release builds share the official app's data**: a Paradev workspace's `.env` names its own
   dev instance (`SUPERSET_WORKSPACE_NAME`, localhost servers, ports). A release build ignores those
   (`apps/desktop/vite/release-env.ts`), so whatever workspace it is built in, the app uses the

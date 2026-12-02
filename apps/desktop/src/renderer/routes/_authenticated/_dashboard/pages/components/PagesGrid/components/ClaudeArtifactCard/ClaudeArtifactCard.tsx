@@ -16,8 +16,15 @@ import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import { useNow } from "renderer/hooks/useNow";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { PageThumbnail } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
+import { PageSourceLink, type PageSourceTarget } from "../PageSourceLink";
 
-export function ClaudeArtifactCard({ artifact }: { artifact: ClaudeArtifact }) {
+export function ClaudeArtifactCard({
+	artifact,
+	source,
+}: {
+	artifact: ClaudeArtifact;
+	source: PageSourceTarget | null;
+}) {
 	const now = useNow(60_000);
 	const { formatRelativeTime } = useFormat();
 	const { t } = useLingui();
@@ -64,6 +71,12 @@ export function ClaudeArtifactCard({ artifact }: { artifact: ClaudeArtifact }) {
 						{wasEdited ? <Trans>Edited</Trans> : <Trans>Created</Trans>}{" "}
 						{timestamp}
 					</span>
+					{source ? (
+						<>
+							<span aria-hidden="true">·</span>
+							<PageSourceLink source={source} />
+						</>
+					) : null}
 				</span>
 			</div>
 

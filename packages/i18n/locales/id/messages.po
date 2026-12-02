@@ -14447,11 +14447,17 @@ msgstr "Buka tampilan penggunaan sumber daya di command palette"
 msgid "Open the run's workspace"
 msgstr "Buka workspace run ini"
 
+msgid "Open the session it was published from"
+msgstr "Buka sesi tempat ini dipublikasikan"
+
 msgid "open the task in a workspace"
 msgstr "membuka tugas di workspace"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Buka workspace di aplikasi yang dipilih di menu \"Buka di\" (VS Code, Cursor, dll.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Buka ruang kerja tempat ini dipublikasikan"
 
 msgid "Open this run's workspace"
 msgstr "Buka workspace run ini"

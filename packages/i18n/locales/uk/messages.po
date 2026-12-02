@@ -14441,11 +14441,17 @@ msgstr "Відкрити перегляд використання ресурс�
 msgid "Open the run's workspace"
 msgstr "Відкрити робочий простір цього запуску"
 
+msgid "Open the session it was published from"
+msgstr "Відкрити сеанс, з якого опубліковано"
+
 msgid "open the task in a workspace"
 msgstr "відкрити завдання в робочому просторі"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Відкрити робочий простір у застосунку, вибраному в меню «Відкрити в» (VS Code, Cursor тощо)"
+
+msgid "Open the workspace it was published from"
+msgstr "Відкрити робочий простір, з якого опубліковано"
 
 msgid "Open this run's workspace"
 msgstr "Відкрити робочий простір цього запуску"

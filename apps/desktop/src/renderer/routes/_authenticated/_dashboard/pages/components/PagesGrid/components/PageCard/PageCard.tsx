@@ -25,6 +25,7 @@ import {
 import { type MouseEvent, useId, useRef, useState } from "react";
 import { useNow } from "renderer/hooks/useNow";
 import { PageThumbnail } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
+import { PageSourceLink, type PageSourceTarget } from "../PageSourceLink";
 import { CommentCount } from "./components/CommentCount";
 import { CommentPreviewPanel } from "./components/CommentPreviewPanel";
 import { useCommentPreview } from "./hooks/useCommentPreview";
@@ -45,10 +46,12 @@ export interface PageCardItem {
 	ownerName: string | null;
 	commentCount: number;
 	commentPreview: PageCardCommentPreview | null;
+	workspaceLinks?: Array<{ workspaceId: string; entryPath: string }>;
 }
 
 interface PageCardProps {
 	page: PageCardItem;
+	source: PageSourceTarget | null;
 	isPinned: boolean;
 	currentUserId: string | undefined;
 	onOpen: (page: PageCardItem, event: MouseEvent) => void;
@@ -59,6 +62,7 @@ interface PageCardProps {
 
 export function PageCard({
 	page,
+	source,
 	isPinned,
 	currentUserId,
 	onOpen,
@@ -183,6 +187,12 @@ export function PageCard({
 						<>
 							<span aria-hidden="true">·</span>
 							<span className="truncate">{ownerName}</span>
+						</>
+					) : null}
+					{source ? (
+						<>
+							<span aria-hidden="true">·</span>
+							<PageSourceLink source={source} />
 						</>
 					) : null}
 				</span>

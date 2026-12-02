@@ -24,6 +24,10 @@
 			"types": "./src/claude-artifacts.ts",
 			"default": "./src/claude-artifacts.ts"
 		},
+		"./page-sources": {
+			"types": "./src/page-sources.ts",
+			"default": "./src/page-sources.ts"
+		},
 		"./claude-project-links": {
 			"types": "./src/claude-project-links.ts",
 			"default": "./src/claude-project-links.ts"

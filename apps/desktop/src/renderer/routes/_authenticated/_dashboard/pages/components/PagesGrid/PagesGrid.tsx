@@ -13,6 +13,7 @@ import { LuFileText, LuPlus, LuSearchX } from "react-icons/lu";
 import { THUMBNAIL_ASPECT_RATIO } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
 import { ClaudeArtifactCard } from "./components/ClaudeArtifactCard";
 import { PageCard, type PageCardItem } from "./components/PageCard";
+import type { PageSourceTarget } from "./components/PageSourceLink";
 
 export type PagesGridEntry =
 	| { kind: "page"; page: PageCardItem }
@@ -31,6 +32,7 @@ interface PagesGridProps {
 	onCreate: () => void;
 	isCreating: boolean;
 	entries: PagesGridEntry[];
+	sourceOf: (entry: PagesGridEntry) => PageSourceTarget | null;
 	pinnedPageIds: ReadonlySet<string>;
 	currentUserId: string | undefined;
 	isPending: boolean;
@@ -46,6 +48,7 @@ export function PagesGrid({
 	onCreate,
 	isCreating,
 	entries,
+	sourceOf,
 	pinnedPageIds,
 	currentUserId,
 	isPending,
@@ -132,11 +135,13 @@ export function PagesGrid({
 					<ClaudeArtifactCard
 						key={entry.artifact.id}
 						artifact={entry.artifact}
+						source={sourceOf(entry)}
 					/>
 				) : (
 					<PageCard
 						key={entry.page.id}
 						page={entry.page}
+						source={sourceOf(entry)}
 						isPinned={pinnedPageIds.has(entry.page.id)}
 						currentUserId={currentUserId}
 						onOpen={onOpen}

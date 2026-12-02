@@ -23,6 +23,7 @@ if [ "$(json_field hook_event_name)" = "PostToolUse" ]; then
   ARTIFACT_ID=$(json_field artifact_id | tr -cd '[:alnum:]-')
   [ -n "$ARTIFACT_ID" ] || exit 0
   WORKSPACE_ID=$(printf '%s' "$SUPERSET_WORKSPACE_ID" | tr -cd '[:alnum:]-')
+  TERMINAL_ID=$(printf '%s' "$SUPERSET_TERMINAL_ID" | tr -cd '[:alnum:]._-')
   RECORD_DIR="$APP_HOME/claude-artifacts"
   RECORD_FILE="$RECORD_DIR/$ARTIFACT_ID.json"
   mkdir -p "$RECORD_DIR" 2>/dev/null || exit 0
@@ -30,7 +31,7 @@ if [ "$(json_field hook_event_name)" = "PostToolUse" ]; then
   CREATED_AT=$(head -c 200 "$RECORD_FILE" 2>/dev/null | grep -oE '"createdAt":[0-9]+' | head -n 1 | cut -d: -f2)
   [ -n "$CREATED_AT" ] || CREATED_AT=$NOW
   TMP_FILE="$RECORD_DIR/.$ARTIFACT_ID.$$"
-  printf '{"workspaceId":"%s","createdAt":%s,"updatedAt":%s,"hook":%s}\n' "$WORKSPACE_ID" "$CREATED_AT" "$NOW" "$INPUT" > "$TMP_FILE" \
+  printf '{"workspaceId":"%s","createdAt":%s,"updatedAt":%s,"terminalId":"%s","hook":%s}\n' "$WORKSPACE_ID" "$CREATED_AT" "$NOW" "$TERMINAL_ID" "$INPUT" > "$TMP_FILE" \
     && mv -f "$TMP_FILE" "$RECORD_FILE"
   rm -f "$TMP_FILE"
   exit 0

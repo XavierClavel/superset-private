@@ -1,5 +1,6 @@
 import { readFileSync, statSync } from "node:fs";
 import { basename, extname, resolve } from "node:path";
+import { writePageSource } from "@superset/agent-setup/page-sources";
 import { boolean, CLIError, positional, string } from "@superset/cli-framework";
 import { OFFERED_VISIBILITIES } from "@superset/trpc/page-schema";
 import { command } from "../../../lib/command";
@@ -177,6 +178,12 @@ export default command({
 		const unanchored = !page.linked && !options.page;
 
 		const terminalId = watchTerminalId();
+		if (workspaceId !== undefined && terminalId !== undefined) {
+			try {
+				writePageSource(page.id, { workspaceId, terminalId });
+			} catch {}
+		}
+
 		const organizationId = ctx.config.organizationId;
 		let watching = false;
 		let watchNote: string | null = null;

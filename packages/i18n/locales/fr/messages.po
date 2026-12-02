@@ -14447,11 +14447,17 @@ msgstr "Ouvrir la vue d'utilisation des ressources dans la palette de commandes"
 msgid "Open the run's workspace"
 msgstr "Ouvrir l'espace de travail de l'exécution"
 
+msgid "Open the session it was published from"
+msgstr "Ouvrir la session d'où elle a été publiée"
+
 msgid "open the task in a workspace"
 msgstr "ouvrir la tâche dans un espace de travail"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Ouvrir l'espace de travail dans l'app choisie dans le menu « Ouvrir dans » (VS Code, Cursor, etc.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Ouvrir l'espace de travail d'où elle a été publiée"
 
 msgid "Open this run's workspace"
 msgstr "Ouvrir l'espace de travail de cette exécution"
