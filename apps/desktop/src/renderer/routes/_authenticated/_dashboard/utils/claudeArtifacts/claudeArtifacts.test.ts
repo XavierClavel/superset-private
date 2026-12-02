@@ -1,8 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import type { ClaudeArtifact } from "@superset/agent-setup/claude-artifacts";
-import type { PageCardItem } from "../../../../../PagesGrid/components/PageCard";
+import type { PageCardItem } from "renderer/routes/_authenticated/_dashboard/pages/components/PagesGrid/components/PageCard";
 import {
 	addClaudeArtifactWorkspaceCounts,
+	type ClaudeArtifactEntry,
 	filterClaudeArtifacts,
 	mergeClaudeArtifacts,
 } from "./claudeArtifacts";
@@ -41,7 +42,7 @@ function page(id: string, createdAt: string): PageCardItem {
 	};
 }
 
-const ids = (entries: ReturnType<typeof mergeClaudeArtifacts>) =>
+const ids = (entries: ClaudeArtifactEntry<PageCardItem>[]) =>
 	entries.map((entry) =>
 		entry.kind === "page" ? entry.page.id : entry.artifact.id,
 	);

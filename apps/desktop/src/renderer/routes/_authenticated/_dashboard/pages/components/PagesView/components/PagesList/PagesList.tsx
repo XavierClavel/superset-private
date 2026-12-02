@@ -11,16 +11,16 @@ import { FeatureHeader } from "renderer/routes/_authenticated/_dashboard/compone
 import { LoadMoreSentinel } from "renderer/routes/_authenticated/_dashboard/components/LoadMoreSentinel";
 import { useDebouncedSearchNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDebouncedSearchNavigation";
 import { usePagesList } from "renderer/routes/_authenticated/_dashboard/hooks/usePagesList";
+import {
+	addClaudeArtifactWorkspaceCounts,
+	filterClaudeArtifacts,
+	mergeClaudeArtifacts,
+} from "renderer/routes/_authenticated/_dashboard/utils/claudeArtifacts";
 import { pagesListInput } from "renderer/routes/_authenticated/_dashboard/utils/pagesListInput";
 import { type PageScope, serverScope } from "../../../../utils/pageScope";
 import { PagesGrid } from "../../../PagesGrid";
 import { AuthorFilter, type PageAuthorOption } from "../AuthorFilter";
 import { type PageWorkspaceOption, WorkspaceFilter } from "../WorkspaceFilter";
-import {
-	addClaudeArtifactWorkspaceCounts,
-	filterClaudeArtifacts,
-	mergeClaudeArtifacts,
-} from "./utils/claudeArtifacts";
 import { entrySource } from "./utils/entrySource";
 
 const TABS: Array<{ value: PageScope }> = [

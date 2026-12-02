@@ -13,6 +13,7 @@ export interface PagesListItem {
 	visibility: string;
 	thumbnailUrl: string | null;
 	publishedAt?: Date | string | null;
+	createdAt: Date | string;
 	updatedAt: Date | string;
 }
 

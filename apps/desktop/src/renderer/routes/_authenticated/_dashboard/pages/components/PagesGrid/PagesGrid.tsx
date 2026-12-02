@@ -1,5 +1,4 @@
 import { Trans } from "@lingui/react/macro";
-import type { ClaudeArtifact } from "@superset/agent-setup/claude-artifacts";
 import { Button } from "@superset/ui/button";
 import {
 	Empty,
@@ -11,13 +10,12 @@ import {
 import { Skeleton } from "@superset/ui/skeleton";
 import { LuFileText, LuPlus, LuSearchX } from "react-icons/lu";
 import { THUMBNAIL_ASPECT_RATIO } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
+import type { ClaudeArtifactEntry } from "renderer/routes/_authenticated/_dashboard/utils/claudeArtifacts";
 import { ClaudeArtifactCard } from "./components/ClaudeArtifactCard";
 import { PageCard, type PageCardItem } from "./components/PageCard";
 import type { PageSourceTarget } from "./components/PageSourceLink";
 
-export type PagesGridEntry =
-	| { kind: "page"; page: PageCardItem }
-	| { kind: "artifact"; artifact: ClaudeArtifact };
+export type PagesGridEntry = ClaudeArtifactEntry<PageCardItem>;
 
 const SKELETON_KEYS = [
 	"skeleton-a",
