@@ -14447,11 +14447,17 @@ msgstr "Komut paletinde kaynak kullanımı görünümünü aç"
 msgid "Open the run's workspace"
 msgstr "Çalıştırmanın çalışma alanını aç"
 
+msgid "Open the session it was published from"
+msgstr "Yayımlandığı oturumu aç"
+
 msgid "open the task in a workspace"
 msgstr "görevi çalışma alanında açma"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Çalışma alanını \"Şununla aç\" menüsünde seçilen uygulamada aç (VS Code, Cursor vb.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Yayımlandığı çalışma alanını aç"
 
 msgid "Open this run's workspace"
 msgstr "Bu çalıştırmanın çalışma alanını aç"

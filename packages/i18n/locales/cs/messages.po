@@ -14447,11 +14447,17 @@ msgstr "Otevřít v paletě příkazů přehled využití prostředků"
 msgid "Open the run's workspace"
 msgstr "Otevřít pracovní prostor běhu"
 
+msgid "Open the session it was published from"
+msgstr "Otevřít relaci, ze které byla publikována"
+
 msgid "open the task in a workspace"
 msgstr "otevřít úkol v pracovním prostoru"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Otevřít pracovní prostor v aplikaci vybrané v nabídce „Otevřít v“ (VS Code, Cursor atd.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Otevřít pracovní prostor, ze kterého byla publikována"
 
 msgid "Open this run's workspace"
 msgstr "Otevřít pracovní prostor tohoto běhu"

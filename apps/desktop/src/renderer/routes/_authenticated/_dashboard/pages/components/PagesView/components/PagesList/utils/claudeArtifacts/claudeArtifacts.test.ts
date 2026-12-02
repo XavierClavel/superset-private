@@ -16,6 +16,7 @@ function artifact(id: string, createdAt: string, workspaceId = WORKSPACE_A) {
 		url: `https://claude.ai/artifact/${id}`,
 		title: `Artifact ${id}`,
 		workspaceId,
+		terminalId: null,
 		createdAt: Date.parse(createdAt),
 		updatedAt: Date.parse(createdAt),
 	} satisfies ClaudeArtifact;

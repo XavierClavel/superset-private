@@ -111,7 +111,11 @@ const electronLink: TRPCLink<ElectronAppRouter> = () => (call) =>
 		observer.next({
 			result: {
 				data:
-					call.op.path === "claudeArtifacts.list" ? claudeArtifacts : undefined,
+					call.op.path === "claudeArtifacts.list"
+						? claudeArtifacts
+						: call.op.path === "pageSources.list"
+							? {}
+							: undefined,
 			},
 		});
 		observer.complete();
@@ -464,6 +468,7 @@ describe("PagesList Claude artifacts", () => {
 		url: "https://claude.ai/artifact/Ex4mpleArtifactId",
 		title: "Quarterly report",
 		workspaceId: "ws-1",
+		terminalId: "terminal-1",
 		createdAt: Date.parse("2026-02-01T00:00:00Z"),
 		updatedAt: Date.parse("2026-02-01T00:00:00Z"),
 	};
@@ -482,6 +487,9 @@ describe("PagesList Claude artifacts", () => {
 		);
 		expect(view.getByRole("tab", { name: /All/ }).textContent).toContain(
 			String(counts.all + 1),
+		);
+		expect(view.getByRole("button", { name: "Workspace One" }).title).toBe(
+			"Open the session it was published from",
 		);
 	});
 

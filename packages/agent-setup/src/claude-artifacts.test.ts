@@ -6,6 +6,7 @@ import { getArtifactGuardScriptContent } from "./artifact-guard-hook";
 import { getClaudeArtifactsDir, readClaudeArtifacts } from "./claude-artifacts";
 
 const WORKSPACE_ID = "6f1c2d3e-0000-4000-8000-000000000001";
+const TERMINAL_ID = "terminal-test";
 
 function freshHome(): string {
 	return mkdtempSync(path.join(tmpdir(), "claude-artifacts-"));
@@ -20,7 +21,7 @@ function runHook(
 		cmd: ["bash", "-c", getArtifactGuardScriptContent()],
 		env: {
 			...process.env,
-			SUPERSET_TERMINAL_ID: "terminal-test",
+			SUPERSET_TERMINAL_ID: TERMINAL_ID,
 			SUPERSET_WORKSPACE_ID: WORKSPACE_ID,
 			SUPERSET_HOME_DIR: homeDir,
 			SUPERSET_ARTIFACT_GUARD_STATE_DIR: path.join(homeDir, "guard-state"),
@@ -50,7 +51,7 @@ const report = {
 };
 
 describe("Claude artifacts", () => {
-	it("lists a published artifact with its link, title and workspace", () => {
+	it("lists a published artifact with its link, title, workspace and terminal", () => {
 		const home = freshHome();
 		runHook(home, published(report));
 
@@ -60,6 +61,7 @@ describe("Claude artifacts", () => {
 				url: report.url,
 				title: report.title,
 				workspaceId: WORKSPACE_ID,
+				terminalId: TERMINAL_ID,
 			},
 		]);
 	});

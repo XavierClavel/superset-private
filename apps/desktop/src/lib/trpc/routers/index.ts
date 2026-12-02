@@ -19,6 +19,7 @@ import { createLinearRouter } from "./linear";
 import { createMenuRouter } from "./menu";
 import { createMigrationRouter } from "./migration";
 import { createNotificationsRouter } from "./notifications";
+import { createPageSourcesRouter } from "./page-sources";
 import { createPaneLayoutRouter } from "./pane-layout/pane-layout";
 import { createPermissionsRouter } from "./permissions";
 import { createPluginsRouter } from "./plugins";
@@ -66,6 +67,7 @@ export const createAppRouter = (getWindow: () => BrowserWindow | null) => {
 		linear: createLinearRouter(),
 		claudeJobs: createClaudeJobsRouter(),
 		claudeArtifacts: createClaudeArtifactsRouter(),
+		pageSources: createPageSourcesRouter(),
 		migration: createMigrationRouter(),
 	});
 };

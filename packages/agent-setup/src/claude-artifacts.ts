@@ -10,6 +10,7 @@ export interface ClaudeArtifact {
 	url: string;
 	title: string;
 	workspaceId: string | null;
+	terminalId: string | null;
 	createdAt: number;
 	updatedAt: number;
 }
@@ -51,6 +52,7 @@ function parseRecord(content: string): ClaudeArtifact | null {
 		url,
 		title: nonEmptyString(response.title) ?? url,
 		workspaceId: nonEmptyString(record.workspaceId),
+		terminalId: nonEmptyString(record.terminalId),
 		createdAt: createdAt * 1000,
 		updatedAt: updatedAt * 1000,
 	};

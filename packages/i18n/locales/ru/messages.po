@@ -14447,11 +14447,17 @@ msgstr "Открыть просмотр потребления ресурсов 
 msgid "Open the run's workspace"
 msgstr "Открыть рабочую область запуска"
 
+msgid "Open the session it was published from"
+msgstr "Открыть сеанс, из которого опубликовано"
+
 msgid "open the task in a workspace"
 msgstr "открыть задачу в рабочей области"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Открыть рабочую область в приложении, выбранном в меню «Открыть в» (VS Code, Cursor и др.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Открыть рабочее пространство, из которого опубликовано"
 
 msgid "Open this run's workspace"
 msgstr "Открыть рабочую область этого запуска"

@@ -21,6 +21,7 @@ import {
 	filterClaudeArtifacts,
 	mergeClaudeArtifacts,
 } from "./utils/claudeArtifacts";
+import { entrySource } from "./utils/entrySource";
 
 const TABS: Array<{ value: PageScope }> = [
 	{ value: "all" },
@@ -116,6 +117,7 @@ export function PagesList({
 	});
 	const { data: allArtifacts = [] } =
 		electronTrpc.claudeArtifacts.list.useQuery();
+	const { data: pageSources = {} } = electronTrpc.pageSources.list.useQuery();
 	const artifactsInAnyWorkspace = useMemo(
 		() =>
 			filterClaudeArtifacts(allArtifacts, { search, authorId, currentUserId }),
@@ -322,6 +324,9 @@ export function PagesList({
 
 				<PagesGrid
 					entries={entries}
+					sourceOf={(entry) =>
+						entrySource(entry, { pageSources, workspaceNames })
+					}
 					onCreate={onCreateWithAgent}
 					isCreating={creatingWithAgent}
 					pinnedPageIds={favoritePageIdSet}

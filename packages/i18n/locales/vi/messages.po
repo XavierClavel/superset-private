@@ -14447,11 +14447,17 @@ msgstr "Mở khung tài nguyên trong bảng lệnh"
 msgid "Open the run's workspace"
 msgstr "Mở workspace của lần chạy"
 
+msgid "Open the session it was published from"
+msgstr "Mở phiên đã xuất bản nội dung này"
+
 msgid "open the task in a workspace"
 msgstr "mở tác vụ trong một workspace"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Mở workspace trong ứng dụng đã chọn ở menu \"Mở trong\" (VS Code, Cursor, v.v.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Mở không gian làm việc đã xuất bản nội dung này"
 
 msgid "Open this run's workspace"
 msgstr "Mở workspace của lần chạy này"

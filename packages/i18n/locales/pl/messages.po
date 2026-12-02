@@ -14447,11 +14447,17 @@ msgstr "Otwórz widok zużycia zasobów w palecie poleceń"
 msgid "Open the run's workspace"
 msgstr "Otwórz obszar roboczy uruchomienia"
 
+msgid "Open the session it was published from"
+msgstr "Otwórz sesję, z której opublikowano"
+
 msgid "open the task in a workspace"
 msgstr "otworzyć zadania w obszarze roboczym"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Otwórz obszar roboczy w aplikacji wybranej w menu „Otwórz w” (VS Code, Cursor itp.)"
+
+msgid "Open the workspace it was published from"
+msgstr "Otwórz obszar roboczy, z którego opublikowano"
 
 msgid "Open this run's workspace"
 msgstr "Otwórz obszar roboczy tego uruchomienia"

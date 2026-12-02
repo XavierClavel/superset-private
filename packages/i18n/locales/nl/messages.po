@@ -14447,11 +14447,17 @@ msgstr "De weergave van resourcegebruik in het opdrachtenpalet openen"
 msgid "Open the run's workspace"
 msgstr "De werkruimte van de run openen"
 
+msgid "Open the session it was published from"
+msgstr "De sessie openen van waaruit dit is gepubliceerd"
+
 msgid "open the task in a workspace"
 msgstr "de taak in een werkruimte openen"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "De werkruimte openen in de app die is gekozen in het menu 'Openen in' (VS Code, Cursor, enz.)"
+
+msgid "Open the workspace it was published from"
+msgstr "De werkruimte openen van waaruit dit is gepubliceerd"
 
 msgid "Open this run's workspace"
 msgstr "Werkruimte van deze run openen"
