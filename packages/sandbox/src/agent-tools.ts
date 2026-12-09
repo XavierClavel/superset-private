@@ -130,6 +130,7 @@ export function renderBuilderScript(args: {
 	previous?: AgentToolsManifest;
 	tools?: readonly AgentTool[];
 	checkTimeoutSeconds?: number;
+	flushCommand?: string;
 }): string {
 	const tools = args.tools ?? AGENT_TOOLS;
 	const agents = args.manifest.map(({ name, sha, bin }) => {
@@ -157,12 +158,13 @@ export function renderBuilderScript(args: {
 	return `set -euo pipefail
 shopt -s nullglob
 root=${quote(args.root)}
+flush=${quote(args.flushCommand ?? "sync")}
 base=${quote(args.baseUrl)}
 declare -A keep_sha=()
 entries=()
 
 rm -f "\${root}/${AGENT_TOOLS_MANIFEST}" "\${root}/.${AGENT_TOOLS_MANIFEST}.partial"
-sync
+$flush
 
 fetch() {
 	local name="$1" sha="$2" bin="$3" key="$4" kind="$5"
@@ -232,9 +234,9 @@ done
 
 [ "\${#entries[@]}" -gt 0 ] || { echo "no agent could be published" >&2; exit 1; }
 printf '[%s]\\n' "$(IFS=,; echo "\${entries[*]}")" > "\${root}/.${AGENT_TOOLS_MANIFEST}.partial"
-sync
+$flush
 mv -T "\${root}/.${AGENT_TOOLS_MANIFEST}.partial" "\${root}/${AGENT_TOOLS_MANIFEST}"
-sync
+$flush
 `;
 }
 

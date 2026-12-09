@@ -502,6 +502,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 			const run = await runScript(
 				renderBuilderScript({
 					root,
+					flushCommand: "true",
 					baseUrl,
 					assets: {
 						claude: row(sha256(claude), ""),
@@ -538,6 +539,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 			const run = await runScript(
 				renderBuilderScript({
 					root,
+					flushCommand: "true",
 					baseUrl,
 					assets: { claude: row(sha("a"), "") },
 					manifest: [{ name: "claude", sha: sha("a"), bin: "claude" }],
@@ -580,6 +582,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 			const run = await runScript(
 				renderBuilderScript({
 					root,
+					flushCommand: "true",
 					baseUrl,
 					assets: {
 						claude: row(sha256(newClaude), ""),
@@ -635,6 +638,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 			const run = await runScript(
 				renderBuilderScript({
 					root,
+					flushCommand: "true",
 					baseUrl,
 					assets: {
 						claude: row(sha256(broken), ""),
