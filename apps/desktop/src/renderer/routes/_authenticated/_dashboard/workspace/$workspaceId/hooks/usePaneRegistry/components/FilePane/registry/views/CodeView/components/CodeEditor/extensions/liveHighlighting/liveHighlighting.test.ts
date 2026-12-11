@@ -19,26 +19,35 @@ function colorsByText(view: EditorView) {
 test("re-colors text typed after the editor opens", async () => {
 	const live = await loadLiveHighlighting("src/cart.ts");
 	if (!live) throw new Error("Highlights should cover TypeScript");
+	let nextUpdate = () => {};
 	const view = new EditorView({
 		state: EditorState.create({
 			doc: "const total = 1;\n",
-			extensions: liveHighlighting(live, createZedTheme(darkTheme)),
+			extensions: [
+				liveHighlighting(live, createZedTheme(darkTheme)),
+				EditorView.updateListener.of(() => nextUpdate()),
+			],
 		}),
 		parent: document.body,
 	});
+	// Highlights tokenizes for 1 ms, then colors the rest in a later refresh.
+	const colorOf = async (text: string) => {
+		while (!colorsByText(view).has(text)) {
+			await new Promise<void>((resolve) => {
+				nextUpdate = resolve;
+			});
+		}
+		return colorsByText(view).get(text);
+	};
 	const syntax = getEditorTheme(darkTheme).syntax;
 
-	expect(colorsByText(view).get("const")).toBe(
-		toHexAuto(syntax.keyword).toLowerCase(),
-	);
+	expect(await colorOf("const")).toBe(toHexAuto(syntax.keyword).toLowerCase());
 
 	view.dispatch({
 		changes: { from: view.state.doc.length, insert: 'const name = "ada";' },
 	});
 
-	expect(colorsByText(view).get('"ada"')).toBe(
-		toHexAuto(syntax.string).toLowerCase(),
-	);
+	expect(await colorOf('"ada"')).toBe(toHexAuto(syntax.string).toLowerCase());
 	view.destroy();
 });
 
