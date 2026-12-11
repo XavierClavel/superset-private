@@ -1,1 +1,1 @@
-export { getProjectStatus } from "./getProjectStatus";
+export { getProjectStatus, type ProjectStatus } from "./getProjectStatus";

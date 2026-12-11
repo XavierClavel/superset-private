@@ -28,7 +28,7 @@ import { deriveWorkspaceStatus } from "renderer/routes/_authenticated/_dashboard
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useNotificationStore } from "renderer/stores/notifications";
 import type { ActivePaneStatus, PaneStatus } from "shared/tabs-types";
-import { getProjectStatus } from "./utils/getProjectStatus";
+import { getProjectStatus, type ProjectStatus } from "./utils/getProjectStatus";
 import { isWorkspaceWaiting } from "./utils/isWorkspaceWaiting";
 import {
 	type BackgroundWorkItem,
@@ -469,7 +469,7 @@ export function useSidebarWorkspaceStatuses(): ReadonlyMap<
 /** Re-renders the caller only when the combined status changes. */
 export function useSidebarProjectStatus(
 	workspaceIds: readonly string[],
-): ActivePaneStatus | null {
+): ProjectStatus | null {
 	const store = useSidebarWorkspaceStatusStore();
 	return useSyncExternalStore(
 		useCallback((listener) => store.subscribeAll(listener), [store]),
