@@ -15,6 +15,7 @@ function row(projectId: string, prNumber: number) {
 		additions: null as number | null,
 		deletions: null as number | null,
 		headRefName: null as string | null,
+		baseRefName: null as string | null,
 		detailsPending: true,
 		detailsCarried: false,
 	};
@@ -26,6 +27,7 @@ const ciDetails = {
 	additions: 3,
 	deletions: 1,
 	headRefName: "fix",
+	baseRefName: "main",
 };
 
 describe("applyPullRequestRowDetails", () => {

@@ -920,6 +920,9 @@ msgstr "{count, plural, one {#주마다 {day}} other {#주마다 {day}}}"
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {페이지 #개 가져옴} other {페이지 #개 가져옴}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, other {풀 리퀘스트 #개의 스택 숨기기}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {worktree #개 가져오기} other {worktree #개 가져오기}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {자동화 #개를 그룹에서 제거했습니다} 
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, other {채팅 #개를 재개할까요?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, other {풀 리퀘스트 #개의 스택 보기}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, other {Paradev가 종료될 때 끝나지 않은 채팅입니다}}"
@@ -3188,11 +3194,17 @@ msgstr "오름차순"
 msgid "Ask a member to add you to this channel"
 msgstr "멤버에게 이 채널에 추가해 달라고 요청하세요"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "이 풀 리퀘스트에 대해 에이전트에게 물어보세요. 에이전트는 PR을 체크아웃한 워크스페이스에서 작업하며, 워크스페이스가 없으면 첫 메시지를 보낼 때 생성됩니다."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "에이전트에게 디자인 문서나 보고서를 요청하세요. 페이지를 만들고 게시합니다."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "데스크톱 앱에서 에이전트에게 게시를 요청하세요."
+
+msgid "Ask anything about this pull request…"
+msgstr "이 풀 리퀘스트에 대해 무엇이든 물어보세요…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "프로세스가 아직 실행 중인 터미널, 탭 또는 포트를 닫기 전에 확인합니다"
@@ -4810,6 +4822,9 @@ msgstr "터미널 닫기"
 msgid "Close Terminal"
 msgstr "터미널 닫기"
 
+msgid "Close the chat"
+msgstr "채팅 닫기"
+
 msgid "Close the current pane"
 msgstr "현재 패널을 닫습니다"
 
@@ -6421,6 +6436,9 @@ msgstr "클라우드 워크스페이스를 시작하지 못했습니다"
 
 msgid "Couldn't start design mode on this page"
 msgstr "이 페이지에서 디자인 모드를 시작할 수 없습니다"
+
+msgid "Couldn't start the chat"
+msgstr "채팅을 시작할 수 없습니다"
 
 msgid "Couldn't start voice mode"
 msgstr "음성 모드를 시작할 수 없습니다"
@@ -12117,6 +12135,9 @@ msgstr "채널 내 메시지"
 msgid "Message not found"
 msgstr "메시지를 찾을 수 없습니다"
 
+msgid "Message the agent about this pull request"
+msgstr "이 풀 리퀘스트에 대해 에이전트에게 메시지 보내기"
+
 msgid "Message..."
 msgstr "메시지..."
 
@@ -12821,6 +12842,9 @@ msgstr "환경을 설정할 수 있는 에이전트가 없습니다"
 
 msgid "No agent is configured on this host"
 msgstr "이 호스트에 구성된 에이전트가 없습니다"
+
+msgid "No agent on this host can run as a chat."
+msgstr "이 호스트에는 채팅으로 실행할 수 있는 에이전트가 없습니다."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "이 팀 작업 ID의 접두사입니다. 변경하면 팀의 모든 작�
 msgid "Preparing"
 msgstr "준비 중"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "이 풀 리퀘스트의 워크스페이스를 준비하는 중…"
+
 msgid "Preserve commit history"
 msgstr "커밋 기록 유지"
 
@@ -15850,6 +15877,9 @@ msgstr "풀 리퀘스트 #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "풀 리퀘스트 작업"
+
+msgid "Pull request chat"
+msgstr "풀 리퀘스트 채팅"
 
 msgid "Pull request detail tabs"
 msgstr "풀 리퀘스트 상세 탭"
@@ -17191,6 +17221,9 @@ msgstr "리뷰 요청됨"
 
 msgid "Review required"
 msgstr "리뷰 필요"
+
+msgid "Review the PR"
+msgstr "PR 리뷰"
 
 msgid "Review the result."
 msgstr "결과를 리뷰하세요."
@@ -19657,6 +19690,9 @@ msgstr "제안"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "스위트, 그리고 공용 앱 컴포넌트입니다. import 경로를 클릭하면 복사됩니다."
 
+msgid "Summarize changes"
+msgstr "변경 사항 요약"
+
 msgid "Summarize the changes in this workspace"
 msgstr "이 워크스페이스의 변경 사항을 요약해 줘"
 
@@ -20985,6 +21021,9 @@ msgstr "이 풀 리퀘스트를 처리할 GitHub 접근 권한이 없습니다."
 
 msgid "This pull request has no host to act through"
 msgstr "이 풀 리퀘스트에는 작업을 수행할 호스트가 없습니다"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "이 풀 리퀘스트는 호스트에 프로젝트가 없어 어떤 에이전트도 읽을 수 없습니다."
 
 msgid "This pull request is no longer available."
 msgstr "이 풀 리퀘스트는 더 이상 사용할 수 없습니다."

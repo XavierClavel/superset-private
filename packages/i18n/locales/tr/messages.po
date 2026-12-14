@@ -920,6 +920,9 @@ msgstr "{count, plural, one {# haftada bir {day}} other {# haftada bir {day}}}"
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {# sayfa alındı} other {# sayfa alındı}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, one {# pull request içeren yığını gizle} other {# pull request içeren yığını gizle}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {# worktree'yi içe aktar} other {# worktree'yi içe aktar}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {# otomasyon grubundan çıkarıldı} other {# otoma
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {# sohbet sürdürülsün mü?} other {# sohbet sürdürülsün mü?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, one {# pull request içeren yığını göster} other {# pull request içeren yığını göster}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Bu sohbet, Paradev kapandığında bitmemişti} other {Bu sohbetler, Paradev kapandığında bitmemişti}}"
@@ -3188,11 +3194,17 @@ msgstr "artan"
 msgid "Ask a member to add you to this channel"
 msgstr "Bir üyeden sizi bu kanala eklemesini isteyin"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Bu pull request hakkında bir ajana soru sorun. Ajan, PR'ın checkout edildiği bir çalışma alanında çalışır; yoksa ilk mesajınızda oluşturulur."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Bir ajandan tasarım belgesi veya rapor isteyin. Sayfayı oluşturup yayınlar."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Bir ajandan masaüstü uygulamasından bir tane yayımlamasını isteyin."
+
+msgid "Ask anything about this pull request…"
+msgstr "Bu pull request hakkında her şeyi sorun…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "İçinde hâlâ çalışan bir işlem olan bir terminali, sekmeyi veya portu kapatmadan önce sor"
@@ -4810,6 +4822,9 @@ msgstr "Terminali kapat"
 msgid "Close Terminal"
 msgstr "Terminali kapat"
 
+msgid "Close the chat"
+msgstr "Sohbeti kapat"
+
 msgid "Close the current pane"
 msgstr "Geçerli bölmeyi kapat"
 
@@ -6421,6 +6436,9 @@ msgstr "Bulut çalışma alanı başlatılamadı"
 
 msgid "Couldn't start design mode on this page"
 msgstr "Bu sayfada tasarım modu başlatılamadı"
+
+msgid "Couldn't start the chat"
+msgstr "Sohbet başlatılamadı"
 
 msgid "Couldn't start voice mode"
 msgstr "Sesli mod başlatılamadı"
@@ -12117,6 +12135,9 @@ msgstr "Kanalda mesaj"
 msgid "Message not found"
 msgstr "Mesaj bulunamadı"
 
+msgid "Message the agent about this pull request"
+msgstr "Bu pull request hakkında ajana yaz"
+
 msgid "Message..."
 msgstr "Mesaj..."
 
@@ -12821,6 +12842,9 @@ msgstr "Ortamı kurmak için kullanılabilir ajan yok"
 
 msgid "No agent is configured on this host"
 msgstr "Bu ana makinede yapılandırılmış bir ajan yok"
+
+msgid "No agent on this host can run as a chat."
+msgstr "Bu host'taki hiçbir ajan sohbet olarak çalışamıyor."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Bu ekibin görev kimliklerinin ön eki. Değiştirmek ekipteki tüm gör
 msgid "Preparing"
 msgstr "Hazırlanıyor"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Bu pull request için çalışma alanı hazırlanıyor…"
+
 msgid "Preserve commit history"
 msgstr "Commit geçmişini korur"
 
@@ -15850,6 +15877,9 @@ msgstr "Pull request #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Pull request eylemleri"
+
+msgid "Pull request chat"
+msgstr "Pull request sohbeti"
 
 msgid "Pull request detail tabs"
 msgstr "Pull request ayrıntı sekmeleri"
@@ -17191,6 +17221,9 @@ msgstr "İnceleme istendi"
 
 msgid "Review required"
 msgstr "İnceleme gerekli"
+
+msgid "Review the PR"
+msgstr "PR'ı incele"
 
 msgid "Review the result."
 msgstr "Sonucu inceleyin."
@@ -19657,6 +19690,9 @@ msgstr "Öneriler"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "paketi ve paylaşılan uygulama bileşenleri. Kopyalamak için herhangi bir içe aktarma yoluna tıklayın."
 
+msgid "Summarize changes"
+msgstr "Değişiklikleri özetle"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Bu çalışma alanındaki değişiklikleri özetle"
 
@@ -20985,6 +21021,9 @@ msgstr "Bu pull request üzerinde işlem yapmak için GitHub erişimi yok."
 
 msgid "This pull request has no host to act through"
 msgstr "Bu çekme isteğinin üzerinden işlem yapılacak bir ana makinesi yok"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "Bu pull request'in bir host üzerinde projesi yok, bu yüzden hiçbir ajan onu okuyamaz."
 
 msgid "This pull request is no longer available."
 msgstr "Bu pull request artık kullanılamıyor."

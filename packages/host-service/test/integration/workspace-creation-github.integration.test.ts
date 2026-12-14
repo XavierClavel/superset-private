@@ -95,6 +95,7 @@ describe("workspaceCreation github procedures with mocked Octokit", () => {
 						additions: 5,
 						deletions: 2,
 						headRefName: "ci-fix",
+						baseRefName: "main",
 						statusCheckRollup: {
 							contexts: {
 								pageInfo: { hasNextPage: false, endCursor: null },
@@ -419,6 +420,7 @@ describe("workspaceCreation github procedures with mocked Octokit", () => {
 				additions: 5,
 				deletions: 2,
 				headRefName: "ci-fix",
+				baseRefName: "main",
 			},
 		]);
 	});

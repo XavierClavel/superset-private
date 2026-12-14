@@ -8,7 +8,8 @@ type PullRequestRowDetailField =
 	| "checksStatus"
 	| "additions"
 	| "deletions"
-	| "headRefName";
+	| "headRefName"
+	| "baseRefName";
 
 type PullRequestRow = PullRequestRowKey &
 	Record<PullRequestRowDetailField, unknown> & {
@@ -50,6 +51,7 @@ function mergeRowDetails<
 				additions: detail.additions,
 				deletions: detail.deletions,
 				headRefName: detail.headRefName,
+				baseRefName: detail.baseRefName,
 				...state,
 			};
 		}),

@@ -45,3 +45,30 @@ describe("fetchPullRequestRowDetails pagination", () => {
 		expect(calls).toBe(20);
 	});
 });
+
+describe("fetchPullRequestRowDetails branches", () => {
+	test("reads the base branch with the head branch", async () => {
+		const details = await fetchPullRequestRowDetails(
+			async (query) => {
+				expect(query).toContain("baseRefName");
+				return {
+					repository: {
+						pr7: {
+							number: 7,
+							headRefName: "feat/top",
+							baseRefName: "feat/bottom",
+							statusCheckRollup: null,
+						},
+					},
+				};
+			},
+			repo,
+			[7, 8],
+		);
+		expect(details.get(7)).toMatchObject({
+			headRefName: "feat/top",
+			baseRefName: "feat/bottom",
+		});
+		expect(details.get(8)).toMatchObject({ baseRefName: null });
+	});
+});

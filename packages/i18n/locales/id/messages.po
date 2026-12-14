@@ -920,6 +920,9 @@ msgstr "{count, plural, one {Tiap # minggu pada {day}} other {Tiap # minggu pada
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {mengambil # halaman} other {mengambil # halaman}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, other {Sembunyikan stack berisi # pull request}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {Impor # worktree} other {Impor # worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {# otomatisasi dikeluarkan dari grupnya} other {# ot
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Lanjutkan # chat?} other {Lanjutkan # chat?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, other {Tampilkan stack berisi # pull request}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Chat ini belum selesai saat Paradev ditutup} other {Chat-chat ini belum selesai saat Paradev ditutup}}"
@@ -3188,11 +3194,17 @@ msgstr "menaik"
 msgid "Ask a member to add you to this channel"
 msgstr "Minta anggota untuk menambahkan Anda ke kanal ini"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Tanyakan kepada agen tentang pull request ini. Agen bekerja di workspace dengan checkout PR ini, yang dibuat pada pesan pertama Anda jika belum ada."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Minta agen membuat dokumen desain atau laporan. Agen membuat halamannya lalu menerbitkannya."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Minta agen untuk memublikasikan satu dari aplikasi desktop."
+
+msgid "Ask anything about this pull request…"
+msgstr "Tanyakan apa saja tentang pull request ini…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Tanyakan sebelum menutup terminal, tab, atau port yang masih menjalankan proses"
@@ -4810,6 +4822,9 @@ msgstr "Tutup terminal"
 msgid "Close Terminal"
 msgstr "Tutup Terminal"
 
+msgid "Close the chat"
+msgstr "Tutup chat"
+
 msgid "Close the current pane"
 msgstr "Tutup panel saat ini"
 
@@ -6421,6 +6436,9 @@ msgstr "Tidak bisa memulai workspace cloud"
 
 msgid "Couldn't start design mode on this page"
 msgstr "Tidak bisa memulai mode desain di halaman ini"
+
+msgid "Couldn't start the chat"
+msgstr "Tidak dapat memulai chat"
 
 msgid "Couldn't start voice mode"
 msgstr "Tidak dapat memulai mode suara"
@@ -12117,6 +12135,9 @@ msgstr "Pesan di channel"
 msgid "Message not found"
 msgstr "Pesan tidak ditemukan"
 
+msgid "Message the agent about this pull request"
+msgstr "Kirim pesan ke agen tentang pull request ini"
+
 msgid "Message..."
 msgstr "Pesan..."
 
@@ -12821,6 +12842,9 @@ msgstr "Tidak ada agen yang tersedia untuk menyiapkan environment"
 
 msgid "No agent is configured on this host"
 msgstr "Tidak ada agen yang dikonfigurasi di host ini"
+
+msgid "No agent on this host can run as a chat."
+msgstr "Tidak ada agen di host ini yang dapat berjalan sebagai chat."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Awalan ID tugas tim ini. Mengubahnya akan mengganti nama semua tugas dal
 msgid "Preparing"
 msgstr "Menyiapkan"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Menyiapkan workspace untuk pull request ini…"
+
 msgid "Preserve commit history"
 msgstr "Pertahankan riwayat commit"
 
@@ -15850,6 +15877,9 @@ msgstr "Pull request #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Aksi pull request"
+
+msgid "Pull request chat"
+msgstr "Chat pull request"
 
 msgid "Pull request detail tabs"
 msgstr "Tab detail pull request"
@@ -17191,6 +17221,9 @@ msgstr "Review diminta"
 
 msgid "Review required"
 msgstr "Review diperlukan"
+
+msgid "Review the PR"
+msgstr "Tinjau PR"
 
 msgid "Review the result."
 msgstr "Review hasilnya."
@@ -19657,6 +19690,9 @@ msgstr "Saran"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "untuk UI agen, dan komponen aplikasi bersama. Klik path impor mana pun untuk menyalinnya."
 
+msgid "Summarize changes"
+msgstr "Ringkas perubahan"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Rangkum perubahan di workspace ini"
 
@@ -20985,6 +21021,9 @@ msgstr "Pull request ini tidak memiliki akses GitHub untuk bertindak."
 
 msgid "This pull request has no host to act through"
 msgstr "Pull request ini tidak memiliki host untuk bertindak"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "Pull request ini tidak memiliki proyek di host, jadi tidak ada agen yang dapat membacanya."
 
 msgid "This pull request is no longer available."
 msgstr "Pull request ini sudah tidak tersedia."

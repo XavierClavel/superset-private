@@ -11,6 +11,7 @@ import { LoadMoreSentinel } from "renderer/routes/_authenticated/_dashboard/comp
 import { serializeProjectFilters } from "renderer/routes/_authenticated/_dashboard/components/ProjectFilter/project-filter-utils";
 import type { ProjectQueryTarget } from "renderer/routes/_authenticated/_dashboard/hooks/useProjectQueryTargets";
 import { pullRequestDetailQueryOptions } from "renderer/routes/_authenticated/_dashboard/pull-requests/hooks/usePullRequestDetail";
+import { useStackedPullRequestsEnabled } from "renderer/routes/_authenticated/_dashboard/pull-requests/hooks/usePullRequestStack";
 import { usePullRequestsSplitViewStore } from "renderer/routes/_authenticated/_dashboard/pull-requests/stores/pullRequestsSplitViewStore";
 import type { PullRequestReviewFilter } from "renderer/routes/_authenticated/_dashboard/pull-requests/utils/pullRequestReviewFilter";
 import {
@@ -19,6 +20,11 @@ import {
 } from "../../hooks/usePullRequestsList";
 import { PullRequestRow } from "../PullRequestRow";
 import { PullRequestRowSkeleton } from "./components/PullRequestRowSkeleton";
+import { PullRequestStackGroup } from "./components/PullRequestStackGroup";
+import {
+	groupPullRequestStacks,
+	type PullRequestListEntry,
+} from "./utils/groupPullRequestStacks";
 
 interface PullRequestsContentProps {
 	list: PullRequestsList;
@@ -70,6 +76,10 @@ export function PullRequestsContent({
 	const queryClient = useQueryClient();
 	const organizationId = useActiveOrganizationId();
 	const [isScrolled, setIsScrolled] = useState(false);
+	const areStacksEnabled = useStackedPullRequestsEnabled();
+	const [stackExpansion, setStackExpansion] = useState<
+		ReadonlyMap<string, boolean>
+	>(new Map());
 	const {
 		rows: pullRequests,
 		totalCount,
@@ -193,10 +203,37 @@ export function PullRequestsContent({
 	const isInitialLoad = isFetching && pullRequests.length === 0;
 	// Without a project to disambiguate, only the first row sharing this PR
 	// number gets marked selected — distinct repos can reuse the same number.
-	const firstMatchingPrIndex =
+	const firstMatchingPr =
 		selectedPrProjectId == null
-			? pullRequests.findIndex((pr) => pr.prNumber === selectedPrNumber)
-			: -1;
+			? pullRequests.find((pr) => pr.prNumber === selectedPrNumber)
+			: undefined;
+	type PullRequest = (typeof pullRequests)[number];
+	const isPullRequestSelected = (pr: PullRequest) =>
+		selectedPrNumber === pr.prNumber &&
+		(selectedPrProjectId != null
+			? selectedPrProjectId === pr.projectId
+			: firstMatchingPr === pr);
+	const entries: PullRequestListEntry<PullRequest>[] = areStacksEnabled
+		? groupPullRequestStacks(pullRequests)
+		: pullRequests.map((row) => ({ kind: "single", row }));
+	// A selected layer folded under the stack's top opens the stack until the user toggles it.
+	const isStackExpanded = (key: string, layers: readonly PullRequest[]) =>
+		stackExpansion.get(key) ?? layers.slice(1).some(isPullRequestSelected);
+	const toggleStack = (key: string, layers: readonly PullRequest[]) => {
+		const next = !isStackExpanded(key, layers);
+		setStackExpansion((current) => new Map(current).set(key, next));
+	};
+	const renderRow = (pr: PullRequest) => (
+		<PullRequestRow
+			key={pullRequestRowKey(pr)}
+			pr={pr}
+			repoSlug={repoSlugByProjectId.get(pr.projectId)}
+			isSelected={isPullRequestSelected(pr)}
+			detailsLoading={isLoadingRowDetails}
+			onClick={() => handleOpenPreview(pr)}
+			onHoverIntent={() => prefetchHovered(pr.url)}
+		/>
+	);
 	return (
 		<div
 			className="@container flex h-full flex-col overflow-hidden"
@@ -260,26 +297,19 @@ export function PullRequestsContent({
 								</Button>
 							</div>
 						)}
-						{pullRequests.map((pr, index) => {
-							const rowKey = pullRequestRowKey(pr);
-							const isSelected =
-								selectedPrNumber === pr.prNumber &&
-								(selectedPrProjectId != null
-									? selectedPrProjectId === pr.projectId
-									: firstMatchingPrIndex === index);
-							const repoSlug = repoSlugByProjectId.get(pr.projectId);
-							return (
-								<PullRequestRow
-									key={rowKey}
-									pr={pr}
-									repoSlug={repoSlug}
-									isSelected={isSelected}
-									detailsLoading={isLoadingRowDetails}
-									onClick={() => handleOpenPreview(pr)}
-									onHoverIntent={() => prefetchHovered(pr.url)}
+						{entries.map((entry) =>
+							entry.kind === "single" ? (
+								renderRow(entry.row)
+							) : (
+								<PullRequestStackGroup
+									key={`stack:${entry.key}`}
+									layers={entry.layers}
+									isExpanded={isStackExpanded(entry.key, entry.layers)}
+									onToggle={() => toggleStack(entry.key, entry.layers)}
+									renderLayer={renderRow}
 								/>
-							);
-						})}
+							),
+						)}
 						<LoadMoreSentinel
 							sentinelRef={sentinelRef}
 							hasNextPage={hasNextPage}
