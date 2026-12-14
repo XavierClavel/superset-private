@@ -45,6 +45,8 @@ export function itemFromCloudRow(cloud: CloudWorkspaceRow): CloudWorkspaceItem {
 		createdAt: cloud.createdAt,
 		updatedAt: cloud.updatedAt,
 		lastActivityAt: (cloud.agentStatusAt ?? cloud.createdAt).getTime(),
+		workStatus: null,
+		workStatusReason: null,
 		worktreePath: "",
 		worktreeExists: true,
 		projectName: null,
