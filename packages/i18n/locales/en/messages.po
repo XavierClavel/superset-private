@@ -920,6 +920,9 @@ msgstr "{count, plural, one {Every # week on {day}} other {Every # weeks on {day
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {fetched # page} other {fetched # pages}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {Removed # automation from its group} other {Removed
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
@@ -3188,11 +3194,17 @@ msgstr "ascending"
 msgid "Ask a member to add you to this channel"
 msgstr "Ask a member to add you to this channel"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Ask an agent for a design doc or a report. It builds the page and publishes it."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Ask an agent to publish one from the desktop app."
+
+msgid "Ask anything about this pull request…"
+msgstr "Ask anything about this pull request…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Ask before you close a terminal, tab, or port that still has a process running in it"
@@ -4810,6 +4822,9 @@ msgstr "Close terminal"
 msgid "Close Terminal"
 msgstr "Close Terminal"
 
+msgid "Close the chat"
+msgstr "Close the chat"
+
 msgid "Close the current pane"
 msgstr "Close the current pane"
 
@@ -6421,6 +6436,9 @@ msgstr "Couldn't start cloud workspace"
 
 msgid "Couldn't start design mode on this page"
 msgstr "Couldn't start design mode on this page"
+
+msgid "Couldn't start the chat"
+msgstr "Couldn't start the chat"
 
 msgid "Couldn't start voice mode"
 msgstr "Couldn't start voice mode"
@@ -12117,6 +12135,9 @@ msgstr "Message in channel"
 msgid "Message not found"
 msgstr "Message not found"
 
+msgid "Message the agent about this pull request"
+msgstr "Message the agent about this pull request"
+
 msgid "Message..."
 msgstr "Message..."
 
@@ -12821,6 +12842,9 @@ msgstr "No agent is available to set up the environment"
 
 msgid "No agent is configured on this host"
 msgstr "No agent is configured on this host"
+
+msgid "No agent on this host can run as a chat."
+msgstr "No agent on this host can run as a chat."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Prefix of this team's task IDs. Changing it renames every task in the te
 msgid "Preparing"
 msgstr "Preparing"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Preparing a workspace on this pull request…"
+
 msgid "Preserve commit history"
 msgstr "Preserve commit history"
 
@@ -15850,6 +15877,9 @@ msgstr "Pull request #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Pull request actions"
+
+msgid "Pull request chat"
+msgstr "Pull request chat"
 
 msgid "Pull request detail tabs"
 msgstr "Pull request detail tabs"
@@ -17191,6 +17221,9 @@ msgstr "Review requested"
 
 msgid "Review required"
 msgstr "Review required"
+
+msgid "Review the PR"
+msgstr "Review the PR"
 
 msgid "Review the result."
 msgstr "Review the result."
@@ -19657,6 +19690,9 @@ msgstr "Suggestions"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "suite for agent UIs, and shared app components. Click any import path to copy it."
 
+msgid "Summarize changes"
+msgstr "Summarize changes"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Summarize the changes in this workspace"
 
@@ -20985,6 +21021,9 @@ msgstr "This pull request has no GitHub access to act through."
 
 msgid "This pull request has no host to act through"
 msgstr "This pull request has no host to act through"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "This pull request has no project on a host, so no agent can read it."
 
 msgid "This pull request is no longer available."
 msgstr "This pull request is no longer available."

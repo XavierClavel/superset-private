@@ -920,6 +920,9 @@ msgstr "{count, plural, one {Co # tydzień w {day}} few {Co # tygodnie w {day}} 
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {pobrano # stronę} few {pobrano # strony} many {pobrano # stron} other {pobrano # strony}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, one {Ukryj stos z # pull requestem} few {Ukryj stos z # pull requestami} many {Ukryj stos z # pull requestami} other {Ukryj stos z # pull requestami}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {Importuj # worktree} few {Importuj # worktree} many {Importuj # worktree} other {Importuj # worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {Usunięto # automatyzację z grupy} few {Usunięto 
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Wznowić # czat?} few {Wznowić # czaty?} many {Wznowić # czatów?} other {Wznowić # czatu?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, one {Pokaż stos z # pull requestem} few {Pokaż stos z # pull requestami} many {Pokaż stos z # pull requestami} other {Pokaż stos z # pull requestami}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Ten czat nie był ukończony, gdy zamknięto Paradev} few {Te czaty nie były ukończone, gdy zamknięto Paradev} many {Te czaty nie były ukończone, gdy zamknięto Paradev} other {Te czaty nie były ukończone, gdy zamknięto Paradev}}"
@@ -3188,11 +3194,17 @@ msgstr "rosnąco"
 msgid "Ask a member to add you to this channel"
 msgstr "Poproś członka, aby dodał Cię do tego kanału"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Zapytaj agenta o ten pull request. Pracuje w obszarze roboczym z checkoutem PR, tworzonym przy Twojej pierwszej wiadomości, jeśli jeszcze nie istnieje."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Poproś agenta o dokument projektowy lub raport. Utworzy stronę i ją opublikuje."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Poproś agenta, aby opublikował jakąś z aplikacji na komputer."
+
+msgid "Ask anything about this pull request…"
+msgstr "Zapytaj o cokolwiek w sprawie tego pull requesta…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Pytaj przed zamknięciem terminala, karty lub portu, w którym nadal działa proces"
@@ -4810,6 +4822,9 @@ msgstr "Zamknij terminal"
 msgid "Close Terminal"
 msgstr "Zamknij terminal"
 
+msgid "Close the chat"
+msgstr "Zamknij czat"
+
 msgid "Close the current pane"
 msgstr "Zamknij bieżący panel"
 
@@ -6421,6 +6436,9 @@ msgstr "Nie udało się uruchomić obszaru roboczego w chmurze"
 
 msgid "Couldn't start design mode on this page"
 msgstr "Nie udało się uruchomić trybu Design na tej stronie"
+
+msgid "Couldn't start the chat"
+msgstr "Nie udało się uruchomić czatu"
 
 msgid "Couldn't start voice mode"
 msgstr "Nie udało się uruchomić trybu głosowego"
@@ -12117,6 +12135,9 @@ msgstr "Wiadomość na kanale"
 msgid "Message not found"
 msgstr "Nie znaleziono wiadomości"
 
+msgid "Message the agent about this pull request"
+msgstr "Napisz do agenta w sprawie tego pull requesta"
+
 msgid "Message..."
 msgstr "Wiadomość..."
 
@@ -12821,6 +12842,9 @@ msgstr "Brak dostępnego agenta do skonfigurowania środowiska"
 
 msgid "No agent is configured on this host"
 msgstr "Na tym hoście nie skonfigurowano żadnego agenta"
+
+msgid "No agent on this host can run as a chat."
+msgstr "Żaden agent na tym hoście nie może działać jako czat."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Prefiks identyfikatorów zadań tego zespołu. Jego zmiana zmienia nazwy
 msgid "Preparing"
 msgstr "Przygotowywanie"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Przygotowywanie obszaru roboczego dla tego pull requesta…"
+
 msgid "Preserve commit history"
 msgstr "Zachowaj historię commitów"
 
@@ -15850,6 +15877,9 @@ msgstr "Pull request #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Akcje pull requesta"
+
+msgid "Pull request chat"
+msgstr "Czat pull requesta"
 
 msgid "Pull request detail tabs"
 msgstr "Karty szczegółów pull requesta"
@@ -17191,6 +17221,9 @@ msgstr "Zażądano przeglądu"
 
 msgid "Review required"
 msgstr "Wymagany przegląd"
+
+msgid "Review the PR"
+msgstr "Zrecenzuj PR"
 
 msgid "Review the result."
 msgstr "Przejrzyj wynik."
@@ -19657,6 +19690,9 @@ msgstr "Sugestie"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "dla interfejsów agentów i wspólne komponenty aplikacji. Kliknij dowolną ścieżkę importu, aby ją skopiować."
 
+msgid "Summarize changes"
+msgstr "Podsumuj zmiany"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Podsumuj zmiany w tym obszarze roboczym"
 
@@ -20985,6 +21021,9 @@ msgstr "Brak dostępu do GitHuba, przez który można wykonać działania na tym
 
 msgid "This pull request has no host to act through"
 msgstr "Ten pull request nie ma hosta, przez który można działać"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "Ten pull request nie ma projektu na żadnym hoście, więc żaden agent nie może go odczytać."
 
 msgid "This pull request is no longer available."
 msgstr "Ten pull request nie jest już dostępny."

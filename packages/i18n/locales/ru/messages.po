@@ -920,6 +920,9 @@ msgstr "{count, plural, one {Каждую # неделю: {day}} few {Кажды
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {загружена # страница} few {загружено # страницы} many {загружено # страниц} other {загружено # страницы}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, one {Скрыть стек из # пул-реквеста} few {Скрыть стек из # пул-реквестов} many {Скрыть стек из # пул-реквестов} other {Скрыть стек из # пул-реквеста}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {Импортировать # worktree} few {Импортировать # worktree} many {Импортировать # worktree} other {Импортировать # worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {# автоматизация убрана из гр
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Возобновить # чат?} few {Возобновить # чата?} many {Возобновить # чатов?} other {Возобновить # чата?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, one {Показать стек из # пул-реквеста} few {Показать стек из # пул-реквестов} many {Показать стек из # пул-реквестов} other {Показать стек из # пул-реквеста}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Этот чат не был завершён, когда Paradev закрылся} few {Эти чаты не были завершены, когда Paradev закрылся} many {Эти чаты не были завершены, когда Paradev закрылся} other {Эти чаты не были завершены, когда Paradev закрылся}}"
@@ -3188,11 +3194,17 @@ msgstr "по возрастанию"
 msgid "Ask a member to add you to this channel"
 msgstr "Попросите участника добавить вас в этот канал"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Спросите агента об этом пул-реквесте. Он работает в рабочей области с checkout этого PR; она создаётся при вашем первом сообщении, если её ещё нет."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Попросите агента подготовить дизайн-документ или отчёт. Он создаст страницу и опубликует её."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Попросите агента опубликовать её из десктопного приложения."
+
+msgid "Ask anything about this pull request…"
+msgstr "Спросите что угодно об этом пул-реквесте…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Спрашивать перед закрытием терминала, вкладки или порта, в котором ещё работает процесс"
@@ -4810,6 +4822,9 @@ msgstr "Закрыть терминал"
 msgid "Close Terminal"
 msgstr "Закрыть терминал"
 
+msgid "Close the chat"
+msgstr "Закрыть чат"
+
 msgid "Close the current pane"
 msgstr "Закрыть текущую панель"
 
@@ -6421,6 +6436,9 @@ msgstr "Не удалось запустить облачную рабочую �
 
 msgid "Couldn't start design mode on this page"
 msgstr "Не удалось запустить режим дизайна на этой странице"
+
+msgid "Couldn't start the chat"
+msgstr "Не удалось запустить чат"
 
 msgid "Couldn't start voice mode"
 msgstr "Не удалось запустить голосовой режим"
@@ -12117,6 +12135,9 @@ msgstr "Сообщение в канале"
 msgid "Message not found"
 msgstr "Сообщение не найдено"
 
+msgid "Message the agent about this pull request"
+msgstr "Написать агенту об этом пул-реквесте"
+
 msgid "Message..."
 msgstr "Сообщение..."
 
@@ -12821,6 +12842,9 @@ msgstr "Нет агента, который может настроить окр
 
 msgid "No agent is configured on this host"
 msgstr "На этом хосте не настроен ни один агент"
+
+msgid "No agent on this host can run as a chat."
+msgstr "Ни один агент на этом хосте не может работать как чат."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Префикс идентификаторов задач этой ком
 msgid "Preparing"
 msgstr "Подготовка"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Подготовка рабочей области для этого пул-реквеста…"
+
 msgid "Preserve commit history"
 msgstr "Сохранить историю коммитов"
 
@@ -15850,6 +15877,9 @@ msgstr "Пул-реквест #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Действия с пул-реквестом"
+
+msgid "Pull request chat"
+msgstr "Чат пул-реквеста"
 
 msgid "Pull request detail tabs"
 msgstr "Вкладки пул-реквеста"
@@ -17191,6 +17221,9 @@ msgstr "Запрошено ревью"
 
 msgid "Review required"
 msgstr "Требуется ревью"
+
+msgid "Review the PR"
+msgstr "Проверить PR"
 
 msgid "Review the result."
 msgstr "Проверьте результат."
@@ -19657,6 +19690,9 @@ msgstr "Подсказки"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "для интерфейсов агентов и общие компоненты приложения. Нажмите на любой путь импорта, чтобы скопировать его."
 
+msgid "Summarize changes"
+msgstr "Кратко описать изменения"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Кратко опиши изменения в этой рабочей области"
 
@@ -20985,6 +21021,9 @@ msgstr "Нет доступа к GitHub, чтобы выполнить дейс�
 
 msgid "This pull request has no host to act through"
 msgstr "У этого пул-реквеста нет хоста, через который можно действовать"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "У этого пул-реквеста нет проекта на хосте, поэтому ни один агент не может его прочитать."
 
 msgid "This pull request is no longer available."
 msgstr "Этот пул-реквест больше недоступен."

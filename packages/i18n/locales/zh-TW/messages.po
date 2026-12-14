@@ -920,6 +920,9 @@ msgstr "{count, plural, one {每#週的{day}} other {每#週的{day}}}"
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {擷取了 # 個頁面} other {擷取了 # 個頁面}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, other {隱藏包含 # 個拉取請求的堆疊}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {匯入#個worktree} other {匯入#個worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {已將 # 個自動化移出群組} other {已將 # 
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {要繼續 # 個聊天嗎？} other {要繼續 # 個聊天嗎？}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, other {顯示包含 # 個拉取請求的堆疊}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Paradev 關閉時這個聊天還沒完成} other {Paradev 關閉時這些聊天還沒完成}}"
@@ -3188,11 +3194,17 @@ msgstr "升序"
 msgid "Ask a member to add you to this channel"
 msgstr "請讓成員將你加入此頻道"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "向代理程式詢問這個拉取請求。它會在已簽出該 PR 的工作區中工作；若尚無工作區，會在你傳送第一則訊息時建立。"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "請代理程式寫一份設計文件或報告。它會建立頁面並發布。"
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "請代理程式從桌面應用程式發佈一個頁面。"
+
+msgid "Ask anything about this pull request…"
+msgstr "詢問關於這個拉取請求的任何問題…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "關閉仍有程序在執行的終端機、分頁或連接埠前先詢問"
@@ -4810,6 +4822,9 @@ msgstr "關閉終端"
 msgid "Close Terminal"
 msgstr "關閉終端"
 
+msgid "Close the chat"
+msgstr "關閉聊天"
+
 msgid "Close the current pane"
 msgstr "關閉目前窗格"
 
@@ -6421,6 +6436,9 @@ msgstr "無法啟動雲端工作區"
 
 msgid "Couldn't start design mode on this page"
 msgstr "無法在此頁面啟動設計模式"
+
+msgid "Couldn't start the chat"
+msgstr "無法開始聊天"
 
 msgid "Couldn't start voice mode"
 msgstr "無法啟動語音模式"
@@ -12117,6 +12135,9 @@ msgstr "頻道中的訊息"
 msgid "Message not found"
 msgstr "找不到訊息"
 
+msgid "Message the agent about this pull request"
+msgstr "就這個拉取請求傳訊息給代理程式"
+
 msgid "Message..."
 msgstr "訊息..."
 
@@ -12821,6 +12842,9 @@ msgstr "沒有可用來設定環境的代理程式"
 
 msgid "No agent is configured on this host"
 msgstr "此主機上未設定任何代理程式"
+
+msgid "No agent on this host can run as a chat."
+msgstr "此主機上沒有能以聊天方式執行的代理程式。"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "此團隊任務 ID 的前綴。變更後，團隊中所有任務都會�
 msgid "Preparing"
 msgstr "正在準備"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "正在為這個拉取請求準備工作區…"
+
 msgid "Preserve commit history"
 msgstr "保留提交歷史"
 
@@ -15850,6 +15877,9 @@ msgstr "拉取請求#{0}，{1}"
 
 msgid "Pull request actions"
 msgstr "拉取請求操作"
+
+msgid "Pull request chat"
+msgstr "拉取請求聊天"
 
 msgid "Pull request detail tabs"
 msgstr "拉取請求詳細資料分頁"
@@ -17191,6 +17221,9 @@ msgstr "已請求審查"
 
 msgid "Review required"
 msgstr "需要審查"
+
+msgid "Review the PR"
+msgstr "審查 PR"
 
 msgid "Review the result."
 msgstr "審查結果。"
@@ -19657,6 +19690,9 @@ msgstr "建議"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "套件，以及共享應用元件。點選任意匯入路徑即可複製。"
 
+msgid "Summarize changes"
+msgstr "摘要變更"
+
 msgid "Summarize the changes in this workspace"
 msgstr "總結此工作區中的變更"
 
@@ -20985,6 +21021,9 @@ msgstr "沒有可用於處理此拉取請求的 GitHub 存取權限。"
 
 msgid "This pull request has no host to act through"
 msgstr "此提取請求沒有可用於操作的主機"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "這個拉取請求在任何主機上都沒有專案，因此沒有代理程式能讀取它。"
 
 msgid "This pull request is no longer available."
 msgstr "此拉取請求已不可用。"

@@ -920,6 +920,9 @@ msgstr "{count, plural, one {Mỗi # tuần vào {day}} other {Mỗi # tuần v�
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {đã tải # trang} other {đã tải # trang}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, other {Ẩn stack gồm # pull request}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {Nhập # worktree} other {Nhập # worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {Đã xóa # tự động hóa khỏi nhóm} other {
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Tiếp tục # cuộc trò chuyện?} other {Tiếp tục # cuộc trò chuyện?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, other {Hiện stack gồm # pull request}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Cuộc trò chuyện này chưa xong khi Paradev đóng} other {Các cuộc trò chuyện này chưa xong khi Paradev đóng}}"
@@ -3188,11 +3194,17 @@ msgstr "tăng dần"
 msgid "Ask a member to add you to this channel"
 msgstr "Hãy nhờ một thành viên thêm bạn vào kênh này"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Hỏi agent về pull request này. Agent làm việc trong một workspace đã checkout PR, được tạo khi bạn gửi tin nhắn đầu tiên nếu chưa có."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Nhờ agent viết tài liệu thiết kế hoặc báo cáo. Agent tạo trang và xuất bản."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Hãy nhờ một agent xuất bản một trang từ ứng dụng máy tính."
+
+msgid "Ask anything about this pull request…"
+msgstr "Hỏi bất cứ điều gì về pull request này…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Hỏi trước khi đóng terminal, tab hoặc cổng vẫn còn tiến trình đang chạy"
@@ -4810,6 +4822,9 @@ msgstr "Đóng terminal"
 msgid "Close Terminal"
 msgstr "Đóng terminal"
 
+msgid "Close the chat"
+msgstr "Đóng chat"
+
 msgid "Close the current pane"
 msgstr "Đóng khung hiện tại"
 
@@ -6421,6 +6436,9 @@ msgstr "Không thể khởi động workspace trên cloud"
 
 msgid "Couldn't start design mode on this page"
 msgstr "Không thể bật chế độ thiết kế trên trang này"
+
+msgid "Couldn't start the chat"
+msgstr "Không thể bắt đầu chat"
 
 msgid "Couldn't start voice mode"
 msgstr "Không thể bắt đầu chế độ giọng nói"
@@ -12117,6 +12135,9 @@ msgstr "Tin nhắn trong kênh"
 msgid "Message not found"
 msgstr "Không tìm thấy tin nhắn"
 
+msgid "Message the agent about this pull request"
+msgstr "Nhắn cho agent về pull request này"
+
 msgid "Message..."
 msgstr "Tin nhắn..."
 
@@ -12821,6 +12842,9 @@ msgstr "Không có agent nào để thiết lập environment"
 
 msgid "No agent is configured on this host"
 msgstr "Không có tác nhân nào được cấu hình trên máy chủ này"
+
+msgid "No agent on this host can run as a chat."
+msgstr "Không có agent nào trên host này chạy được dưới dạng chat."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Tiền tố của ID nhiệm vụ trong nhóm này. Thay đổi sẽ đ�
 msgid "Preparing"
 msgstr "Đang chuẩn bị"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Đang chuẩn bị workspace cho pull request này…"
+
 msgid "Preserve commit history"
 msgstr "Giữ nguyên lịch sử commit"
 
@@ -15850,6 +15877,9 @@ msgstr "Pull request #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Hành động pull request"
+
+msgid "Pull request chat"
+msgstr "Chat về pull request"
 
 msgid "Pull request detail tabs"
 msgstr "Các tab chi tiết pull request"
@@ -17191,6 +17221,9 @@ msgstr "Yêu cầu review"
 
 msgid "Review required"
 msgstr "Cần review"
+
+msgid "Review the PR"
+msgstr "Review PR"
 
 msgid "Review the result."
 msgstr "Review kết quả."
@@ -19657,6 +19690,9 @@ msgstr "Gợi ý"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "cho giao diện agent, và các component dùng chung của ứng dụng. Nhấp vào đường dẫn import bất kỳ để sao chép."
 
+msgid "Summarize changes"
+msgstr "Tóm tắt thay đổi"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Tóm tắt các thay đổi trong workspace này"
 
@@ -20985,6 +21021,9 @@ msgstr "Không có quyền truy cập GitHub để thao tác với pull request 
 
 msgid "This pull request has no host to act through"
 msgstr "Pull request này không có máy chủ để thực hiện thao tác"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "Pull request này không có dự án trên host nào, nên không agent nào đọc được."
 
 msgid "This pull request is no longer available."
 msgstr "Pull request này không còn khả dụng."

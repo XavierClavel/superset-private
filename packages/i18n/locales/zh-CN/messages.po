@@ -920,6 +920,9 @@ msgstr "{count, plural, one {每#周的{day}} other {每#周的{day}}}"
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {获取了 # 个页面} other {获取了 # 个页面}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, other {隐藏包含 # 个拉取请求的堆栈}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {导入#个worktree} other {导入#个worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {已将 # 个自动化移出分组} other {已将 # 
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {要继续 # 个聊天吗？} other {要继续 # 个聊天吗？}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, other {显示包含 # 个拉取请求的堆栈}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Paradev 关闭时这个聊天还没完成} other {Paradev 关闭时这些聊天还没完成}}"
@@ -3188,11 +3194,17 @@ msgstr "升序"
 msgid "Ask a member to add you to this channel"
 msgstr "请让成员将你加入此频道"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "向智能体询问这个拉取请求。它在检出了该 PR 的工作区中工作；如果还没有工作区，会在你发送第一条消息时创建。"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "让智能体写一份设计文档或报告。它会生成页面并发布。"
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "让智能体从桌面应用中发布一个页面。"
+
+msgid "Ask anything about this pull request…"
+msgstr "询问关于这个拉取请求的任何问题…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "关闭仍有进程在运行的终端、标签页或端口前先询问"
@@ -4810,6 +4822,9 @@ msgstr "关闭终端"
 msgid "Close Terminal"
 msgstr "关闭终端"
 
+msgid "Close the chat"
+msgstr "关闭聊天"
+
 msgid "Close the current pane"
 msgstr "关闭当前窗格"
 
@@ -6421,6 +6436,9 @@ msgstr "无法启动云端工作区"
 
 msgid "Couldn't start design mode on this page"
 msgstr "无法在此页面启动设计模式"
+
+msgid "Couldn't start the chat"
+msgstr "无法开始聊天"
 
 msgid "Couldn't start voice mode"
 msgstr "无法启动语音模式"
@@ -12117,6 +12135,9 @@ msgstr "频道中的消息"
 msgid "Message not found"
 msgstr "未找到消息"
 
+msgid "Message the agent about this pull request"
+msgstr "就这个拉取请求给智能体发消息"
+
 msgid "Message..."
 msgstr "消息..."
 
@@ -12821,6 +12842,9 @@ msgstr "没有可用于设置环境的代理"
 
 msgid "No agent is configured on this host"
 msgstr "此主机上未配置任何智能体"
+
+msgid "No agent on this host can run as a chat."
+msgstr "此主机上没有能以聊天方式运行的智能体。"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "此团队任务 ID 的前缀。更改后，团队中所有任务都会�
 msgid "Preparing"
 msgstr "正在准备"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "正在为这个拉取请求准备工作区…"
+
 msgid "Preserve commit history"
 msgstr "保留提交历史"
 
@@ -15850,6 +15877,9 @@ msgstr "拉取请求#{0}，{1}"
 
 msgid "Pull request actions"
 msgstr "拉取请求操作"
+
+msgid "Pull request chat"
+msgstr "拉取请求聊天"
 
 msgid "Pull request detail tabs"
 msgstr "拉取请求详情标签页"
@@ -17191,6 +17221,9 @@ msgstr "已请求审查"
 
 msgid "Review required"
 msgstr "需要审查"
+
+msgid "Review the PR"
+msgstr "审查 PR"
 
 msgid "Review the result."
 msgstr "审查结果。"
@@ -19657,6 +19690,9 @@ msgstr "建议"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "套件，以及共享应用组件。点击任意导入路径即可复制。"
 
+msgid "Summarize changes"
+msgstr "总结更改"
+
 msgid "Summarize the changes in this workspace"
 msgstr "总结此工作区中的更改"
 
@@ -20985,6 +21021,9 @@ msgstr "没有可用于处理此拉取请求的 GitHub 访问权限。"
 
 msgid "This pull request has no host to act through"
 msgstr "此拉取请求没有可用于操作的主机"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "这个拉取请求在任何主机上都没有项目，因此没有智能体能读取它。"
 
 msgid "This pull request is no longer available."
 msgstr "此拉取请求已不可用。"

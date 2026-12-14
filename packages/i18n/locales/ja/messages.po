@@ -920,6 +920,9 @@ msgstr "{count, plural, one {#週間ごと {day}} other {#週間ごと {day}}}"
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {#件のページを取得} other {#件のページを取得}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, other {# 件のプルリクエストのスタックを隠す}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {#件のワークツリーをインポート} other {#件のワークツリーをインポート}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {#件のオートメーションをグループか�
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, other {# 件のチャットを再開しますか?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, other {# 件のプルリクエストのスタックを表示}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, other {Paradev の終了時に完了していなかったチャットです}}"
@@ -3188,11 +3194,17 @@ msgstr "昇順"
 msgid "Ask a member to add you to this channel"
 msgstr "メンバーにこのチャンネルへの追加を依頼してください"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "このプルリクエストについてエージェントに質問できます。エージェントは PR をチェックアウトしたワークスペースで作業します。ワークスペースがなければ、最初のメッセージで作成されます。"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "エージェントにデザインドキュメントやレポートを頼みます。ページを作って公開します。"
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "デスクトップアプリからエージェントに公開してもらいましょう。"
+
+msgid "Ask anything about this pull request…"
+msgstr "このプルリクエストについて何でも質問できます…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "プロセスが実行中のターミナル、タブ、ポートを閉じる前に確認します"
@@ -4810,6 +4822,9 @@ msgstr "ターミナルを閉じる"
 msgid "Close Terminal"
 msgstr "ターミナルを閉じる"
 
+msgid "Close the chat"
+msgstr "チャットを閉じる"
+
 msgid "Close the current pane"
 msgstr "現在のペインを閉じる"
 
@@ -6421,6 +6436,9 @@ msgstr "クラウドワークスペースを開始できませんでした"
 
 msgid "Couldn't start design mode on this page"
 msgstr "このページでデザインモードを開始できませんでした"
+
+msgid "Couldn't start the chat"
+msgstr "チャットを開始できませんでした"
 
 msgid "Couldn't start voice mode"
 msgstr "音声モードを開始できませんでした"
@@ -12117,6 +12135,9 @@ msgstr "チャンネルのメッセージ"
 msgid "Message not found"
 msgstr "メッセージが見つかりません"
 
+msgid "Message the agent about this pull request"
+msgstr "このプルリクエストについてエージェントにメッセージを送る"
+
 msgid "Message..."
 msgstr "メッセージ..."
 
@@ -12821,6 +12842,9 @@ msgstr "環境をセットアップできるエージェントがありません
 
 msgid "No agent is configured on this host"
 msgstr "このホストにはエージェントが設定されていません"
+
+msgid "No agent on this host can run as a chat."
+msgstr "このホストにはチャットとして実行できるエージェントがありません。"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "このチームのタスク ID の接頭辞です。変更すると、�
 msgid "Preparing"
 msgstr "準備中"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "このプルリクエストのワークスペースを準備しています…"
+
 msgid "Preserve commit history"
 msgstr "コミット履歴を保持"
 
@@ -15850,6 +15877,9 @@ msgstr "プルリクエスト#{0}、{1}"
 
 msgid "Pull request actions"
 msgstr "プルリクエストの操作"
+
+msgid "Pull request chat"
+msgstr "プルリクエストのチャット"
 
 msgid "Pull request detail tabs"
 msgstr "プルリクエスト詳細のタブ"
@@ -17191,6 +17221,9 @@ msgstr "レビューリクエスト"
 
 msgid "Review required"
 msgstr "レビュー必須"
+
+msgid "Review the PR"
+msgstr "PR をレビュー"
 
 msgid "Review the result."
 msgstr "結果をレビューする。"
@@ -19657,6 +19690,9 @@ msgstr "Suggestions"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "スイート、そして共有アプリコンポーネントです。インポートパスをクリックするとコピーできます。"
 
+msgid "Summarize changes"
+msgstr "変更を要約"
+
 msgid "Summarize the changes in this workspace"
 msgstr "このワークスペースの変更を要約して"
 
@@ -20985,6 +21021,9 @@ msgstr "このプルリクエストを操作するための GitHub アクセス�
 
 msgid "This pull request has no host to act through"
 msgstr "このプルリクエストには操作に使うホストがありません"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "このプルリクエストにはホスト上のプロジェクトがないため、エージェントは読み取れません。"
 
 msgid "This pull request is no longer available."
 msgstr "このプルリクエストは利用できなくなりました。"

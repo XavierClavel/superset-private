@@ -1,11 +1,20 @@
+import { Trans } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
+import {
+	ResizableHandle,
+	ResizablePanel,
+	ResizablePanelGroup,
+} from "@superset/ui/resizable";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { HiOutlineChatBubbleLeftRight } from "react-icons/hi2";
 import { useHostUrl } from "renderer/hooks/host-service/useHostTargetUrl";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { useOpenPullRequestInApp } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenPullRequestInApp";
 import { useProjectHost } from "renderer/routes/_authenticated/_dashboard/hooks/useProjectHost";
 import { PullRequestActions } from "renderer/routes/_authenticated/_dashboard/pull-requests/components/PullRequestActions";
+import { PullRequestChatPanel } from "renderer/routes/_authenticated/_dashboard/pull-requests/components/PullRequestChatPanel";
 import { PullRequestDetailContent } from "renderer/routes/_authenticated/_dashboard/pull-requests/components/PullRequestDetailContent";
 import {
 	type PullRequestDetailTab,
@@ -19,6 +28,7 @@ import { usePullRequestListPreview } from "renderer/routes/_authenticated/_dashb
 import { usePullRequestMergeFlow } from "renderer/routes/_authenticated/_dashboard/pull-requests/hooks/usePullRequestMergeFlow";
 import { useRefreshPullRequest } from "renderer/routes/_authenticated/_dashboard/pull-requests/hooks/useRefreshPullRequest";
 import { useStackRestack } from "renderer/routes/_authenticated/_dashboard/pull-requests/hooks/useStackRestack";
+import { usePullRequestChatStore } from "renderer/routes/_authenticated/_dashboard/pull-requests/stores/pullRequestChatStore";
 import { findPullRequestWorkspace } from "renderer/routes/_authenticated/_dashboard/pull-requests/utils/findPullRequestWorkspace";
 import {
 	canActOnPullRequest,
@@ -83,6 +93,12 @@ function PullRequestDetailPage() {
 			: null,
 		flow.stack,
 	);
+	const isChatOpen = usePullRequestChatStore((state) => state.isOpen);
+	const toggleChat = usePullRequestChatStore((state) => state.toggleOpen);
+	const chatTarget =
+		detail.projectId && hostId && hostUrl && prNumber !== null
+			? { projectId: detail.projectId, hostId, hostUrl, prNumber }
+			: null;
 	const { refresh, isRefreshing } = useRefreshPullRequest({
 		target,
 		url: detail.data?.url,
@@ -128,6 +144,16 @@ function PullRequestDetailPage() {
 							}}
 						/>
 					) : null}
+					<Button
+						variant={isChatOpen ? "secondary" : "ghost"}
+						size="sm"
+						className="h-7 shrink-0 gap-1.5"
+						onClick={toggleChat}
+						aria-pressed={isChatOpen}
+					>
+						<HiOutlineChatBubbleLeftRight className="size-3.5" />
+						<Trans>Chat</Trans>
+					</Button>
 					<PullRequestActions
 						target={target}
 						projectId={detail.projectId}
@@ -141,20 +167,43 @@ function PullRequestDetailPage() {
 					/>
 				</div>
 			</PageHeader>
-			{flow.stackQuery.isIncomplete && data?.state === "open" ? (
-				<PullRequestStackNotice onRefresh={flow.stackQuery.refetch} />
-			) : null}
-			<PullRequestDetailContent
-				activeTab={activeTab}
-				detail={detail}
-				projectId={detail.projectId}
-				repoFullName={detail.repoFullName}
-				prNumber={prNumber}
-				hostUrl={hostUrl}
-				hostId={hostId}
-				commentTarget={commentTarget}
-				preview={preview}
-			/>
+			<ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
+				<ResizablePanel id="pull-request-detail" order={1} minSize={35}>
+					<div className="flex h-full min-h-0 flex-col">
+						{flow.stackQuery.isIncomplete && data?.state === "open" ? (
+							<PullRequestStackNotice onRefresh={flow.stackQuery.refetch} />
+						) : null}
+						<PullRequestDetailContent
+							activeTab={activeTab}
+							detail={detail}
+							projectId={detail.projectId}
+							repoFullName={detail.repoFullName}
+							prNumber={prNumber}
+							hostUrl={hostUrl}
+							hostId={hostId}
+							commentTarget={commentTarget}
+							preview={preview}
+						/>
+					</div>
+				</ResizablePanel>
+				{isChatOpen ? (
+					<>
+						<ResizableHandle className="bg-transparent" />
+						<ResizablePanel
+							id="pull-request-chat"
+							order={2}
+							defaultSize={40}
+							minSize={25}
+						>
+							<PullRequestChatPanel
+								target={chatTarget}
+								detail={data}
+								onClose={toggleChat}
+							/>
+						</ResizablePanel>
+					</>
+				) : null}
+			</ResizablePanelGroup>
 		</div>
 	);
 }

@@ -920,6 +920,9 @@ msgstr "{count, plural, one {Každý # týden, {day}} few {Každé # týdny, {da
 msgid "{count, plural, one {fetched # page} other {fetched # pages}}"
 msgstr "{count, plural, one {načtena # stránka} few {načteny # stránky} many {načteno # stránky} other {načteno # stránek}}"
 
+msgid "{count, plural, one {Hide the stack of # pull request} other {Hide the stack of # pull requests}}"
+msgstr "{count, plural, one {Skrýt stack s # pull requestem} few {Skrýt stack s # pull requesty} many {Skrýt stack s # pull requestu} other {Skrýt stack s # pull requesty}}"
+
 msgid "{count, plural, one {Import # worktree} other {Import # worktrees}}"
 msgstr "{count, plural, one {Importovat # worktree} few {Importovat # worktree} many {Importovat # worktree} other {Importovat # worktree}}"
 
@@ -940,6 +943,9 @@ msgstr "{count, plural, one {# automatizace odebrána ze skupiny} few {# automat
 
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Obnovit # chat?} few {Obnovit # chaty?} many {Obnovit # chatu?} other {Obnovit # chatů?}}"
+
+msgid "{count, plural, one {Show the stack of # pull request} other {Show the stack of # pull requests}}"
+msgstr "{count, plural, one {Zobrazit stack s # pull requestem} few {Zobrazit stack s # pull requesty} many {Zobrazit stack s # pull requestu} other {Zobrazit stack s # pull requesty}}"
 
 msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
 msgstr "{count, plural, one {Tento chat nebyl dokončen, když se Paradev zavřel} few {Tyto chaty nebyly dokončeny, když se Paradev zavřel} many {Tyto chaty nebyly dokončeny, když se Paradev zavřel} other {Tyto chaty nebyly dokončeny, když se Paradev zavřel}}"
@@ -3188,11 +3194,17 @@ msgstr "vzestupně"
 msgid "Ask a member to add you to this channel"
 msgstr "Požádejte člena, aby vás do kanálu přidal"
 
+msgid "Ask an agent about this pull request. It works in a workspace checked out on the PR, created on your first message if none exists."
+msgstr "Zeptejte se agenta na tento pull request. Pracuje v pracovním prostoru s checkoutem PR, který se vytvoří při vaší první zprávě, pokud žádný neexistuje."
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Požádejte agenta o designový dokument nebo report. Vytvoří stránku a publikuje ji."
 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Požádejte agenta, aby nějakou publikoval z desktopové aplikace."
+
+msgid "Ask anything about this pull request…"
+msgstr "Zeptejte se na cokoli k tomuto pull requestu…"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Zeptat se před zavřením terminálu, karty nebo portu, ve kterém stále běží proces"
@@ -4810,6 +4822,9 @@ msgstr "Zavřít terminál"
 msgid "Close Terminal"
 msgstr "Zavřít terminál"
 
+msgid "Close the chat"
+msgstr "Zavřít chat"
+
 msgid "Close the current pane"
 msgstr "Zavřít aktuální panel"
 
@@ -6421,6 +6436,9 @@ msgstr "Nepodařilo se spustit cloudový pracovní prostor"
 
 msgid "Couldn't start design mode on this page"
 msgstr "Na této stránce se nepodařilo spustit režim designu"
+
+msgid "Couldn't start the chat"
+msgstr "Chat se nepodařilo spustit"
 
 msgid "Couldn't start voice mode"
 msgstr "Hlasový režim se nepodařilo spustit"
@@ -12117,6 +12135,9 @@ msgstr "Zpráva v kanálu"
 msgid "Message not found"
 msgstr "Zpráva nebyla nalezena"
 
+msgid "Message the agent about this pull request"
+msgstr "Napsat agentovi o tomto pull requestu"
+
 msgid "Message..."
 msgstr "Zpráva..."
 
@@ -12821,6 +12842,9 @@ msgstr "K nastavení prostředí není k dispozici žádný agent"
 
 msgid "No agent is configured on this host"
 msgstr "Na tomto hostiteli není nakonfigurován žádný agent"
+
+msgid "No agent on this host can run as a chat."
+msgstr "Žádný agent na tomto hostu nemůže běžet jako chat."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15483,6 +15507,9 @@ msgstr "Předpona ID úkolů tohoto týmu. Změna přejmenuje všechny úkoly v 
 msgid "Preparing"
 msgstr "Připravuji"
 
+msgid "Preparing a workspace on this pull request…"
+msgstr "Připravuje se pracovní prostor pro tento pull request…"
+
 msgid "Preserve commit history"
 msgstr "Zachová historii commitů"
 
@@ -15850,6 +15877,9 @@ msgstr "Pull request #{0}, {1}"
 
 msgid "Pull request actions"
 msgstr "Akce pull requestu"
+
+msgid "Pull request chat"
+msgstr "Chat k pull requestu"
 
 msgid "Pull request detail tabs"
 msgstr "Karty detailu pull requestu"
@@ -17191,6 +17221,9 @@ msgstr "Vyžádána revize"
 
 msgid "Review required"
 msgstr "Vyžadována revize"
+
+msgid "Review the PR"
+msgstr "Zrevidovat PR"
 
 msgid "Review the result."
 msgstr "Zrevidujte výsledek."
@@ -19657,6 +19690,9 @@ msgstr "Návrhy"
 msgid "suite for agent UIs, and shared app components. Click any import path to copy it."
 msgstr "pro UI agentů a sdílené komponenty aplikace. Kliknutím na libovolnou cestu importu ji zkopírujete."
 
+msgid "Summarize changes"
+msgstr "Shrnout změny"
+
 msgid "Summarize the changes in this workspace"
 msgstr "Shrň změny v tomto pracovním prostoru"
 
@@ -20985,6 +21021,9 @@ msgstr "K tomuto pull requestu není žádný přístup ke GitHubu, přes který
 
 msgid "This pull request has no host to act through"
 msgstr "Tento pull request nemá hostitele, přes kterého by bylo možné jednat"
+
+msgid "This pull request has no project on a host, so no agent can read it."
+msgstr "Tento pull request nemá projekt na žádném hostu, takže ho žádný agent nemůže přečíst."
 
 msgid "This pull request is no longer available."
 msgstr "Tento pull request už není dostupný."

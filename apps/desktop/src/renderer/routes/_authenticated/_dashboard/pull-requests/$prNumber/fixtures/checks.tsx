@@ -85,6 +85,9 @@ mock.module(
 		PullRequestDetailSkeleton: () => <div data-testid="detail-skeleton" />,
 	}),
 );
+mock.module(`${root}/pull-requests/components/PullRequestChatPanel`, () => ({
+	PullRequestChatPanel: () => null,
+}));
 mock.module(`${root}/pull-requests/components/PullRequestTabTitle`, () => ({
 	PullRequestTabTitle: () => null,
 }));
