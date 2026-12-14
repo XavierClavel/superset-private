@@ -120,6 +120,18 @@ Allow. Switching from official Superset to a fork build is the same install. The
 (`~/.paradev/auth-token.enc`) is encrypted with a key derived from the machine, not the app, so the
 fork build stays signed in.
 
+## Installing on Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/XavierClavel/superset-private/main/scripts/install-fork-linux.sh | bash
+```
+
+The script installs the latest release's AppImage in `~/.local/share/superset/Superset.AppImage`, with
+its desktop entry and icons, and needs no root. The AppImage updates itself on every distribution
+(it needs `fuse2`). The `.deb` updates only through `dpkg` or `apt`: a `.deb` unpacked by hand, for
+example on Arch, cannot install an update, and the app then says so instead of downloading it
+(`main/lib/linux-package-installer.ts`).
+
 ## Releasing
 
 Every push to `main` runs `release-fork.yml`. It builds `<apps/desktop version>-fork.<run number>`

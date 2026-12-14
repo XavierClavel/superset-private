@@ -22301,6 +22301,9 @@ msgstr "Version {version} wird beim nächsten Neustart installiert."
 msgid "Version {version} is available"
 msgstr "Version {version} ist verfügbar"
 
+msgid "Version {version} is available, but this copy of Superset cannot install it: it was unpacked from a package your system's package manager does not handle. Reinstall Superset with the Linux install script to get updates."
+msgstr "Version {version} ist verfügbar, aber diese Kopie von Superset kann sie nicht installieren: Sie wurde aus einem Paket entpackt, das der Paketmanager Ihres Systems nicht verarbeitet. Installieren Sie Superset mit dem Linux-Installationsskript neu, um Updates zu erhalten."
+
 msgid "Version {version} is the latest version."
 msgstr "Version {version} ist die neueste Version."
 
