@@ -4,6 +4,7 @@ import type {
 } from "@superset/shared/agent-catalog";
 import { DEFAULT_IDLE_BUILD_OUTPUT_DAYS } from "@superset/shared/idle-build-output";
 import type { BranchPrefixMode } from "@superset/shared/workspace-launch";
+import type { WorkStatus } from "@superset/shared/workspace-work-status";
 import {
 	index,
 	integer,
@@ -283,6 +284,10 @@ export const workspaces = sqliteTable(
 		// activity; rows that predate the column stay null and consumers fall
 		// back to updatedAt.
 		lastActivityAt: integer("last_activity_at").$defaultFn(() => Date.now()),
+		// Null = never judged; the sidebar then uses the agent status alone.
+		workStatus: text("work_status").$type<WorkStatus>(),
+		workStatusReason: text("work_status_reason"),
+		workStatusAt: integer("work_status_at"),
 		// Null = local changes not yet pushed to the cloud mirror (dual-write
 		// era only; the column and reconciler go away in R3).
 		// Tombstone: null = live. Set at the destroy commit point; rows are

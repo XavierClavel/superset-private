@@ -304,6 +304,7 @@ export class PullRequestRuntimeManager {
 	private missingWorktreeProbeTimer: ReturnType<typeof setInterval> | null =
 		null;
 	private readonly linkListeners = new Set<() => void>();
+	private readonly mergeListeners = new Set<(pullRequestId: string) => void>();
 
 	constructor(options: PullRequestRuntimeManagerOptions) {
 		this.db = options.db;
@@ -744,6 +745,25 @@ export class PullRequestRuntimeManager {
 			)
 			.run();
 		for (const listener of this.linkListeners) listener();
+	}
+
+	/** Called once per PR row, the first time it is seen merged. */
+	onPullRequestMerged(listener: (pullRequestId: string) => void): () => void {
+		this.mergeListeners.add(listener);
+		return () => this.mergeListeners.delete(listener);
+	}
+
+	private notifyPullRequestMerged(pullRequestId: string): void {
+		// After the caller links the row to its workspace, in the same tick.
+		queueMicrotask(() => {
+			for (const listener of this.mergeListeners) {
+				try {
+					listener(pullRequestId);
+				} catch (err) {
+					console.warn("[pull-requests] merge listener failed:", err);
+				}
+			}
+		});
 	}
 
 	onPullRequestLinked(listener: () => void): () => void {
@@ -1583,6 +1603,9 @@ export class PullRequestRuntimeManager {
 					...data,
 				})
 				.run();
+		}
+		if (state === "merged" && existing?.state !== "merged") {
+			this.notifyPullRequestMerged(rowId);
 		}
 
 		return rowId;

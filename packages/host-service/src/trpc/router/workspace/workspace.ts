@@ -133,6 +133,8 @@ export const workspaceRouter = router({
 					: null,
 				// Host-only: the frozen cloud shape never had an activity signal.
 				lastActivityAt: row.lastActivityAt,
+				workStatus: row.workStatus,
+				workStatusReason: row.workStatusReason,
 				archivedAt: row.archivedAt,
 				archiveReason: row.archiveReason,
 			}));

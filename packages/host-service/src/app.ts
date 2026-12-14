@@ -94,6 +94,7 @@ import type {
 import { getHostWorkerPool } from "./workers/host-worker-pool";
 import { gitWorkspaceRefsTask } from "./workers/tasks/git";
 import { disposeUsageWorkerPool } from "./workers/usage-worker-pool";
+import { scheduleWorkStatusReviewsForMergedPullRequest } from "./workspaces/work-status";
 import { disposeWorkspaceTitleJobs } from "./workspaces/workspace-title-jobs";
 
 export interface CreateAppOptions {
@@ -372,6 +373,12 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		isAuthenticated: true,
 		browserBridge: config.browserBridge,
 	};
+	pullRequestRuntime.onPullRequestMerged((pullRequestId) =>
+		scheduleWorkStatusReviewsForMergedPullRequest(
+			chatAgentContext,
+			pullRequestId,
+		),
+	);
 	const chatV3 = createChatV3Mount({
 		db,
 		api,

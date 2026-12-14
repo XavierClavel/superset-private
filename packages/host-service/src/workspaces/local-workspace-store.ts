@@ -9,6 +9,7 @@ import {
 	visibleWorkspaceTags,
 	type WorkspaceTagAssignment,
 } from "@superset/shared/workspace-tags";
+import type { WorkStatus } from "@superset/shared/workspace-work-status";
 import { and, eq, inArray } from "drizzle-orm";
 import type { HostDb } from "../db";
 import { workspaces, workspaceTags } from "../db/schema";
@@ -125,6 +126,8 @@ export function toWorkspaceSnapshot(
 		createdAt: row.createdAt,
 		updatedAt: row.updatedAt || row.createdAt,
 		lastActivityAt: row.lastActivityAt,
+		workStatus: row.workStatus,
+		workStatusReason: row.workStatusReason,
 		// A broadcast reaches every connected client, whoever they are, so
 		// the snapshot carries who applied each tag and each client keeps its
 		// own. `tags` stays the full union for consumers that predate that.
@@ -524,6 +527,33 @@ export function touchLocalWorkspaceActivity(
 		...existing,
 		lastActivityAt: occurredAt,
 	});
+	return true;
+}
+
+/**
+ * Record whether the work on a live workspace is still ongoing, and
+ * broadcast the row as `updated`. An unchanged verdict writes nothing.
+ */
+export function setLocalWorkspaceWorkStatus(
+	ctx: Pick<WorkspaceStoreContext, "db" | "eventBus">,
+	id: string,
+	verdict: { status: WorkStatus; reason: string; at: number },
+): boolean {
+	const existing = getLocalWorkspace(ctx.db, id);
+	if (!existing || existing.archivedAt != null) return false;
+	if (
+		existing.workStatus === verdict.status &&
+		existing.workStatusReason === verdict.reason
+	) {
+		return false;
+	}
+	const next = {
+		workStatus: verdict.status,
+		workStatusReason: verdict.reason,
+		workStatusAt: verdict.at,
+	};
+	ctx.db.update(workspaces).set(next).where(eq(workspaces.id, id)).run();
+	emitWorkspaceChanged(ctx, "updated", { ...existing, ...next });
 	return true;
 }
 
