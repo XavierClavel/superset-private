@@ -1,0 +1,58 @@
+diff --git a/dist/server/index.mjs b/dist/server/index.mjs
+index 72b1d0d895232ce32c3637dfeb333737e4771af8..752da6df8f943ef614ce576175953c6eb142cd37 100644
+--- a/dist/server/index.mjs
++++ b/dist/server/index.mjs
+@@ -9984,15 +9984,14 @@ async function listDevices() {
+   try {
+     const env = process.env;
+     const home = homedir4();
+-    const avdmanager = resolveAvdmanagerPath(env, home);
+     const adb = resolveAdbPath(env, home);
+-    const avdList = await runAvdmanagerListAvd(avdmanager);
++    const avdList = await listAvdBlocks(env, home);
+     if (avdList.error)
+       return result([], avdList.error);
+     const adbList = await runAdbDevices(adb);
+     if (adbList.error)
+       return result([], adbList.error);
+-    const avdBlocks = avdList.value ? parseAvdList(avdList.value) : [];
++    const avdBlocks = avdList.value;
+     const connected = await inspectConnectedDevices(adb, adbList.value);
+     if (connected.error)
+       return result([], connected.error);
+@@ -10001,6 +10000,35 @@ async function listDevices() {
+     return result([], reportError("[android-utils] Failed to list devices:", error));
+   }
+ }
++// superset patch: Android Studio installs the SDK without cmdline-tools, so
++// avdmanager is often missing. The emulator binary can list the AVDs too.
++async function listAvdBlocks(env, home) {
++  const avdmanager = resolveAvdmanagerPath(env, home);
++  if (existsSync2(avdmanager)) {
++    const listed = await runAvdmanagerListAvd(avdmanager);
++    return result(listed.value ? parseAvdList(listed.value) : [], listed.error);
++  }
++  try {
++    const { stdout } = await execSdkTool(resolveEmulatorPath(env, home), ["-list-avds"]);
++    const avdHome = env.ANDROID_AVD_HOME?.trim() || join2(env.ANDROID_USER_HOME?.trim() || join2(home, ".android"), "avd");
++    const names = stdout.split(/\r?\n/).map((line) => line.trim()).filter((line) => /^[\w.-]+$/.test(line));
++    const blocks = [];
++    for (const name of names) {
++      blocks.push({ Name: name, Path: await readAvdPath(avdHome, name) });
++    }
++    return result(blocks);
++  } catch (error) {
++    return result([], reportError("[android-utils] Failed to run `emulator -list-avds`:", error));
++  }
++}
++async function readAvdPath(avdHome, name) {
++  try {
++    const ini = parseConfigIni(await readFile(join2(avdHome, `${name}.ini`), "utf8"));
++    if (ini.path)
++      return ini.path;
++  } catch {}
++  return join2(avdHome, `${name}.avd`);
++}
+ async function inspectConnectedDevices(adb, adbStdout) {
+   if (!adbStdout)
+     return result([]);

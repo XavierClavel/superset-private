@@ -865,3 +865,27 @@ bun test apps/desktop/src/sonner-dismissable-loading-patch.test.ts
 
 **Removing:** delete the patch, the `patchedDependencies` entry and the guard
 test once sonner lets loading toasts be dismissed.
+
+## expo-device-hub (`expo-device-hub@<version>.patch`)
+
+**Why:** the hub lists Android devices with `avdmanager list avd` and returns
+nothing when that command fails. `avdmanager` ships in the SDK's
+`cmdline-tools`, which Android Studio does not install by default. On such a
+machine the mobile pane showed no emulator, even one that `adb devices` saw
+running.
+
+**What it changes** (`dist/server/index.mjs`, `listDevices`): when
+`cmdline-tools/latest/bin/avdmanager` is missing, the hub lists AVDs with
+`emulator -list-avds` and reads each AVD's directory from `<name>.ini` in
+`$ANDROID_AVD_HOME` (default `~/.android/avd`). Running emulators then match
+their AVD by name, as before. With `avdmanager` installed nothing changes.
+
+**Guard test:**
+`packages/host-service/src/trpc/router/mobile/expo-device-hub-avd-list-patch.test.ts`.
+
+**Regenerating after a version bump:** `bun patch expo-device-hub`, make the
+same change in `listDevices` (keep `listAvdBlocks`), `bun patch --commit
+'node_modules/expo-device-hub'`, then run the guard test.
+
+**Removing:** delete the patch, the `patchedDependencies` entry and the guard
+test once upstream lists AVDs without `avdmanager`.
