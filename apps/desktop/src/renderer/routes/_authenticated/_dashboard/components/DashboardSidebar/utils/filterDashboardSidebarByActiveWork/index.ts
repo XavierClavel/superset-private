@@ -1,5 +1,8 @@
 export {
+	type ActiveWorkSignals,
 	type ActiveWorkStatus,
+	activeWorkSignalsKey,
+	collectActiveWorkSignals,
 	filterDashboardSidebarByActiveWork,
-	listActiveWorkspaceIds,
+	isWorkspaceOngoing,
 } from "./filterDashboardSidebarByActiveWork";

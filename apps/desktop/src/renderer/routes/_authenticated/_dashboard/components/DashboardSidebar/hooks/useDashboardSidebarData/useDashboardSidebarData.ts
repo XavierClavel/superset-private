@@ -575,6 +575,9 @@ export function useDashboardSidebarData() {
 						createdAt: source.createdAt,
 						updatedAt: source.updatedAt,
 						lastActivityAt: source.lastActivityAt,
+						workStatus:
+							hostWorkspacesById.get(localState.workspaceId)?.workStatus ??
+							null,
 						tabOrder: localState.tabOrder,
 						sectionId: localState.sectionId,
 						tags: tagsById.get(localState.workspaceId),

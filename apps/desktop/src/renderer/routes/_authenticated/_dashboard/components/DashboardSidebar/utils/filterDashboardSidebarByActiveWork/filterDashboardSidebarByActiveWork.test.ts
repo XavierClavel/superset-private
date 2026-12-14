@@ -5,33 +5,67 @@ import {
 	makeWorkspace,
 } from "../testProjectFixtures";
 import {
+	type ActiveWorkSignals,
 	type ActiveWorkStatus,
+	collectActiveWorkSignals,
 	filterDashboardSidebarByActiveWork,
-	listActiveWorkspaceIds,
+	isWorkspaceOngoing,
 } from "./filterDashboardSidebarByActiveWork";
 
 const idle: ActiveWorkStatus = { status: null, backgroundWork: [] };
 
-describe("listActiveWorkspaceIds", () => {
-	it("keeps working, attention and background-work workspaces, plus the open one", () => {
+function signals(live: string[], unread: string[] = []): ActiveWorkSignals {
+	return { liveIds: new Set(live), unreadIds: new Set(unread) };
+}
+
+describe("collectActiveWorkSignals", () => {
+	it("splits live work from unread results, and counts the open workspace as live", () => {
 		const statuses = new Map<string, ActiveWorkStatus>([
 			["w-working", { status: "working", backgroundWork: [] }],
 			["w-permission", { status: "permission", backgroundWork: [] }],
 			["w-review", { status: "review", backgroundWork: [] }],
+			["w-review-shell", { status: "review", backgroundWork: ["npm run dev"] }],
 			["w-failed", { status: "failed", backgroundWork: [] }],
 			["w-shell", { status: null, backgroundWork: ["npm run dev"] }],
 			["w-idle", idle],
 			["w-open", idle],
 		]);
 
-		expect([...listActiveWorkspaceIds(statuses, "w-open")].sort()).toEqual([
+		const result = collectActiveWorkSignals(statuses, "w-open");
+
+		expect([...result.liveIds].sort()).toEqual([
 			"w-failed",
 			"w-open",
 			"w-permission",
-			"w-review",
+			"w-review-shell",
 			"w-shell",
 			"w-working",
 		]);
+		expect([...result.unreadIds]).toEqual(["w-review"]);
+	});
+});
+
+describe("isWorkspaceOngoing", () => {
+	it("keeps live work whatever the verdict says", () => {
+		const workspace = makeWorkspace({ id: "w", name: "w", workStatus: "done" });
+		expect(isWorkspaceOngoing(workspace, signals(["w"]))).toBe(true);
+	});
+
+	it("follows the verdict once the agent is idle", () => {
+		const ongoing = makeWorkspace({
+			id: "a",
+			name: "a",
+			workStatus: "ongoing",
+		});
+		const done = makeWorkspace({ id: "b", name: "b", workStatus: "done" });
+		expect(isWorkspaceOngoing(ongoing, signals([]))).toBe(true);
+		expect(isWorkspaceOngoing(done, signals([], ["b"]))).toBe(false);
+	});
+
+	it("falls back to the unread status without a verdict", () => {
+		const workspace = makeWorkspace({ id: "w", name: "w" });
+		expect(isWorkspaceOngoing(workspace, signals([], ["w"]))).toBe(true);
+		expect(isWorkspaceOngoing(workspace, signals([]))).toBe(false);
 	});
 });
 
@@ -70,7 +104,7 @@ describe("filterDashboardSidebarByActiveWork", () => {
 
 		const result = filterDashboardSidebarByActiveWork(
 			[api, web],
-			new Set(["w-busy"]),
+			signals(["w-busy"]),
 		);
 
 		expect(result.map((project) => project.id)).toEqual(["p-api"]);

@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useSidebarWorkspaceStatuses } from "../../providers/DashboardSidebarWorkspaceStatusProvider";
-import { listActiveWorkspaceIds } from "../../utils/filterDashboardSidebarByActiveWork";
+import {
+	type ActiveWorkSignals,
+	activeWorkSignalsKey,
+	collectActiveWorkSignals,
+} from "../../utils/filterDashboardSidebarByActiveWork";
 
 interface DashboardSidebarActiveWorkReporterProps {
 	openWorkspaceId: string | null;
-	onChange: (activeWorkspaceIds: ReadonlySet<string>) => void;
+	onChange: (signals: ActiveWorkSignals) => void;
 }
 
 /**
@@ -16,16 +20,16 @@ export function DashboardSidebarActiveWorkReporter({
 	onChange,
 }: DashboardSidebarActiveWorkReporterProps) {
 	const statuses = useSidebarWorkspaceStatuses();
-	const activeIds = useMemo(
-		() => listActiveWorkspaceIds(statuses, openWorkspaceId),
+	const signals = useMemo(
+		() => collectActiveWorkSignals(statuses, openWorkspaceId),
 		[statuses, openWorkspaceId],
 	);
 	const reportedKeyRef = useRef<string | null>(null);
 	useEffect(() => {
-		const key = [...activeIds].sort().join("\n");
+		const key = activeWorkSignalsKey(signals);
 		if (reportedKeyRef.current === key) return;
 		reportedKeyRef.current = key;
-		onChange(activeIds);
-	}, [activeIds, onChange]);
+		onChange(signals);
+	}, [signals, onChange]);
 	return null;
 }

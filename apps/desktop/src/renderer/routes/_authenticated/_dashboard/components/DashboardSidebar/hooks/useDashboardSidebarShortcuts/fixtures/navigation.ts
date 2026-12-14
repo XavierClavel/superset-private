@@ -68,6 +68,7 @@ function workspace(
 		createdAt: new Date(0),
 		updatedAt: new Date(0),
 		lastActivityAt: null,
+		workStatus: null,
 		taskId: null,
 		pendingTransaction: null,
 		isMine: null,

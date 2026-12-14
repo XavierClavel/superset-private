@@ -34,6 +34,7 @@ function workspaceWithName(name: string): DashboardSidebarWorkspace {
 		createdAt: new Date("2026-09-01T00:00:00Z"),
 		updatedAt: new Date("2026-09-01T00:00:00Z"),
 		lastActivityAt: null,
+		workStatus: null,
 		taskId: null,
 		isPinned: false,
 		pendingTransaction: null,

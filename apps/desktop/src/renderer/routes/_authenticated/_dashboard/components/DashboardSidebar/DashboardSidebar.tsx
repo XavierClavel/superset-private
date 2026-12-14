@@ -80,7 +80,10 @@ import {
 	flattenSidebarProjectTree,
 	listVisibleProjectTreeRows,
 } from "./utils/buildSidebarProjectTree";
-import { filterDashboardSidebarByActiveWork } from "./utils/filterDashboardSidebarByActiveWork";
+import {
+	type ActiveWorkSignals,
+	filterDashboardSidebarByActiveWork,
+} from "./utils/filterDashboardSidebarByActiveWork";
 import { filterDashboardSidebarByLabel } from "./utils/filterDashboardSidebarByLabel";
 import { filterDashboardSidebarByRecentActivity } from "./utils/filterDashboardSidebarByRecentActivity";
 import { filterDashboardSidebarProjects } from "./utils/filterDashboardSidebarProjects";
@@ -170,8 +173,8 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	const isRecentView = preferences.sidebarRecentView && !isCollapsed;
 	const recentViewNow = useNow(RECENT_VIEW_TICK_MS, isRecentView).getTime();
 	const isActiveView = preferences.sidebarActiveView && !isCollapsed;
-	const [activeWorkspaceIds, setActiveWorkspaceIds] =
-		useState<ReadonlySet<string> | null>(null);
+	const [activeWorkSignals, setActiveWorkSignals] =
+		useState<ActiveWorkSignals | null>(null);
 	const [projectFilterQuery, setProjectFilterQuery] = useState("");
 	// The icon rail hides the Projects header (and its filter input); a
 	// filter left active there would invisibly hide projects.
@@ -264,10 +267,10 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	);
 	const activeProjects = useMemo(
 		() =>
-			isActiveView && activeWorkspaceIds
-				? filterDashboardSidebarByActiveWork(recentProjects, activeWorkspaceIds)
+			isActiveView && activeWorkSignals
+				? filterDashboardSidebarByActiveWork(recentProjects, activeWorkSignals)
 				: recentProjects,
-		[isActiveView, activeWorkspaceIds, recentProjects],
+		[isActiveView, activeWorkSignals, recentProjects],
 	);
 	const hostFilteredGroups = useMemo(
 		() => filterDashboardSidebarProjectsByHost(activeProjects, hostFilter),
@@ -619,13 +622,13 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 										? t({
 												message: "No agent is working and nothing needs you",
 											})
-									: isRecentView
-										? t({
-												message: "No agent activity in the last two weeks",
-											})
-										: hostFilter === "cloud"
-											? t({ message: "No cloud workspaces" })
-											: t({ message: "No local workspaces" })}
+										: isRecentView
+											? t({
+													message: "No agent activity in the last two weeks",
+												})
+											: hostFilter === "cloud"
+												? t({ message: "No cloud workspaces" })
+												: t({ message: "No local workspaces" })}
 					</div>
 				)}
 		</>
@@ -659,7 +662,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 						{isActiveView && (
 							<DashboardSidebarActiveWorkReporter
 								openWorkspaceId={activeWorkspaceId}
-								onChange={setActiveWorkspaceIds}
+								onChange={setActiveWorkSignals}
 							/>
 						)}
 						<DashboardSidebarStaleSessionsProvider value={staleSessionIds}>

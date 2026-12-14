@@ -241,3 +241,55 @@ describe("toHostWorkspaceItem", () => {
 		});
 	});
 });
+
+describe("applyWorkspaceChangedEvent workStatus", () => {
+	function judged() {
+		return applyWorkspaceChangedEvent(
+			undefined,
+			{
+				eventType: "created",
+				workspace: makeSnapshot({ id: "w1", workStatus: "ongoing" }),
+			},
+			HOST,
+			"w1",
+			null,
+		);
+	}
+
+	it("carries the host's verdict onto the cached row", () => {
+		expect(judged()?.[0]?.workStatus).toBe("ongoing");
+	});
+
+	it("clears the verdict when the host sends null", () => {
+		const updated = applyWorkspaceChangedEvent(
+			judged(),
+			{
+				eventType: "updated",
+				workspace: makeSnapshot({ id: "w1", workStatus: null }),
+			},
+			HOST,
+			"w1",
+			null,
+		);
+		expect(updated?.[0]?.workStatus).toBeNull();
+	});
+
+	it("keeps the verdict when an older host's event omits the field", () => {
+		const legacy = makeSnapshot({ id: "w1" }) as unknown as Record<
+			string,
+			unknown
+		>;
+		delete legacy.workStatus;
+		const updated = applyWorkspaceChangedEvent(
+			judged(),
+			{
+				eventType: "updated",
+				workspace: legacy as unknown as WorkspaceSnapshotPayload,
+			},
+			HOST,
+			"w1",
+			null,
+		);
+		expect(updated?.[0]?.workStatus).toBe("ongoing");
+	});
+});

@@ -1,6 +1,7 @@
 import type { SelectV2Workspace } from "@superset/db/schema";
 import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import { visibleWorkspaceTags } from "@superset/shared/workspace-tags";
+import type { WorkStatus } from "@superset/shared/workspace-work-status";
 import type {
 	HostConnectionState,
 	WorkspaceSnapshotPayload,
@@ -32,6 +33,11 @@ export type HostShapedWorkspace = Omit<
 	 * items (`HostWorkspaceItem`) always carry it, normalized to null.
 	 */
 	lastActivityAt?: number | null;
+	/**
+	 * Whether the work is still ongoing, judged by the host. Optional for the
+	 * same reason as `tags`; null when never judged.
+	 */
+	workStatus?: WorkStatus | null;
 };
 
 /**
@@ -51,6 +57,7 @@ export interface HostWorkspaceItem extends HostShapedWorkspace {
 	worktreePath?: string;
 	worktreeExists?: boolean;
 	lastActivityAt: number | null;
+	workStatus: WorkStatus | null;
 	/** False when the host didn't answer. */
 	hostReachable: boolean;
 	/** Non-null = archived tombstone (only present on `includeArchived`). */
@@ -282,6 +289,11 @@ export function applyWorkspaceChangedEvent(
 		// Same runtime-optionality as tags: an older host's events omit it, so
 		// keep the row's last known stamp rather than wiping it.
 		lastActivityAt: snapshot.lastActivityAt ?? existing?.lastActivityAt ?? null,
+		// null clears the verdict; only an older host's absent field keeps it.
+		workStatus:
+			snapshot.workStatus !== undefined
+				? snapshot.workStatus
+				: (existing?.workStatus ?? null),
 		worktreePath: snapshot.worktreePath,
 		// A host broadcasting created/updated just acted on the worktree;
 		// keep a known value over assuming.
@@ -305,6 +317,7 @@ export function toHostWorkspaceItem(
 	return {
 		...row,
 		lastActivityAt: row.lastActivityAt ?? null,
+		workStatus: row.workStatus ?? null,
 		hostReachable,
 	};
 }

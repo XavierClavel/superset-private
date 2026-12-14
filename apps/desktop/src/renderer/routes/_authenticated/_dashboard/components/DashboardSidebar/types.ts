@@ -1,3 +1,4 @@
+import type { WorkStatus } from "@superset/shared/workspace-work-status";
 import type { WorkspaceTransactionSnapshot } from "renderer/stores/workspace-creates";
 
 export type DashboardSidebarWorkspaceHostType =
@@ -60,6 +61,8 @@ export interface DashboardSidebarWorkspace {
 	 * Unlike `updatedAt` it never moves on metadata writes.
 	 */
 	lastActivityAt: number | null;
+	/** The host's judgment of whether work is still ongoing; null when unjudged. */
+	workStatus: WorkStatus | null;
 	taskId: string | null;
 	isPinned: boolean;
 	pendingTransaction: WorkspaceTransactionSnapshot | null;

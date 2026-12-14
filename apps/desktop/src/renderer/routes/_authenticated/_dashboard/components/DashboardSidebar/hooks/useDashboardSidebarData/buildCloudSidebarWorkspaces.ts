@@ -160,6 +160,7 @@ export function buildCloudSidebarWorkspaces({
 			lastActivityAt: (
 				workspace.agentStatusAt ?? workspace.createdAt
 			).getTime(),
+			workStatus: null,
 			taskId: null,
 			isPinned: false,
 			pendingTransaction: null,
