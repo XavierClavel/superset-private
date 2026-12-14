@@ -1,6 +1,7 @@
 import type { DetectedPort } from "@superset/port-scanner";
 import type { AgentIdentity } from "@superset/shared/agent-identity";
 import type { WorkspaceTagAssignment } from "@superset/shared/workspace-tags";
+import type { WorkStatus } from "@superset/shared/workspace-work-status";
 import type { FsWatchEvent } from "@superset/workspace-fs/host";
 import type { AgentLifecycleEventType } from "./map-event-type.ts";
 
@@ -111,6 +112,12 @@ export interface WorkspaceSnapshot {
 	 * writes (rename, tags, PR link).
 	 */
 	lastActivityAt: number | null;
+	/**
+	 * Whether the work is still ongoing, judged when an agent stops or the
+	 * linked PR merges. Null when never judged; absent from older hosts.
+	 */
+	workStatus?: WorkStatus | null;
+	workStatusReason?: string | null;
 	/**
 	 * Every tag on the workspace, normalized and sorted, whoever applied it.
 	 * Consumers that know who they are read `tagAssignments` instead.

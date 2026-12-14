@@ -4,6 +4,7 @@ import { workspaces } from "../../../db/schema";
 import type { AgentLifecycleEventType } from "../../../events";
 import type { HostServiceContext } from "../../../types";
 import { touchLocalWorkspaceActivity } from "../../../workspaces/local-workspace-store";
+import { scheduleWorkStatusReview } from "../../../workspaces/work-status";
 import { continueWorkspaceNaming } from "../workspace-creation/utils/workspace-naming-job";
 
 // Tasks already nudged to "started" this process. `Start` fires on every
@@ -75,6 +76,21 @@ export function fanOutAgentLifecycle(
 			`[agent-lifecycle] failed to schedule naming for workspace ${workspaceId}:`,
 			err,
 		);
+	}
+
+	if (eventType === "Stop") {
+		try {
+			scheduleWorkStatusReview(ctx, workspaceId, {
+				trigger: "agent-stop",
+				agent: event.agent?.agentId,
+				agentReply: preview,
+			});
+		} catch (err) {
+			console.warn(
+				`[agent-lifecycle] failed to schedule the work status review for workspace ${workspaceId}:`,
+				err,
+			);
+		}
 	}
 
 	if (eventType !== "Start") return;

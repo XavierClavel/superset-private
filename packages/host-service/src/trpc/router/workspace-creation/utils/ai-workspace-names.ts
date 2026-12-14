@@ -1,25 +1,14 @@
-import { execFile, spawn } from "node:child_process";
-import { tmpdir } from "node:os";
-import {
-	getBuiltinAgentDefinition,
-	isBuiltinAgentId,
-	isTerminalAgentDefinition,
-} from "@superset/shared/agent-catalog";
-import {
-	buildAgentModelArgs,
-	buildAgentModelEnv,
-} from "@superset/shared/agent-models";
-import {
-	envOverlayPrefix,
-	quoteSingleShell,
-} from "@superset/shared/agent-prompt-launch";
 import {
 	deriveWorkspaceBranchFromPrompt,
 	deriveWorkspaceTitleFromPrompt,
 } from "@superset/shared/workspace-launch";
 import { z } from "zod";
+import {
+	extractLastJsonObject,
+	resolveHeadlessAgentCommand,
+	runHeadlessAgentPrompt,
+} from "../../../../agent-cli/headless-agent-prompt";
 import type { HostDb } from "../../../../db";
-import { resolveHostAgentConfig } from "../../../../terminal-agents/agent-config";
 import type { HostServiceContext } from "../../../../types";
 import { updateLocalWorkspace } from "../../../../workspaces/local-workspace-store";
 import { listBranchNames } from "./list-branch-names";
@@ -161,8 +150,6 @@ export interface NamingContext {
 	/** Titles and bodies of issues or pull requests the prompt links. */
 	links?: string;
 }
-const AGENT_CLEANUP_TIMEOUT_MS = 750;
-const TASKKILL_TIMEOUT_MS = 500;
 
 function buildAgentJsonInstructions(
 	namingInstructions?: string | null,
@@ -187,75 +174,31 @@ export interface WorkspaceNamingAgentContext {
 	agent: string;
 }
 
-// Small/fast model per agent for the naming call, validated against the
-// curated catalog in agent-models.ts. Only presets with an unambiguous
-// cheap tier are listed — the rest run their default model (opencode's
-// model ids are provider-scoped, copilot's catalog has no small tier,
-// and cursor-agent rejects ids outside the account's live model list,
-// so forcing one could break naming for those users).
-const NAMING_SMALL_MODELS: Record<string, string> = {
-	claude: "haiku",
-	codex: "gpt-5.6-luna",
-	gemini: "gemini-2.5-flash",
-	vibe: "devstral-small",
-};
-
 /** Whether this agent has a headless CLI that can name a workspace. */
 export function canNameWithAgent(db: HostDb, agent: string): boolean {
-	return resolveNonInteractiveCommand(db, agent) !== null;
+	return resolveHeadlessAgentCommand(db, agent) !== null;
 }
 
-function resolveNonInteractiveCommand(
-	db: HostDb,
-	agent: string,
-): string | null {
-	const presetId = resolveHostAgentConfig(db, agent)?.presetId ?? agent;
-	if (!isBuiltinAgentId(presetId)) return null;
-	const definition = getBuiltinAgentDefinition(presetId);
-	if (!isTerminalAgentDefinition(definition)) return null;
-	const base = definition.nonInteractiveCommand;
-	if (!base) return null;
-
-	const smallModel = NAMING_SMALL_MODELS[presetId];
-	// Model args go right after the binary: trailing flags like gemini's
-	// `-p` consume the next token, so appending would swallow the prompt.
-	const modelArgs = buildAgentModelArgs(presetId, smallModel);
-	const [bin, ...flags] = base.split(" ");
-	const command = [bin, ...modelArgs.map(quoteSingleShell), ...flags].join(" ");
-	return `${envOverlayPrefix(buildAgentModelEnv(presetId, smallModel))}${command}`;
-}
-
-function extractNamesJson(
-	output: string,
+function readNamesJson(
+	value: unknown,
 ): { title: string; branchName: string; vague?: boolean } | null {
-	// Agent CLIs may prepend banners (skill/hook load lines) or wrap the
-	// object in fences; take the last flat JSON object with both fields.
-	const candidates = output.match(/\{[^{}]*\}/g);
-	if (!candidates) return null;
-	for (const candidate of candidates.reverse()) {
-		try {
-			const parsed: unknown = JSON.parse(candidate);
-			if (
-				typeof parsed === "object" &&
-				parsed !== null &&
-				"title" in parsed &&
-				"branchName" in parsed &&
-				typeof parsed.title === "string" &&
-				typeof parsed.branchName === "string"
-			) {
-				return {
-					title: parsed.title,
-					branchName: parsed.branchName,
-					...("vague" in parsed && typeof parsed.vague === "boolean"
-						? { vague: parsed.vague }
-						: {}),
-				};
-			}
-		} catch {
-			// not JSON — keep scanning earlier candidates
-		}
+	if (
+		typeof value !== "object" ||
+		value === null ||
+		!("title" in value) ||
+		!("branchName" in value) ||
+		typeof value.title !== "string" ||
+		typeof value.branchName !== "string"
+	) {
+		return null;
 	}
-	return null;
+	return {
+		title: value.title,
+		branchName: value.branchName,
+		...("vague" in value && typeof value.vague === "boolean"
+			? { vague: value.vague }
+			: {}),
+	};
 }
 
 async function generateNamesViaAgentCli(
@@ -266,9 +209,6 @@ async function generateNamesViaAgentCli(
 	context?: NamingContext,
 ): Promise<GeneratedWorkspaceNames | null> {
 	if (signal?.aborted) return null;
-	const shell =
-		process.env.SHELL ||
-		(process.platform === "darwin" ? "/bin/zsh" : "/bin/bash");
 	const contextBlocks = [
 		context?.links
 			? `\n\n<linked-issues>\n${context.links}\n</linked-issues>`
@@ -278,105 +218,14 @@ async function generateNamesViaAgentCli(
 			: "",
 	].join("");
 	const namingPrompt = `${buildAgentJsonInstructions(namingInstructions)}\n\n<user-prompt>\n${prompt}\n</user-prompt>${contextBlocks}`;
-	// Login shell so the agent binary resolves like it does in the user's
-	// terminal (nvm/bun-global paths a GUI-launched host-service lacks).
-	// cwd is a scratch dir: naming runs before the worktree exists and the
-	// agent must not pick up repo context or act on files.
-	const shellCommand = `${command} ${quoteSingleShell(namingPrompt)}`;
-
-	// The CLIs prefer provider keys in the environment over their own stored
-	// auth (claude disables its claude.ai login when ANTHROPIC_API_KEY is
-	// set). Strip them so the agent names with the credentials the user
-	// actually signed the CLI in with.
-	const env = { ...process.env };
-	delete env.ANTHROPIC_API_KEY;
-	delete env.OPENAI_API_KEY;
-
-	const output = await new Promise<string | null>((resolve) => {
-		const child = spawn(shell, ["-lc", shellCommand], {
-			cwd: tmpdir(),
-			env,
-			detached: process.platform !== "win32",
-			stdio: ["ignore", "pipe", "pipe"],
-		});
-		let stdout = "";
-		let stderr = "";
-		let settled = false;
-		let stopping = false;
-		let cleanupTimer: ReturnType<typeof setTimeout> | undefined;
-		const settle = (value: string | null) => {
-			if (settled) return;
-			settled = true;
-			clearTimeout(timer);
-			clearTimeout(cleanupTimer);
-			signal?.removeEventListener("abort", stop);
-			resolve(value);
-		};
-		const stop = () => {
-			if (settled || stopping) return;
-			stopping = true;
-			cleanupTimer = setTimeout(() => {
-				child.stdout.destroy();
-				child.stderr.destroy();
-				child.unref();
-				settle(null);
-			}, AGENT_CLEANUP_TIMEOUT_MS);
-			if (!child.pid) {
-				settle(null);
-				return;
-			}
-			if (process.platform === "win32") {
-				execFile(
-					"taskkill",
-					["/pid", String(child.pid), "/T", "/F"],
-					{ timeout: TASKKILL_TIMEOUT_MS },
-					(error) => {
-						if (error) child.kill("SIGKILL");
-					},
-				);
-			} else {
-				try {
-					process.kill(-child.pid, "SIGKILL");
-				} catch (error) {
-					if ((error as NodeJS.ErrnoException).code !== "ESRCH") {
-						console.warn(
-							"[generateNamesViaAgentCli] process group cleanup failed:",
-							error,
-						);
-						child.kill("SIGKILL");
-					}
-				}
-			}
-		};
-		const timer = setTimeout(() => {
-			console.warn(
-				`[generateNamesViaAgentCli] timed out after ${AGENT_GENERATE_TIMEOUT_MS}ms`,
-			);
-			stop();
-		}, AGENT_GENERATE_TIMEOUT_MS);
-		signal?.addEventListener("abort", stop, { once: true });
-		child.stdout.on("data", (chunk: Buffer) => {
-			stdout += chunk.toString();
-		});
-		child.stderr.on("data", (chunk: Buffer) => {
-			stderr += chunk.toString();
-		});
-		child.on("error", (error) => {
-			console.warn("[generateNamesViaAgentCli] spawn failed:", error);
-			settle(null);
-		});
-		child.on("close", (code) => {
-			if (code !== 0 && !stopping) {
-				console.warn(
-					`[generateNamesViaAgentCli] exit ${code}; stderr tail: ${stderr.slice(-500)}; stdout tail: ${stdout.slice(-200)}`,
-				);
-			}
-			settle(code === 0 && !stopping ? stdout : null);
-		});
+	const output = await runHeadlessAgentPrompt(command, namingPrompt, {
+		timeoutMs: AGENT_GENERATE_TIMEOUT_MS,
+		logTag: "generateNamesViaAgentCli",
+		signal,
 	});
 	if (output === null) return null;
 
-	const names = extractNamesJson(output);
+	const names = extractLastJsonObject(output, readNamesJson);
 	if (!names) {
 		console.warn(
 			`[generateNamesViaAgentCli] no JSON names in output tail: ${output.slice(-300)}`,
@@ -420,7 +269,7 @@ export async function generateWorkspaceNamesFromPrompt(
 	if (!cleaned || signal?.aborted) return null;
 
 	if (agentContext) {
-		const command = resolveNonInteractiveCommand(
+		const command = resolveHeadlessAgentCommand(
 			agentContext.db,
 			agentContext.agent,
 		);

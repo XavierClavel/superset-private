@@ -12843,6 +12843,9 @@ msgstr "No agent is available to set up the environment"
 msgid "No agent is configured on this host"
 msgstr "No agent is configured on this host"
 
+msgid "No agent is working and nothing needs you"
+msgstr "No agent is working and nothing needs you"
+
 msgid "No agent on this host can run as a chat."
 msgstr "No agent on this host can run as a chat."
 
@@ -18530,6 +18533,9 @@ msgstr "Show a microphone in the chat composer. Speech is transcribed by ChatGPT
 
 msgid "Show a Usage button in the home sidebar, under Pull requests"
 msgstr "Show a Usage button in the home sidebar, under Pull requests"
+
+msgid "Show active workspaces"
+msgstr "Show active workspaces"
 
 msgid "Show all {count}"
 msgstr "Show all {count}"

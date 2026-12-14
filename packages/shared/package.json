@@ -560,6 +560,10 @@
 			"types": "./src/workspace-activity.ts",
 			"default": "./src/workspace-activity.ts"
 		},
+		"./workspace-work-status": {
+			"types": "./src/workspace-work-status.ts",
+			"default": "./src/workspace-work-status.ts"
+		},
 		"./page-storage-access": {
 			"types": "./src/page-storage-access.ts",
 			"default": "./src/page-storage-access.ts"

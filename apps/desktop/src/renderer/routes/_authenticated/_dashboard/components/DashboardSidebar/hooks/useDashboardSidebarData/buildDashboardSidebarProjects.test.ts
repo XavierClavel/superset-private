@@ -65,6 +65,7 @@ function makeWorkspace(
 		createdAt: DATE,
 		updatedAt: DATE,
 		lastActivityAt: null,
+		workStatus: null,
 		tabOrder: 1,
 		sectionId: null,
 		pinnedAt: null,

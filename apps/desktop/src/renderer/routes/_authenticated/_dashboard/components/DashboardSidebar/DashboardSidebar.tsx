@@ -29,6 +29,7 @@ import { useLocalHostService } from "renderer/routes/_authenticated/providers/Lo
 import { useNotificationStore } from "renderer/stores/notifications";
 import { useReleaseNotesCardStore } from "renderer/stores/release-notes-card";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
+import { DashboardSidebarActiveWorkReporter } from "./components/DashboardSidebarActiveWorkReporter";
 import { DashboardSidebarAutomationsSection } from "./components/DashboardSidebarAutomationsSection";
 import { DashboardSidebarBulkActions } from "./components/DashboardSidebarBulkActions";
 import { DashboardSidebarBulkDeleteMount } from "./components/DashboardSidebarBulkDeleteMount";
@@ -79,6 +80,10 @@ import {
 	flattenSidebarProjectTree,
 	listVisibleProjectTreeRows,
 } from "./utils/buildSidebarProjectTree";
+import {
+	type ActiveWorkSignals,
+	filterDashboardSidebarByActiveWork,
+} from "./utils/filterDashboardSidebarByActiveWork";
 import { filterDashboardSidebarByLabel } from "./utils/filterDashboardSidebarByLabel";
 import { filterDashboardSidebarByRecentActivity } from "./utils/filterDashboardSidebarByRecentActivity";
 import { filterDashboardSidebarProjects } from "./utils/filterDashboardSidebarProjects";
@@ -156,6 +161,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		setSidebarProjectListSortMode,
 		setSidebarProjectHostFilter,
 		setSidebarRecentView,
+		setSidebarActiveView,
 	} = useUserPreferences();
 	const sortMode = preferences.sidebarProjectSortMode;
 	const projectListSortMode = preferences.sidebarProjectListSortMode;
@@ -166,6 +172,9 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 			: "all";
 	const isRecentView = preferences.sidebarRecentView && !isCollapsed;
 	const recentViewNow = useNow(RECENT_VIEW_TICK_MS, isRecentView).getTime();
+	const isActiveView = preferences.sidebarActiveView && !isCollapsed;
+	const [activeWorkSignals, setActiveWorkSignals] =
+		useState<ActiveWorkSignals | null>(null);
 	const [projectFilterQuery, setProjectFilterQuery] = useState("");
 	// The icon rail hides the Projects header (and its filter input); a
 	// filter left active there would invisibly hide projects.
@@ -256,9 +265,16 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 				: labelView.projects,
 		[isRecentView, labelView.projects, recentViewNow],
 	);
+	const activeProjects = useMemo(
+		() =>
+			isActiveView && activeWorkSignals
+				? filterDashboardSidebarByActiveWork(recentProjects, activeWorkSignals)
+				: recentProjects,
+		[isActiveView, activeWorkSignals, recentProjects],
+	);
 	const hostFilteredGroups = useMemo(
-		() => filterDashboardSidebarProjectsByHost(recentProjects, hostFilter),
-		[recentProjects, hostFilter],
+		() => filterDashboardSidebarProjectsByHost(activeProjects, hostFilter),
+		[activeProjects, hostFilter],
 	);
 	const displayedPinnedWorkspaces = useMemo(
 		() =>
@@ -292,12 +308,13 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		labelView.sessionChildren.length === 0;
 	const isRowFilterActive =
 		trimmedFilterQuery !== "" || hostFilter !== "all" || isLabelFilterActive;
-	const isFilterActive = isRowFilterActive || isRecentView;
+	const isFilterActive = isRowFilterActive || isRecentView || isActiveView;
 	// A label filter can stay on for a long time, so it keeps the user's
 	// open and collapsed state instead of forcing every match open.
 	const isExpandingRowFilterActive =
 		trimmedFilterQuery !== "" || hostFilter !== "all";
-	const isExpandingFilterActive = isExpandingRowFilterActive || isRecentView;
+	const isExpandingFilterActive =
+		isExpandingRowFilterActive || isRecentView || isActiveView;
 	// A project drop is unsafe only while a filter hides projects; a label
 	// filter keeps every project, so the list is still the manual order.
 	const isProjectDragDisabled = isExpandingFilterActive;
@@ -353,6 +370,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 			setSidebarProjectHostFilter("all");
 			clearLabelFilter();
 			setSidebarRecentView(false);
+			setSidebarActiveView(false);
 		},
 	});
 
@@ -363,11 +381,11 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	const shortcutProjects = useMemo(
 		() =>
 			isExpandingRowFilterActive
-				? recentProjects
-				: recentProjects.filter((project) =>
+				? activeProjects
+				: activeProjects.filter((project) =>
 						openFolderProjectIds.has(project.id),
 					),
-		[isExpandingRowFilterActive, recentProjects, openFolderProjectIds],
+		[isExpandingRowFilterActive, activeProjects, openFolderProjectIds],
 	);
 	const workspaceShortcutLabels = useDashboardSidebarShortcuts(
 		shortcutProjects,
@@ -537,6 +555,8 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 							onProjectListSortModeChange={setSidebarProjectListSortMode}
 							isRecentView={isRecentView}
 							onRecentViewChange={setSidebarRecentView}
+							isActiveView={isActiveView}
+							onActiveViewChange={setSidebarActiveView}
 							hostFilter={isCloudEnabled ? hostFilter : null}
 							onHostFilterChange={setSidebarProjectHostFilter}
 							filterQuery={projectFilterQuery}
@@ -598,13 +618,17 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 									})
 								: isLabelFilterActive
 									? t({ message: "No workspaces match the label filter" })
-									: isRecentView
+									: isActiveView
 										? t({
-												message: "No agent activity in the last two weeks",
+												message: "No agent is working and nothing needs you",
 											})
-										: hostFilter === "cloud"
-											? t({ message: "No cloud workspaces" })
-											: t({ message: "No local workspaces" })}
+										: isRecentView
+											? t({
+													message: "No agent activity in the last two weeks",
+												})
+											: hostFilter === "cloud"
+												? t({ message: "No cloud workspaces" })
+												: t({ message: "No local workspaces" })}
 					</div>
 				)}
 		</>
@@ -635,6 +659,12 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 						workspaces={statusWorkspaces}
 						activeWorkspaceId={activeWorkspaceId}
 					>
+						{isActiveView && (
+							<DashboardSidebarActiveWorkReporter
+								openWorkspaceId={activeWorkspaceId}
+								onChange={setActiveWorkSignals}
+							/>
+						)}
 						<DashboardSidebarStaleSessionsProvider value={staleSessionIds}>
 							{/* Port data comes from the single DashboardSidebarPortsProvider in the
 						    dashboard layout, which wraps this sidebar. */}
