@@ -10,13 +10,14 @@ import {
 import type { ExecGh } from "../utils/exec-gh";
 import type { ResolvedGithubRepo } from "./project-helpers";
 
-/** What a PR list row shows beyond the search hit: checks, diff stat, branch. */
+/** What a PR list row shows beyond the search hit: checks, diff stat, branches. */
 export interface PullRequestRowDetails {
 	checks: PullRequestCheck[];
 	checksStatus: ChecksStatus;
 	additions: number | null;
 	deletions: number | null;
 	headRefName: string | null;
+	baseRefName: string | null;
 }
 
 export type RunGraphqlQuery = (
@@ -38,6 +39,7 @@ const rowDetailsGraphqlDataSchema = z.object({
 					additions: z.number().optional(),
 					deletions: z.number().optional(),
 					headRefName: z.string().optional(),
+					baseRefName: z.string().optional(),
 					statusCheckRollup: z
 						.object({
 							contexts: z.object({
@@ -61,7 +63,7 @@ const MAX_CHECK_PAGES = 20;
 
 type GraphqlDetails = Pick<
 	PullRequestRowDetails,
-	"additions" | "deletions" | "headRefName"
+	"additions" | "deletions" | "headRefName" | "baseRefName"
 >;
 
 /** One batched GraphQL read per repo, following check-rollup pages past 100. */
@@ -99,6 +101,7 @@ export async function fetchPullRequestRowDetails(
 				additions
 				deletions
 				headRefName
+				baseRefName
 				statusCheckRollup {
 					contexts(first: 100${cursor ? `, after: $cursor${number}` : ""}) {
 						pageInfo { hasNextPage endCursor }
@@ -157,6 +160,7 @@ export async function fetchPullRequestRowDetails(
 				additions: pullRequest.additions ?? null,
 				deletions: pullRequest.deletions ?? null,
 				headRefName: pullRequest.headRefName ?? null,
+				baseRefName: pullRequest.baseRefName ?? null,
 			});
 			const pageInfo = pullRequest.statusCheckRollup?.contexts.pageInfo;
 			if (pageInfo?.hasNextPage) {
@@ -187,6 +191,7 @@ export async function fetchPullRequestRowDetails(
 				additions: null,
 				deletions: null,
 				headRefName: null,
+				baseRefName: null,
 			};
 			return [pullRequestNumber, { checks, checksStatus, ...details }] as const;
 		}),
