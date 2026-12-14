@@ -9,6 +9,11 @@ import { autoUpdater, type UpdateCheckResult } from "electron-updater";
 import { env } from "main/env.main";
 import { setSkipQuitConfirmation } from "main/index";
 import { appState } from "main/lib/app-state";
+import {
+	canInstallPackageType,
+	isCommandOnPath,
+	readPackageType,
+} from "main/lib/linux-package-installer";
 import { supersedeStagedUpdate } from "main/lib/supersede-staged-update";
 import {
 	isEnvironmentUpdateError,
@@ -135,6 +140,26 @@ function releaseDownloadPromise(result: UpdateCheckResult | null): void {
 // way Squirrel does and skip the check.
 function isUpdateCheckDisabledByEnvironment(): boolean {
 	return PLATFORM.IS_MAC && process.env.DISABLE_UPDATE_CHECK !== undefined;
+}
+
+function cannotInstallUpdates(): boolean {
+	return (
+		PLATFORM.IS_LINUX &&
+		!canInstallPackageType(
+			readPackageType(process.resourcesPath),
+			isCommandOnPath,
+		)
+	);
+}
+
+function cannotInstallUpdatesMessage(version: string): string {
+	return i18n._({
+		...msg({
+			message:
+				"Version {version} is available, but this copy of Superset cannot install it: it was unpacked from a package your system's package manager does not handle. Reinstall Superset with the Linux install script to get updates.",
+		}),
+		values: { version },
+	});
 }
 
 let currentStatus: AutoUpdateStatus = AUTO_UPDATE_STATUS.IDLE;
@@ -414,6 +439,14 @@ export function checkForUpdatesInteractive(): void {
 		.checkForUpdates()
 		.then((result) => {
 			releaseDownloadPromise(result);
+			if (result?.isUpdateAvailable && cannotInstallUpdates()) {
+				dialog.showMessageBox({
+					type: "info",
+					title: i18n._(msg({ message: "Updates" })),
+					message: cannotInstallUpdatesMessage(result.updateInfo.version),
+				});
+				return;
+			}
 			if (
 				!result?.updateInfo ||
 				gte(app.getVersion(), result.updateInfo.version)
@@ -543,8 +576,9 @@ export function setupAutoUpdater(): void {
 	log.transports.file.level = "info";
 	autoUpdater.logger = log;
 
-	autoUpdater.autoDownload = true;
-	autoUpdater.autoInstallOnAppQuit = true;
+	const isInstallBlocked = cannotInstallUpdates();
+	autoUpdater.autoDownload = !isInstallBlocked;
+	autoUpdater.autoInstallOnAppQuit = !isInstallBlocked;
 	autoUpdater.disableDifferentialDownload = true;
 
 	// Allow downgrade for canary builds so users can switch back to stable
@@ -558,7 +592,7 @@ export function setupAutoUpdater(): void {
 	});
 
 	log.info(
-		`[auto-updater] Initialized: version=${app.getVersion()}, channel=${IS_CANARY ? "canary" : "stable"}, feedURL=${UPDATE_FEED_URL}`,
+		`[auto-updater] Initialized: version=${app.getVersion()}, channel=${IS_CANARY ? "canary" : "stable"}, feedURL=${UPDATE_FEED_URL}, canInstall=${!isInstallBlocked}`,
 	);
 
 	autoUpdater.on("error", (error, message?: string) => {
@@ -627,6 +661,17 @@ export function setupAutoUpdater(): void {
 			`[auto-updater] Update available: ${app.getVersion()} → ${info.version} (files: ${info.files?.map((f: { url: string }) => f.url).join(", ")})`,
 		);
 		if (isCheckingForNewerThanStaged) return;
+		if (isInstallBlocked) {
+			log.warn(
+				`[auto-updater] Not downloading ${info.version}: no package manager can install package type ${readPackageType(process.resourcesPath)}`,
+			);
+			emitStatus(
+				AUTO_UPDATE_STATUS.ERROR,
+				info.version,
+				cannotInstallUpdatesMessage(info.version),
+			);
+			return;
+		}
 		emitStatus(AUTO_UPDATE_STATUS.DOWNLOADING, info.version);
 	});
 

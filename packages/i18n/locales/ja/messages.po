@@ -22301,6 +22301,9 @@ msgstr "バージョン{version}は次回の再起動時にインストールさ
 msgid "Version {version} is available"
 msgstr "バージョン{version}が利用可能です"
 
+msgid "Version {version} is available, but this copy of Superset cannot install it: it was unpacked from a package your system's package manager does not handle. Reinstall Superset with the Linux install script to get updates."
+msgstr "バージョン {version} が利用可能ですが、この Superset はインストールできません。システムのパッケージマネージャーが扱わないパッケージから展開されたためです。アップデートを受け取るには、Linux 用インストールスクリプトで Superset を再インストールしてください。"
+
 msgid "Version {version} is the latest version."
 msgstr "バージョン{version}が最新です。"
 
