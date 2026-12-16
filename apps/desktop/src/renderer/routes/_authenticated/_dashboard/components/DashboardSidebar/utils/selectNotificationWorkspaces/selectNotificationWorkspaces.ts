@@ -23,7 +23,10 @@ interface SelectNotificationWorkspacesInput {
 	pinnedWorkspaces: readonly DashboardSidebarPinnedWorkspace[];
 	sessionWorkspaces: readonly DashboardSidebarWorkspace[];
 	projects: readonly DashboardSidebarProject[];
-	statuses: ReadonlyMap<string, { status: ActivePaneStatus | null }>;
+	statuses: ReadonlyMap<
+		string,
+		{ status: ActivePaneStatus | null; isWaiting: boolean }
+	>;
 }
 
 export function selectNotificationWorkspaces({
@@ -41,8 +44,10 @@ export function selectNotificationWorkspaces({
 	) => {
 		if (seen.has(workspace.id)) return;
 		seen.add(workspace.id);
-		const status = statuses.get(workspace.id)?.status ?? null;
-		if (!status || !NOTIFICATION_STATUSES.has(status)) return;
+		const entry = statuses.get(workspace.id);
+		const status = entry?.status ?? null;
+		if (!status || !NOTIFICATION_STATUSES.has(status) || entry?.isWaiting)
+			return;
 		selected.push({ workspace, status, projectName, projectIconUrl });
 	};
 

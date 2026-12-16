@@ -3,9 +3,15 @@ import type { ActivePaneStatus } from "shared/tabs-types";
 import { makeProject, makeWorkspace } from "../testProjectFixtures";
 import { selectNotificationWorkspaces } from "./selectNotificationWorkspaces";
 
-const statusMap = (entries: Record<string, ActivePaneStatus | null>) =>
+const statusMap = (
+	entries: Record<string, ActivePaneStatus | null>,
+	waitingIds: readonly string[] = [],
+) =>
 	new Map(
-		Object.entries(entries).map(([id, status]) => [id, { status }] as const),
+		Object.entries(entries).map(
+			([id, status]) =>
+				[id, { status, isWaiting: waitingIds.includes(id) }] as const,
+		),
 	);
 
 describe("selectNotificationWorkspaces", () => {
@@ -109,5 +115,21 @@ describe("selectNotificationWorkspaces", () => {
 
 		expect(result).toHaveLength(1);
 		expect(result[0]?.projectName).toBe("mobile");
+	});
+
+	it("leaves out a workspace that waits for its background work", () => {
+		const waiting = makeWorkspace({ id: "w-wait", name: "wait" });
+		const done = makeWorkspace({ id: "w-done", name: "done" });
+
+		const result = selectNotificationWorkspaces({
+			pinnedWorkspaces: [],
+			sessionWorkspaces: [waiting, done],
+			projects: [],
+			statuses: statusMap({ "w-wait": "review", "w-done": "review" }, [
+				"w-wait",
+			]),
+		});
+
+		expect(result.map((entry) => entry.workspace.id)).toEqual(["w-done"]);
 	});
 });
