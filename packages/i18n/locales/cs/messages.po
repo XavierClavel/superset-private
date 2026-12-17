@@ -6296,8 +6296,8 @@ msgstr "Nepodařilo se automaticky pojmenovat „{name}“"
 msgid "Couldn't open in Chat Interface"
 msgstr "Nepodařilo se otevřít v rozhraní chatu"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Běh se nepodařilo otevřít jako chat"
+msgid "Couldn't open the run"
+msgstr "Běh se nepodařilo otevřít"
 
 msgid "Couldn't open the screenshot"
 msgstr "Snímek obrazovky se nepodařilo otevřít"
@@ -21057,6 +21057,9 @@ msgstr "Nahradí to jeho popisek, příkaz, argumenty, nastavení promptu a pokr
 
 msgid "This repository does not allow merging from here."
 msgstr "Tento repozitář neumožňuje slučovat odsud."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Tento běh stále probíhá. Otevřete ho znovu, abyste viděli nejnovější zprávy, a odpovězte, až skončí."
 
 msgid "This schedule has no runs left."
 msgstr "Tento plán už nemá žádná další spuštění."

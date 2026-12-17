@@ -26,6 +26,10 @@ export interface ClaudeJobRun {
 	error: string | null;
 	/** The Claude Code conversation of the run. */
 	session_id: string | null;
+	/** The Claude Code process of a headless run. */
+	claude_pid: number | null;
+	/** The session of an interactive run, on the tmux server of Claude Jobs. */
+	tmux_session: string | null;
 	/** What a running run last said it was doing. */
 	progress?: { text: string } | null;
 }

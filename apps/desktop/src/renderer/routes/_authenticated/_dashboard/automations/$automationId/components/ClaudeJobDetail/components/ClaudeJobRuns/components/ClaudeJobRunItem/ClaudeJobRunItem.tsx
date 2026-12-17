@@ -21,7 +21,7 @@ import type {
 import { LuChevronRight, LuMessageSquare } from "react-icons/lu";
 import { MarkdownRenderer } from "renderer/components/MarkdownRenderer";
 import { useOpenClaudeJobRun } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenClaudeJobRun";
-import { CLAUDE_JOB_RUN_STATUS_META } from "../../../../../../../utils/claudeJobRunStatus";
+import { CLAUDE_JOB_RUN_STATUS_META } from "renderer/routes/_authenticated/_dashboard/utils/claudeJobRunStatus";
 
 const TRIGGER_LABELS: Record<ClaudeJobTrigger, MessageDescriptor> = {
 	schedule: msg({ message: "Schedule" }),
@@ -62,7 +62,15 @@ export function ClaudeJobRunItem({ run }: { run: ClaudeJobRun }) {
 						variant="outline"
 						size="sm"
 						className="float-right ml-3 h-7 gap-1.5"
-						onClick={() => openRun.mutate(sessionId)}
+						onClick={() =>
+							openRun.mutate({
+								harnessSessionId: sessionId,
+								tmuxSession: null,
+								isRunning: false,
+								endedAt: run.ended_at ? Date.parse(run.ended_at) : null,
+								jobName: null,
+							})
+						}
 						disabled={openRun.isPending}
 					>
 						<LuMessageSquare className="size-3.5" />

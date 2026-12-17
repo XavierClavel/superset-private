@@ -6296,8 +6296,8 @@ msgstr "Tidak dapat menamai \"{name}\" secara otomatis"
 msgid "Couldn't open in Chat Interface"
 msgstr "Tidak dapat membuka di antarmuka chat"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Tidak dapat membuka run sebagai chat"
+msgid "Couldn't open the run"
+msgstr "Tidak dapat membuka run"
 
 msgid "Couldn't open the screenshot"
 msgstr "Tidak dapat membuka tangkapan layar"
@@ -21057,6 +21057,9 @@ msgstr "Ini mengganti label, perintah, argumen, pengaturan prompt dan resume, va
 
 msgid "This repository does not allow merging from here."
 msgstr "Repositori ini tidak mengizinkan merge dari sini."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Run ini masih berjalan. Buka lagi untuk melihat pesan terbarunya, dan balas setelah run selesai."
 
 msgid "This schedule has no runs left."
 msgstr "Jadwal ini tidak lagi memiliki eksekusi tersisa."

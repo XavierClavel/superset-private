@@ -3,18 +3,25 @@ import { errorMessage } from "@superset/i18n/errors";
 import { isMissingProcedureError } from "@superset/shared/missing-procedure-error";
 import { toast } from "@superset/ui/sonner";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
+import type { ClaudeJobsStatus } from "lib/trpc/routers/claude-jobs/types";
+import { useCallback, useMemo } from "react";
 import { useWorkspaceEvent } from "renderer/hooks/host-service/useWorkspaceEvent";
+import { useNow } from "renderer/hooks/useNow";
+import { usePlanBackend } from "renderer/hooks/usePlanBackend";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { isClaudeJobsWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/claudeJobsWorkspace";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { type ClaudeJobChat, claudeJobChats } from "../../utils/claudeJobChats";
+import {
+	type SidebarClaudeJobRun,
+	sidebarClaudeJobRuns,
+} from "../../utils/sidebarClaudeJobRuns";
 
-const RUN_LABELS_STALE_MS = 60_000;
+const STATUS_REFRESH_MS = 15_000;
+const NOW_TICK_MS = 60_000;
 
-export function useClaudeJobChats() {
+export function useSidebarClaudeJobRuns() {
 	const { t } = useLingui();
 	const { workspaces } = useHostWorkspaces();
 	const { machineId, activeHostUrl } = useLocalHostService();
@@ -51,7 +58,7 @@ export function useClaudeJobChats() {
 	);
 
 	const removeRun = useMutation({
-		mutationFn: async (run: ClaudeJobChat) => {
+		mutationFn: async (run: SidebarClaudeJobRun) => {
 			if (!workspaceId || !activeHostUrl) return;
 			const client = getHostServiceClientByUrl(activeHostUrl);
 			await Promise.all(
@@ -68,19 +75,38 @@ export function useClaudeJobChats() {
 	});
 
 	const hasPrompted = (chatsQuery.data?.prompted.length ?? 0) > 0;
+	const usesClaudeJobs = usePlanBackend() === "local";
 	const statusQuery = electronTrpc.claudeJobs.status.useQuery(undefined, {
-		enabled: hasPrompted,
-		staleTime: RUN_LABELS_STALE_MS,
+		enabled: usesClaudeJobs || hasPrompted,
+		refetchInterval: STATUS_REFRESH_MS,
 	});
+	const now = useNow(NOW_TICK_MS);
 
-	const chats = useMemo(() => {
-		if (!chatsQuery.data) return [];
-		return claudeJobChats({
-			chats: chatsQuery.data.chats,
-			prompted: chatsQuery.data.prompted,
-			jobs: statusQuery.data?.state === "ready" ? statusQuery.data.jobs : [],
-		});
-	}, [chatsQuery.data, statusQuery.data]);
+	// Only its chats tell that a run was removed, so wait for them.
+	const isLoadingChats = enabled && chatsQuery.isPending;
+	const listRuns = useCallback(
+		(status: ClaudeJobsStatus | undefined) =>
+			sidebarClaudeJobRuns({
+				chats: chatsQuery.data?.chats ?? [],
+				prompted: chatsQuery.data?.prompted ?? [],
+				jobs: status?.state === "ready" ? status.jobs : [],
+				now,
+			}),
+		[chatsQuery.data, now],
+	);
+	const runs = useMemo(
+		() => (isLoadingChats ? [] : listRuns(statusQuery.data)),
+		[isLoadingChats, listRuns, statusQuery.data],
+	);
 
-	return { chats, removeRun };
+	/** The run as it is now: the list is as old as the last refresh, and a run may have ended since. */
+	const readRun = async (
+		run: SidebarClaudeJobRun,
+	): Promise<SidebarClaudeJobRun> => {
+		if (!run.isRunning) return run;
+		const { data } = await statusQuery.refetch();
+		return listRuns(data).find(({ id }) => id === run.id) ?? run;
+	};
+
+	return { runs, readRun, removeRun };
 }

@@ -8,11 +8,11 @@ import type { ActivePaneStatus } from "shared/tabs-types";
 import type {
 	DashboardSidebarWorkspace,
 	DashboardSidebarWorkspacePullRequest,
-} from "../../../../../../types";
+} from "../../types";
 import {
 	PR_COLOR_BY_STATE,
 	PR_ICON_BY_STATE,
-} from "../../../DashboardSidebarWorkspaceIcon";
+} from "../DashboardSidebarWorkspaceItem/components/DashboardSidebarWorkspaceIcon";
 
 interface DashboardSidebarWorkspaceLeadIndicatorProps {
 	workspaceStatus: ActivePaneStatus | null;

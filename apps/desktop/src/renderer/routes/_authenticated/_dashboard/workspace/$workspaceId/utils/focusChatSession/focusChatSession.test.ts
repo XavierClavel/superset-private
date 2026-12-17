@@ -70,6 +70,21 @@ describe("focusChatSession", () => {
 		).toBe("added");
 	});
 
+	it("does not go back to the pane of a closed chat of the same native session", () => {
+		const store = newStore();
+		focusChatSession({ store, session });
+		markChatSessionClosed(session.sessionId);
+		const resumed = { ...session, sessionId: "chat-resumed" };
+		expect(focusChatSession({ store, session: resumed })).toBe("added");
+		expect(focusChatSession({ store, session: resumed })).toBe("focused");
+		const active = store
+			.getState()
+			.tabs.find((tab) => tab.id === store.getState().activeTabId);
+		expect(Object.values(active?.panes ?? {})[0]?.data).toMatchObject({
+			sessionId: "chat-resumed",
+		});
+	});
+
 	it("adds a chat tab even when a pane shows the same agent session", () => {
 		const store = newStore();
 		focusChatSession({ store, session });

@@ -6296,8 +6296,8 @@ msgstr "Couldn't name \"{name}\" automatically"
 msgid "Couldn't open in Chat Interface"
 msgstr "Couldn't open in Chat Interface"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Couldn't open the run as a chat"
+msgid "Couldn't open the run"
+msgstr "Couldn't open the run"
 
 msgid "Couldn't open the screenshot"
 msgstr "Couldn't open the screenshot"
@@ -21057,6 +21057,9 @@ msgstr "This replaces its label, command, arguments, prompt and resume settings,
 
 msgid "This repository does not allow merging from here."
 msgstr "This repository does not allow merging from here."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "This run is still going. Open it again to see its latest messages, and reply once it has ended."
 
 msgid "This schedule has no runs left."
 msgstr "This schedule has no runs left."

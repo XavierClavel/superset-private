@@ -6296,8 +6296,8 @@ msgstr "Não foi possível nomear \"{name}\" automaticamente"
 msgid "Couldn't open in Chat Interface"
 msgstr "Não foi possível abrir na interface de chat"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Não foi possível abrir a execução como chat"
+msgid "Couldn't open the run"
+msgstr "Não foi possível abrir a execução"
 
 msgid "Couldn't open the screenshot"
 msgstr "Não foi possível abrir a captura de tela"
@@ -21057,6 +21057,9 @@ msgstr "Isso substitui o rótulo, comando, argumentos, configurações de prompt
 
 msgid "This repository does not allow merging from here."
 msgstr "Este repositório não permite fazer merge por aqui."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Esta execução ainda está em andamento. Abra-a de novo para ver as últimas mensagens e responda quando ela terminar."
 
 msgid "This schedule has no runs left."
 msgstr "Esta agenda não tem mais execuções."

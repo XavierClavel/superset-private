@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createClaudeJobsRouter } from ".";
-import type { ClaudeJob } from "./types";
+import type { ClaudeJob, ClaudeJobRun } from "./types";
 import type { ClaudeJobsCli } from "./utils/claude-jobs-cli";
 
 const DEFAULT_CWD = "/Users/me/.claude-jobs/workspace";
@@ -21,6 +21,21 @@ const JOB: ClaudeJob = {
 	recent: [],
 };
 
+const RUN: ClaudeJobRun = {
+	id: "run",
+	trigger: "schedule",
+	status: "running",
+	started_at: "2026-12-17T08:00:00Z",
+	ended_at: null,
+	duration_s: null,
+	cost_usd: null,
+	result: null,
+	error: null,
+	session_id: null,
+	claude_pid: null,
+	tmux_session: null,
+};
+
 function caller(
 	version: string | null,
 	status: object = { version: 1, jobs: [JOB] },
@@ -38,7 +53,11 @@ function caller(
 	};
 	return {
 		calls,
-		call: createClaudeJobsRouter(cli, DEFAULT_CWD).createCaller({} as never),
+		call: createClaudeJobsRouter(
+			cli,
+			DEFAULT_CWD,
+			async (pid) => `session-of-${pid}`,
+		).createCaller({} as never),
 	};
 }
 
@@ -64,6 +83,37 @@ describe("Claude Jobs as the automations of a free plan", () => {
 	test("lists the jobs the app reports", async () => {
 		const { call } = caller("0.15.0");
 		expect(await call.status()).toEqual({ state: "ready", jobs: [JOB] });
+	});
+
+	test("finds the conversation of a headless run while it runs", async () => {
+		const { call } = caller("0.15.0", {
+			version: 1,
+			jobs: [
+				{
+					...JOB,
+					recent: [
+						{ ...RUN, id: "headless", claude_pid: 42 },
+						{ ...RUN, id: "interactive", tmux_session: "cj-daily-report" },
+						{
+							...RUN,
+							id: "ended",
+							status: "ok",
+							claude_pid: 41,
+							session_id: "recorded",
+						},
+						{ ...RUN, id: "never-began", status: "failed", claude_pid: 40 },
+					],
+				},
+			],
+		});
+		const status = await call.status();
+		const runs = status.state === "ready" ? status.jobs[0]?.recent : [];
+		expect(runs?.map((run) => [run.id, run.session_id])).toEqual([
+			["headless", "session-of-42"],
+			["interactive", null],
+			["ended", "recorded"],
+			["never-began", null],
+		]);
 	});
 
 	test("refuses a status format it does not know", async () => {

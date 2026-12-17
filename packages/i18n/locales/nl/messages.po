@@ -6296,8 +6296,8 @@ msgstr "Kon \"{name}\" niet automatisch een naam geven"
 msgid "Couldn't open in Chat Interface"
 msgstr "Kan niet openen in chatinterface"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Kan de run niet als chat openen"
+msgid "Couldn't open the run"
+msgstr "Kan de run niet openen"
 
 msgid "Couldn't open the screenshot"
 msgstr "Kan de screenshot niet openen"
@@ -21057,6 +21057,9 @@ msgstr "Dit vervangt het label, het commando, de argumenten, de prompt- en resum
 
 msgid "This repository does not allow merging from here."
 msgstr "Deze repository staat mergen vanaf hier niet toe."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Deze run is nog bezig. Open hem opnieuw om de laatste berichten te zien en antwoord zodra hij klaar is."
 
 msgid "This schedule has no runs left."
 msgstr "Dit schema heeft geen uitvoeringen meer."

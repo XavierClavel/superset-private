@@ -89,7 +89,11 @@ export function useConsumeAutomationRunLink({
 	const terminalSessionsQuery = useWorkspaceTerminalSessions(workspaceId, {
 		enabled: terminalId != null && !sessionId,
 		refetchOnWindowFocus: false,
+		staleTime: 0,
 	});
+	// A cached list may miss a terminal created just for this link.
+	const isTerminalListCurrent =
+		terminalSessionsQuery.isSuccess && !terminalSessionsQuery.isFetching;
 	const linkedTerminalIsLive =
 		terminalId != null &&
 		terminalSessionsQuery.isSuccess &&
@@ -106,7 +110,7 @@ export function useConsumeAutomationRunLink({
 			enabled:
 				terminalId != null &&
 				!sessionId &&
-				terminalSessionsQuery.isSuccess &&
+				isTerminalListCurrent &&
 				!linkedTerminalIsLive,
 			refetchOnWindowFocus: false,
 		},
@@ -114,7 +118,7 @@ export function useConsumeAutomationRunLink({
 	// undefined = still resolving; null = nothing to open.
 	const targetTerminalId = linkedTerminalIsLive
 		? terminalId
-		: successorQuery.isSuccess
+		: isTerminalListCurrent && successorQuery.isSuccess
 			? (successorQuery.data?.terminalId ?? null)
 			: undefined;
 	useEffect(() => {

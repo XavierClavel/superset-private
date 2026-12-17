@@ -1,1 +1,5 @@
-export { type OpenedRun, openClaudeJobRun } from "./openClaudeJobRun";
+export {
+	type OpenableRun,
+	type OpenedRun,
+	openClaudeJobRun,
+} from "./openClaudeJobRun";
