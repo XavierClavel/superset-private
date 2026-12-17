@@ -6296,8 +6296,8 @@ msgstr "\"{name}\"의 이름을 자동으로 지정하지 못했습니다"
 msgid "Couldn't open in Chat Interface"
 msgstr "채팅 인터페이스에서 열 수 없습니다"
 
-msgid "Couldn't open the run as a chat"
-msgstr "실행을 채팅으로 열 수 없습니다"
+msgid "Couldn't open the run"
+msgstr "실행을 열 수 없습니다"
 
 msgid "Couldn't open the screenshot"
 msgstr "스크린샷을 열 수 없습니다"
@@ -21057,6 +21057,9 @@ msgstr "레이블, 명령, 인수, 프롬프트 및 재개 설정, 환경 변수
 
 msgid "This repository does not allow merging from here."
 msgstr "이 리포지토리는 여기에서 머지하는 것을 허용하지 않습니다."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "이 실행은 아직 진행 중입니다. 최신 메시지를 보려면 다시 열고, 답장은 실행이 끝난 후에 보내세요."
 
 msgid "This schedule has no runs left."
 msgstr "이 일정에는 남은 실행이 없습니다."

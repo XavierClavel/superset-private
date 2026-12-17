@@ -6296,8 +6296,8 @@ msgstr "\"{name}\" otomatik olarak adlandırılamadı"
 msgid "Couldn't open in Chat Interface"
 msgstr "Sohbet arayüzünde açılamadı"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Çalıştırma sohbet olarak açılamadı"
+msgid "Couldn't open the run"
+msgstr "Çalıştırma açılamadı"
 
 msgid "Couldn't open the screenshot"
 msgstr "Ekran görüntüsü açılamadı"
@@ -21057,6 +21057,9 @@ msgstr "Bu işlem; etiketini, komutunu, argümanlarını, istem ve sürdürme ay
 
 msgid "This repository does not allow merging from here."
 msgstr "Bu depo buradan birleştirmeye izin vermiyor."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Bu çalıştırma hâlâ devam ediyor. Son mesajları görmek için yeniden açın ve bittikten sonra yanıtlayın."
 
 msgid "This schedule has no runs left."
 msgstr "Bu zamanlamanın kalan çalıştırması yok."

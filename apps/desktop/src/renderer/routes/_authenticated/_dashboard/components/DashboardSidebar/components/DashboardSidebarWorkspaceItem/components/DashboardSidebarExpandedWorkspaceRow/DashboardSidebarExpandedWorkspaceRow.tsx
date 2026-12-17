@@ -36,6 +36,7 @@ import type {
 	DashboardSidebarWorkspace,
 	DashboardSidebarWorkspaceIndentation,
 } from "../../../../types";
+import { DashboardSidebarWorkspaceLeadIndicator } from "../../../DashboardSidebarWorkspaceLeadIndicator";
 import { DashboardSidebarWorkspaceQueuedBadge } from "../DashboardSidebarWorkspaceQueuedBadge";
 import { DashboardSidebarBackgroundWorkBadge } from "./components/DashboardSidebarBackgroundWorkBadge";
 import { DashboardSidebarOpenCloudHostGlyph } from "./components/DashboardSidebarOpenCloudHostGlyph";
@@ -44,7 +45,6 @@ import { DashboardSidebarRowEventBoundary } from "./components/DashboardSidebarR
 import { DashboardSidebarWorkspaceChips } from "./components/DashboardSidebarWorkspaceChips";
 import { DashboardSidebarWorkspaceHostGlyph } from "./components/DashboardSidebarWorkspaceHostGlyph";
 import { DashboardSidebarWorkspaceLabelsButton } from "./components/DashboardSidebarWorkspaceLabelsButton";
-import { DashboardSidebarWorkspaceLeadIndicator } from "./components/DashboardSidebarWorkspaceLeadIndicator";
 import { toLabelRowBackground } from "./utils/toLabelRowBackground";
 
 interface DashboardSidebarExpandedWorkspaceRowProps

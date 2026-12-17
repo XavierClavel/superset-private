@@ -6296,8 +6296,8 @@ msgstr "Không thể tự động đặt tên cho \"{name}\""
 msgid "Couldn't open in Chat Interface"
 msgstr "Không thể mở trong giao diện chat"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Không thể mở lần chạy dưới dạng chat"
+msgid "Couldn't open the run"
+msgstr "Không thể mở lần chạy"
 
 msgid "Couldn't open the screenshot"
 msgstr "Không thể mở ảnh chụp màn hình"
@@ -21057,6 +21057,9 @@ msgstr "Thao tác này thay nhãn, lệnh, tham số, cài đặt prompt và res
 
 msgid "This repository does not allow merging from here."
 msgstr "Repository này không cho phép merge từ đây."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Lần chạy này vẫn đang diễn ra. Mở lại để xem tin nhắn mới nhất và trả lời sau khi nó kết thúc."
 
 msgid "This schedule has no runs left."
 msgstr "Lịch này không còn lần chạy nào."

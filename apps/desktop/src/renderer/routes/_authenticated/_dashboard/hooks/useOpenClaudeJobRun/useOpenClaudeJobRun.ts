@@ -7,9 +7,12 @@ import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useWorkspaceCreates } from "renderer/stores/workspace-creates";
 import { CLAUDE_JOBS_WORKSPACE_TAG } from "../../utils/claudeJobsWorkspace";
-import { openClaudeJobRun } from "../../utils/openClaudeJobRun";
+import {
+	type OpenableRun,
+	openClaudeJobRun,
+} from "../../utils/openClaudeJobRun";
 
-/** Opens a finished run as a chat in the shared Automations workspace. */
+/** Opens a run in the shared Automations workspace. */
 export function useOpenClaudeJobRun() {
 	const { t } = useLingui();
 	const navigate = useNavigate();
@@ -32,25 +35,36 @@ export function useOpenClaudeJobRun() {
 	};
 
 	return useMutation({
-		mutationFn: async (harnessSessionId: string) => {
+		mutationFn: async (run: OpenableRun) => {
 			if (!activeHostUrl) {
 				throw new Error(t({ message: "Host service is not running" }));
 			}
 			return openClaudeJobRun({
 				client: getHostServiceClientByUrl(activeHostUrl),
-				harnessSessionId,
+				run,
 				createWorkspace,
 			});
 		},
-		onSuccess: ({ workspaceId, sessionId, terminalId }) =>
-			navigate({
+		onSuccess: ({ workspaceId, sessionId, terminalId }, run) => {
+			if (run.isRunning && sessionId) {
+				toast.info(
+					t({
+						message:
+							"This run is still going. Open it again to see its latest messages, and reply once it has ended.",
+					}),
+				);
+			}
+			return navigate({
 				to: "/workspace/$workspaceId",
 				params: { workspaceId },
-				search: { sessionId, terminalId: terminalId ?? undefined },
-			}),
+				search: {
+					sessionId: sessionId ?? undefined,
+					terminalId: terminalId ?? undefined,
+					focusRequestId: crypto.randomUUID(),
+				},
+			});
+		},
 		onError: (error) =>
-			toast.error(
-				errorMessage(error, t({ message: "Couldn't open the run as a chat" })),
-			),
+			toast.error(errorMessage(error, t({ message: "Couldn't open the run" }))),
 	});
 }

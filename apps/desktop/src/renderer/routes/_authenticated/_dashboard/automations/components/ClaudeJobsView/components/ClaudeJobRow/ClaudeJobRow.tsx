@@ -20,7 +20,7 @@ import {
 	LuRotateCw,
 	LuTrash2,
 } from "react-icons/lu";
-import { CLAUDE_JOB_RUN_STATUS_META } from "../../../../utils/claudeJobRunStatus";
+import { CLAUDE_JOB_RUN_STATUS_META } from "renderer/routes/_authenticated/_dashboard/utils/claudeJobRunStatus";
 import { describeClaudeJobSchedule } from "../../../../utils/claudeJobSchedule";
 import { compactAgo, compactUntil } from "../../../../utils/compactTime";
 

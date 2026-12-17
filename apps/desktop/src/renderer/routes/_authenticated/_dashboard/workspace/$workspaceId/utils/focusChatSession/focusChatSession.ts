@@ -1,7 +1,7 @@
 import type { WorkspaceStore } from "@superset/panes";
 import type { StoreApi } from "zustand/vanilla";
 import type { ChatPaneData, PaneViewerData } from "../../types";
-import { reopenChatSession } from "../closedChatSessions";
+import { isChatSessionClosed, reopenChatSession } from "../closedChatSessions";
 import { removePendingChatStop } from "../pendingChatStops";
 
 export interface ChatSessionTarget {
@@ -30,6 +30,7 @@ export function focusChatSession({
 			const pane = Object.values(tab.panes).find((pane) => {
 				if (pane.kind !== "chat-v3") return false;
 				const data = pane.data as ChatPaneData;
+				if (data.sessionId && isChatSessionClosed(data.sessionId)) return false;
 				return (
 					(session.sessionId !== null &&
 						data.sessionId === session.sessionId) ||

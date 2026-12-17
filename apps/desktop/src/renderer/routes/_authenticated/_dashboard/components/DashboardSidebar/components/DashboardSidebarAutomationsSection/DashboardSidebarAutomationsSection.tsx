@@ -1,17 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
 import { DashboardSidebarSectionHeader } from "../DashboardSidebarSectionHeader";
-import { ClaudeJobChatRow } from "./components/ClaudeJobChatRow";
-import { useClaudeJobChats } from "./hooks/useClaudeJobChats";
+import { ClaudeJobRunRow } from "./components/ClaudeJobRunRow";
+import { useSidebarClaudeJobRuns } from "./hooks/useSidebarClaudeJobRuns";
 
-/** The Claude Jobs runs you continued in a chat. Hidden until there is one. */
+/** Today's Claude Jobs runs, and the ones you continued in a chat. Hidden until there is one. */
 export function DashboardSidebarAutomationsSection() {
 	const { t } = useLingui();
-	const { chats, removeRun } = useClaudeJobChats();
+	const { runs, readRun, removeRun } = useSidebarClaudeJobRuns();
 	const isSectionCollapsed = useSidebarSectionsCollapseStore(
 		(s) => s.collapsed.automations,
 	);
-	if (chats.length === 0) return null;
+	if (runs.length === 0) return null;
 	return (
 		<div className="mt-3 pb-1 first:mt-0">
 			<DashboardSidebarSectionHeader
@@ -20,15 +20,15 @@ export function DashboardSidebarAutomationsSection() {
 			/>
 			{!isSectionCollapsed && (
 				<div className="flex flex-col gap-px px-2">
-					{chats.map((chat) => (
-						<ClaudeJobChatRow
-							key={chat.harnessSessionId}
-							chat={chat}
+					{runs.map((run) => (
+						<ClaudeJobRunRow
+							key={run.id}
+							run={run}
+							readRun={readRun}
 							isRemoving={
-								removeRun.isPending &&
-								removeRun.variables?.harnessSessionId === chat.harnessSessionId
+								removeRun.isPending && removeRun.variables?.id === run.id
 							}
-							onRemove={() => removeRun.mutate(chat)}
+							onRemove={() => removeRun.mutate(run)}
 						/>
 					))}
 				</div>

@@ -5,12 +5,13 @@ import { i18n } from "@superset/i18n";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { publicProcedure, router } from "../..";
-import type { ClaudeJob, ClaudeJobsStatus } from "./types";
+import type { ClaudeJob, ClaudeJobRun, ClaudeJobsStatus } from "./types";
 import {
 	type ClaudeJobsCli,
 	createClaudeJobsCli,
 } from "./utils/claude-jobs-cli";
 import { jobIdFor } from "./utils/job-id";
+import { liveSessionId } from "./utils/live-session-id";
 
 /** The first version with every command used here: `delete` came in 0.15.0. */
 const MIN_CLAUDE_JOBS_VERSION = "0.15.0";
@@ -47,6 +48,7 @@ function isAtLeast(version: string, minimum: string): boolean {
 export function createClaudeJobsRouter(
 	cli: ClaudeJobsCli = createClaudeJobsCli(),
 	defaultCwd = join(homedir(), ".claude-jobs", "workspace"),
+	readLiveSessionId = liveSessionId,
 ) {
 	// An older binary opens its window on a command it does not know.
 	async function run(args: string[], input?: string): Promise<string> {
@@ -79,9 +81,21 @@ export function createClaudeJobsRouter(
 				),
 			});
 		}
-		return status.jobs.map((job) =>
-			job.cwd === defaultCwd ? { ...job, cwd: null } : job,
+		return Promise.all(
+			status.jobs.map(async (job) => ({
+				...job,
+				cwd: job.cwd === defaultCwd ? null : job.cwd,
+				recent: await Promise.all(job.recent.map(withLiveSession)),
+			})),
 		);
+	}
+
+	// Claude Jobs records the conversation of a run only when the run ends.
+	async function withLiveSession(run: ClaudeJobRun): Promise<ClaudeJobRun> {
+		if (run.status !== "running" || run.session_id || !run.claude_pid) {
+			return run;
+		}
+		return { ...run, session_id: await readLiveSessionId(run.claude_pid) };
 	}
 
 	return router({

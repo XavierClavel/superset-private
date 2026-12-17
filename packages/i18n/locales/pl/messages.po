@@ -6296,8 +6296,8 @@ msgstr "Nie udało się automatycznie nazwać „{name}”"
 msgid "Couldn't open in Chat Interface"
 msgstr "Nie udało się otworzyć w interfejsie czatu"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Nie udało się otworzyć uruchomienia jako czatu"
+msgid "Couldn't open the run"
+msgstr "Nie udało się otworzyć uruchomienia"
 
 msgid "Couldn't open the screenshot"
 msgstr "Nie udało się otworzyć zrzutu ekranu"
@@ -21057,6 +21057,9 @@ msgstr "Zastąpi to jego etykietę, polecenie, argumenty, ustawienia promptu i w
 
 msgid "This repository does not allow merging from here."
 msgstr "To repozytorium nie pozwala na scalanie z tego miejsca."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "To uruchomienie wciąż trwa. Otwórz je ponownie, aby zobaczyć najnowsze wiadomości, i odpowiedz, gdy się zakończy."
 
 msgid "This schedule has no runs left."
 msgstr "Ten harmonogram nie ma już kolejnych uruchomień."

@@ -6296,8 +6296,8 @@ msgstr "Не удалось автоматически назвать «{name}»
 msgid "Couldn't open in Chat Interface"
 msgstr "Не удалось открыть в интерфейсе чата"
 
-msgid "Couldn't open the run as a chat"
-msgstr "Не удалось открыть запуск как чат"
+msgid "Couldn't open the run"
+msgstr "Не удалось открыть запуск"
 
 msgid "Couldn't open the screenshot"
 msgstr "Не удалось открыть снимок экрана"
@@ -21057,6 +21057,9 @@ msgstr "Это заменит его название, команду, аргу�
 
 msgid "This repository does not allow merging from here."
 msgstr "Этот репозиторий не разрешает слияние отсюда."
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "Этот запуск ещё выполняется. Откройте его снова, чтобы увидеть последние сообщения, и отвечайте после его завершения."
 
 msgid "This schedule has no runs left."
 msgstr "В этом расписании больше нет запусков."

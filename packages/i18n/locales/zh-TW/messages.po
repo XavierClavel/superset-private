@@ -6296,8 +6296,8 @@ msgstr "無法自動命名「{name}」"
 msgid "Couldn't open in Chat Interface"
 msgstr "無法在聊天介面中開啟"
 
-msgid "Couldn't open the run as a chat"
-msgstr "無法以聊天形式開啟此次執行"
+msgid "Couldn't open the run"
+msgstr "無法開啟此次執行"
 
 msgid "Couldn't open the screenshot"
 msgstr "無法開啟螢幕擷取畫面"
@@ -21057,6 +21057,9 @@ msgstr "這會用目前內建配置替換它的名稱、命令、引數、提示
 
 msgid "This repository does not allow merging from here."
 msgstr "此儲存庫不允許從這裡合併。"
+
+msgid "This run is still going. Open it again to see its latest messages, and reply once it has ended."
+msgstr "此次執行仍在進行中。再次開啟即可查看最新訊息，請在執行結束後再回覆。"
 
 msgid "This schedule has no runs left."
 msgstr "此計劃已沒有剩餘的執行。"
