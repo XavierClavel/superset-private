@@ -15,6 +15,7 @@ import {
 	mobileOwnedDevices,
 } from "../../../db/schema";
 import { protectedProcedure, router } from "../../index";
+import { androidSdkEnv } from "./android-sdk-env";
 import { deviceHubCli } from "./device-hub-runtime";
 import {
 	createDeviceLifecycle,
@@ -177,9 +178,7 @@ function startLocalServer(): LocalServer {
 					...process.env,
 					ELECTRON_RUN_AS_NODE: "1",
 					TMPDIR: hubStateDir(),
-					...(androidSdk
-						? { ANDROID_HOME: androidSdk, ANDROID_SDK_ROOT: androidSdk }
-						: {}),
+					...(androidSdk ? androidSdkEnv(androidSdk) : {}),
 				},
 			},
 		);
